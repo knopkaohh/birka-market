@@ -79,14 +79,16 @@ export function CalculatorBlock({
             <span className={likeMaterial ? "section-number" : "section-number light"}>РАСЧЁТ ЗАКАЗА</span>
             <Heading>
               {lines.map((line, index) => (
-                <span key={line}>
+                <span key={line} className={index === 0 ? "jq-calc-word" : undefined}>
                   {line}
-                  {(index < lines.length - 1 || titleAccent) && <> <br /></>}
+                  {index === 0 ? (
+                    <img className="jq-calc-mark" src="/images/brand/tag-logo.png" alt="" width={64} height={59} />
+                  ) : null}
+                  {(index < lines.length - 1 || titleAccent) && <br />}
                 </span>
               ))}
               {titleAccent ? <em>{titleAccent}</em> : null}
             </Heading>
-            <img className="jq-calc-mark" src="/images/brand/tag-logo.png" alt="" width={52} height={48} />
           </div>
         ) : (
           <>

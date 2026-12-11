@@ -1,9 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import CircularCarousel from "@/components/fx/CircularCarousel";
+import Image from "next/image";
 import { importedPhotos } from "@/lib/imported-photos";
 import { categories, getProduct, productsByCategory } from "@/lib/site";
 
@@ -77,24 +76,36 @@ function MaterialRun({ groups }: { groups: typeof otherGroups }) {
   );
 }
 
-/** Хиты продаж: карусель в линию, почти без загиба. */
+/** Хиты продаж: ровная лента карточек, без наложения. */
 export function MaterialGrid() {
-  const router = useRouter();
-  const [front, setFront] = useState(0);
   const materials = hits.flatMap(([slug]) => {
     const product = getProduct(slug);
     return product ? [product] : [];
   });
-  const items = materials.map((product) => {
-    const photo = importedPhotos[product.slug]?.[0];
-    return {
-      src: photo?.src ?? product.image,
-      alt: product.name,
-      title: product.shortName,
-      badge: "Хит продаж",
-    };
-  });
-  const current = materials[front] ?? materials[0];
+  const loop = [...materials, ...materials];
+  const [index, setIndex] = useState(0);
+  const [instant, setInstant] = useState(false);
+  const paused = useRef(false);
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (media.matches) return;
+    const timer = window.setInterval(() => {
+      if (paused.current) return;
+      setInstant(false);
+      setIndex((value) => value + 1);
+    }, 3800);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    if (index < materials.length) return;
+    const timer = window.setTimeout(() => {
+      setInstant(true);
+      setIndex(0);
+    }, 620);
+    return () => window.clearTimeout(timer);
+  }, [index, materials.length]);
 
   return (
     <section className="section materials-section" id="materials">
@@ -103,46 +114,29 @@ export function MaterialGrid() {
           Хиты <em>продаж</em>
         </h2>
       </div>
-      <div className="materials-stage">
-        <div className="materials-carousel">
-          <CircularCarousel
-            items={items}
-            preset="orbit"
-            intro="none"
-            cardWidth={250}
-            aspectRatio={1}
-            speed={4}
-            captions={false}
-            gap={36}
-            pin="center"
-            tilt={0}
-            perspective={5600}
-            autoplay="step"
-            interval={4}
-            direction="left"
-            momentum={0.35}
-            snap
-            pauseOnHover
-            focusOnClick
-            draggable
-            parallax={0.04}
-            stretch={0.08}
-            fadeColor="#f4f1e9"
-            depthFade={0.08}
-            innerShade={0.96}
-            cornerRadius={8}
-            onChange={setFront}
-            onItemClick={(_item, index) => {
-              const product = materials[index];
-              if (product) router.push(`/${product.slug}`);
-            }}
-          />
+      <div
+        className="hits-window"
+        onMouseEnter={() => {
+          paused.current = true;
+        }}
+        onMouseLeave={() => {
+          paused.current = false;
+        }}
+      >
+        <div className={`hits-track${instant ? " is-instant" : ""}`} style={{ "--i": index } as CSSProperties}>
+          {loop.map((product, itemIndex) => {
+            const photo = importedPhotos[product.slug]?.[0];
+            return (
+              <Link className="hits-card" href={`/${product.slug}`} key={`${product.slug}-${itemIndex}`}>
+                <figure>
+                  <Image src={photo?.src ?? product.image} alt={product.name} fill sizes="(max-width: 900px) 46vw, 24vw" />
+                  <em>Хит продаж</em>
+                </figure>
+                <strong>{product.shortName}</strong>
+              </Link>
+            );
+          })}
         </div>
-        {current ? (
-          <Link className="materials-current" href={`/${current.slug}`}>
-            <strong>{current.shortName}</strong>
-          </Link>
-        ) : null}
       </div>
       <MaterialRun groups={otherGroups} />
       <div className="section-ornament" aria-hidden="true">
