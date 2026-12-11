@@ -20,7 +20,7 @@ export function MaterialDetails({ content }: { content: LandingContent }) {
         <h2>
           <GoldEnd text={content.detailsTitle ?? "Подробнее о материале"} />
         </h2>
-        <p>Макет, проверка перед отгрузкой и что обычно заказывают рядом. Параметры материала — в таблице выше.</p>
+        <p>Макет, проверка перед отгрузкой и что обычно заказывают комплектом. Параметры материала — в таблице выше.</p>
       </div>
 
       <div className="jq-mockup">
