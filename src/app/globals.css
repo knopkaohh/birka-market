@@ -1435,6 +1435,8 @@ footer .logo svg { height: 56px; }
   .calculator-intro > p { font-size: 16px; }
   .calc-promise { margin: 28px 0 35px; }
   .calc-form { grid-template-columns: 1fr; padding: 22px 16px; gap: 17px; }
+  .field-line { grid-template-columns: 1fr; gap: 17px; }
+  .field-line .field label { min-height: 0; }
   .field.full, .sample-toggle, .file-field, .submit-button, .privacy, .form-message { grid-column: auto; }
   .file-field { align-items: flex-start; }
   .faq-section { display: block; }
@@ -2877,6 +2879,37 @@ footer .logo svg { height: 56px; }
 .jq-calc-intro ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
 .jq-calc-intro li { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; }
 .jq-calc .calc-form { background: #1f201f; }
+.jq-calc.is-band {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.jq-calc.is-band .jq-calc-intro {
+  display: grid;
+  grid-template-columns: minmax(180px, 240px) minmax(260px, 1fr) minmax(220px, 300px);
+  gap: 18px 40px;
+  align-items: end;
+}
+.jq-calc.is-band .jq-calc-head h2,
+.jq-calc.is-band .jq-calc-intro > p,
+.jq-calc.is-band .jq-calc-intro .calc-promise { margin: 0; max-width: none; }
+.jq-calc.is-band .jq-calc-intro .calc-promise { display: block; }
+.jq-calc.is-band .jq-calc-intro .calc-promise strong { color: var(--ink); }
+.jq-calc.is-band .jq-calc-intro ul {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 2px 0 0;
+}
+.jq-calc.is-band .calc-form { width: 100%; }
+.field-line {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(220px, .85fr);
+  gap: 16px 40px;
+  align-items: end;
+}
 
 .jq-reasons, .jq-fit, .jq-checks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .jq-reasons article, .jq-fit article, .jq-checks article { padding: 28px 24px; background: #eae5db; min-height: 220px; }
@@ -2958,6 +2991,7 @@ footer .logo svg { height: 56px; }
   .jq-gallery figure { grid-column: auto; grid-row: auto; min-height: 240px; }
   .jq-gallery figure:last-child:nth-child(odd) { grid-column: 1 / -1; min-height: 320px; }
   .jq-calc, .jq-faq, .jq-steps, .jq-term-grid { grid-template-columns: 1fr; }
+  .jq-calc.is-band .jq-calc-intro { grid-template-columns: 1fr; }
   .jq-section .product-grid { grid-template-columns: 1fr 1fr; }
   .jq-final { flex-direction: column; align-items: flex-start; }
 }

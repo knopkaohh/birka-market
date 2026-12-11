@@ -46,6 +46,7 @@ export default function Home() {
       <CalculatorBlock
         title={"Расчёт\nзаказа"}
         surface="material"
+        band
         bullets={["Быстрый расчёт", "Своё производство", "Бесплатный макет от 5 000 шт."]}
       />
       <section className="section home-trust">

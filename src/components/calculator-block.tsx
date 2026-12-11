@@ -41,6 +41,7 @@ export function CalculatorBlock({
   heading = "h2",
   surface = "material",
   bullets = ["Быстрый расчёт", "Своё производство", "Макет до печати"],
+  band = false,
   defaultQuantity,
   variants,
   defaultVariant,
@@ -54,6 +55,7 @@ export function CalculatorBlock({
   heading?: "h1" | "h2";
   surface?: "dark" | "material";
   bullets?: string[];
+  band?: boolean;
   variants?: { id: string; name: string }[];
   defaultVariant?: string;
 }) {
@@ -70,18 +72,35 @@ export function CalculatorBlock({
     setFilled(withQuery({ product: defaultProduct, comment: defaultComment, quantity: defaultQuantity, variant: defaultVariant }));
   }, [defaultProduct, defaultComment, defaultQuantity, defaultVariant]);
   return (
-    <section className={likeMaterial ? "jq-calc" : "calculator-section"} id="calc">
+    <section className={`${likeMaterial ? "jq-calc" : "calculator-section"}${band ? " is-band" : ""}`} id="calc">
       <div className={likeMaterial ? "jq-calc-intro" : "calculator-intro"}>
-        <span className={likeMaterial ? "section-number" : "section-number light"}>РАСЧЁТ ЗАКАЗА</span>
-        <Heading>
-          {lines.map((line, index) => (
-            <span key={line}>
-              {line}
-              {(index < lines.length - 1 || titleAccent) && <> <br /></>}
-            </span>
-          ))}
-          {titleAccent ? <em>{titleAccent}</em> : null}
-        </Heading>
+        {band ? (
+          <div className="jq-calc-head">
+            <span className={likeMaterial ? "section-number" : "section-number light"}>РАСЧЁТ ЗАКАЗА</span>
+            <Heading>
+              {lines.map((line, index) => (
+                <span key={line}>
+                  {line}
+                  {(index < lines.length - 1 || titleAccent) && <> <br /></>}
+                </span>
+              ))}
+              {titleAccent ? <em>{titleAccent}</em> : null}
+            </Heading>
+          </div>
+        ) : (
+          <>
+            <span className={likeMaterial ? "section-number" : "section-number light"}>РАСЧЁТ ЗАКАЗА</span>
+            <Heading>
+              {lines.map((line, index) => (
+                <span key={line}>
+                  {line}
+                  {(index < lines.length - 1 || titleAccent) && <> <br /></>}
+                </span>
+              ))}
+              {titleAccent ? <em>{titleAccent}</em> : null}
+            </Heading>
+          </>
+        )}
         <p>{lead}</p>
         <CalcResponder light={likeMaterial} />
         {likeMaterial && bullets?.length ? (
