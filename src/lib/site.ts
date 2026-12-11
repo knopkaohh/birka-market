@@ -847,6 +847,21 @@ export const cases = [
   },
 ] as const;
 
+/** Материалы, которые стоят в «Хитах продаж» на главной. */
+export const salesHitSlugs = [
+  "jacquard",
+  "satin",
+  "silikon",
+  "neylon",
+  "birki-karton",
+  "zip-pack",
+  "rubber",
+] as const;
+
+export function isSalesHit(slug: string) {
+  return (salesHitSlugs as readonly string[]).includes(slug);
+}
+
 export function getProduct(slug: string) {
   return products.find((item) => item.slug === slug);
 }

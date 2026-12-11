@@ -99,6 +99,8 @@ const DriftWall = ({
   const pointerRef = useRef({ x: 0, y: 0 });
   const pointerDampedRef = useRef({ x: 0, y: 0 });
   const lastTsRef = useRef<number | null>(null);
+  const onScreenRef = useRef(true);
+  const loopRef = useRef<((ts: number) => void) | null>(null);
 
   const [containerHeight, setContainerHeight] = useState(600);
   const [activeId, setActiveId] = useState<string | null>(null);
@@ -163,7 +165,43 @@ const DriftWall = ({
   );
 
   useEffect(() => {
+    const node = containerRef.current;
+    if (!node) return;
+    const resume = () => {
+      const loop = loopRef.current;
+      if (!loop || rafRef.current != null) return;
+      if (!onScreenRef.current || document.visibilityState === 'hidden') return;
+      lastTsRef.current = null;
+      rafRef.current = requestAnimationFrame(loop);
+    };
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        onScreenRef.current = entry.isIntersecting;
+        if (entry.isIntersecting) resume();
+        else lastTsRef.current = null;
+      },
+      { rootMargin: '160px 0px' }
+    );
+    observer.observe(node);
+    const onVis = () => {
+      if (document.visibilityState === 'visible') resume();
+      else lastTsRef.current = null;
+    };
+    document.addEventListener('visibilitychange', onVis);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', onVis);
+    };
+  }, []);
+
+  useEffect(() => {
     const animate = (ts: number) => {
+      const moving = onScreenRef.current && document.visibilityState !== 'hidden';
+      if (!moving) {
+        lastTsRef.current = null;
+        rafRef.current = null;
+        return;
+      }
       if (lastTsRef.current === null) lastTsRef.current = ts;
       const dt = Math.min(0.05, Math.max(0, ts - lastTsRef.current) / 1000);
       lastTsRef.current = ts;
@@ -204,8 +242,10 @@ const DriftWall = ({
       rafRef.current = requestAnimationFrame(animate);
     };
 
+    loopRef.current = animate;
     rafRef.current = requestAnimationFrame(animate);
     return () => {
+      loopRef.current = null;
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
       rafRef.current = null;
       lastTsRef.current = null;

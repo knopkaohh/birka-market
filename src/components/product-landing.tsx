@@ -17,7 +17,7 @@ import { WebsiteBand } from "@/components/website-band";
 import { SeasonNote } from "@/components/season-note";
 import { VolumePrices } from "@/components/volume-prices";
 import { landingJsonLd } from "@/lib/seo";
-import { getCategory, getProduct } from "@/lib/site";
+import { getCategory, getProduct, isSalesHit } from "@/lib/site";
 
 function heroProof(item: { value: string; label: string }) {
   const aboutRun = /^от\s/i.test(item.value) && /шт|тираж|макет|запуск|набор|издел/i.test(item.label);
@@ -130,6 +130,7 @@ export function ProductLanding({
           </div>
         </div>
         <div className="jq-hero-visual">
+          {isSalesHit(product.slug) ? <span className="jq-hit">Хит продаж</span> : null}
           {galleryPhotos.length ? (
             <DriftWall
               className="jq-hero-wall"
@@ -141,21 +142,21 @@ export function ProductLanding({
               columns={3}
               tileWidth={300}
               tileHeight={276}
-              gap={0}
+              gap={18}
               tilt={-1}
               turn={-1}
               perspective={1200}
-              depth={0}
-              speed={60}
+              depth={120}
+              speed={36}
               direction="up"
               variance={0.45}
               parallax={0.6}
               lift={64}
-              fade={0}
+              fade={0.06}
               dim={1}
               overlayColor="#fffdf8"
               overlayOpacity={0}
-              radius={0}
+              radius={17}
               roll={0}
               pauseOnHover={false}
               grayscale={false}

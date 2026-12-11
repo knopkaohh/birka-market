@@ -4,18 +4,9 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { importedPhotos } from "@/lib/imported-photos";
-import { categories, getProduct, productsByCategory } from "@/lib/site";
+import { categories, getProduct, productsByCategory, salesHitSlugs } from "@/lib/site";
 
-const hits = [
-  ["jacquard", "Жаккард"],
-  ["satin", "Сатин"],
-  ["silikon", "Силикон"],
-  ["neylon", "Нейлон"],
-  ["birki-karton", "Картон"],
-  ["zip-pack", "ZIP-пакеты"],
-] as const;
-
-const hitSlugs = new Set<string>(hits.map(([slug]) => slug));
+const hitSlugs = new Set<string>(salesHitSlugs);
 
 const otherGroups = categories
   .filter((category) => category.slug !== "sajty")
@@ -78,7 +69,7 @@ function MaterialRun({ groups }: { groups: typeof otherGroups }) {
 
 /** Хиты продаж: ровная лента карточек, без наложения. */
 export function MaterialGrid() {
-  const materials = hits.flatMap(([slug]) => {
+  const materials = salesHitSlugs.flatMap((slug) => {
     const product = getProduct(slug);
     return product ? [product] : [];
   });
