@@ -2,7 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { ArrowRight, BadgePercent, FileImage, Gem, ShieldCheck, Truck } from "lucide-react";
+import { ArrowRight, BadgePercent, FileImage, Gem, Phone, ShieldCheck, Truck } from "lucide-react";
+import { company } from "@/lib/site";
 
 const points = [
   { icon: Gem, label: "Собственное производство" },
@@ -76,6 +77,10 @@ export function HomeHero() {
             Смотреть каталог
             <ArrowRight size={18} aria-hidden="true" />
           </Link>
+          <a className="hero-btn is-ghost" href={company.phoneHref}>
+            Позвонить
+            <Phone size={18} aria-hidden="true" />
+          </a>
         </nav>
         <ul className="home-hero-points">
           {points.map((item) => (
