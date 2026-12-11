@@ -86,6 +86,7 @@ export function CalculatorBlock({
               ))}
               {titleAccent ? <em>{titleAccent}</em> : null}
             </Heading>
+            <img className="jq-calc-mark" src="/images/brand/tag-logo.png" alt="" width={52} height={48} />
           </div>
         ) : (
           <>

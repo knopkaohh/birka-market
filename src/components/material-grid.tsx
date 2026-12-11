@@ -1,5 +1,9 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { useRouter } from "next/navigation";
+import CircularCarousel from "@/components/fx/CircularCarousel";
 import { importedPhotos } from "@/lib/imported-photos";
 import { categories, getProduct, productsByCategory } from "@/lib/site";
 
@@ -73,12 +77,24 @@ function MaterialRun({ groups }: { groups: typeof otherGroups }) {
   );
 }
 
-/** Хиты продаж — обычный ряд фото, без кольца. */
+/** Хиты продаж: карусель в линию, почти без загиба. */
 export function MaterialGrid() {
+  const router = useRouter();
+  const [front, setFront] = useState(0);
   const materials = hits.flatMap(([slug]) => {
     const product = getProduct(slug);
     return product ? [product] : [];
   });
+  const items = materials.map((product) => {
+    const photo = importedPhotos[product.slug]?.[0];
+    return {
+      src: photo?.src ?? product.image,
+      alt: product.name,
+      title: product.shortName,
+      badge: "Хит продаж",
+    };
+  });
+  const current = materials[front] ?? materials[0];
 
   return (
     <section className="section materials-section" id="materials">
@@ -87,23 +103,46 @@ export function MaterialGrid() {
           Хиты <em>продаж</em>
         </h2>
       </div>
-      <div className="materials-line">
-        {materials.map((product) => {
-          const photo = importedPhotos[product.slug]?.[0];
-          return (
-            <Link key={product.slug} className="materials-hit-card" href={`/${product.slug}`}>
-              <figure>
-                <Image
-                  src={photo?.src ?? product.image}
-                  alt={product.name}
-                  fill
-                  sizes="(max-width: 900px) 42vw, 16vw"
-                />
-              </figure>
-              <strong>{product.shortName}</strong>
-            </Link>
-          );
-        })}
+      <div className="materials-stage">
+        <div className="materials-carousel">
+          <CircularCarousel
+            items={items}
+            preset="orbit"
+            intro="none"
+            cardWidth={250}
+            aspectRatio={1}
+            speed={4}
+            captions={false}
+            gap={36}
+            pin="center"
+            tilt={0}
+            perspective={5600}
+            autoplay="step"
+            interval={4}
+            direction="left"
+            momentum={0.35}
+            snap
+            pauseOnHover
+            focusOnClick
+            draggable
+            parallax={0.04}
+            stretch={0.08}
+            fadeColor="#f4f1e9"
+            depthFade={0.08}
+            innerShade={0.96}
+            cornerRadius={8}
+            onChange={setFront}
+            onItemClick={(_item, index) => {
+              const product = materials[index];
+              if (product) router.push(`/${product.slug}`);
+            }}
+          />
+        </div>
+        {current ? (
+          <Link className="materials-current" href={`/${current.slug}`}>
+            <strong>{current.shortName}</strong>
+          </Link>
+        ) : null}
       </div>
       <MaterialRun groups={otherGroups} />
       <div className="section-ornament" aria-hidden="true">
