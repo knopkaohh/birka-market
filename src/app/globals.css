@@ -3499,7 +3499,7 @@ footer .logo svg { height: 56px; }
   flex-direction: column;
   align-items: flex-start;
   gap: 16px;
-  width: min(100%, 860px);
+  width: min(100%, 1040px);
 }
 @media (min-width: 1101px) {
   .home-hero { padding-top: calc(var(--header-h, 128px) + 52px); }
@@ -3589,9 +3589,9 @@ footer .logo svg { height: 56px; }
 }
 .home-hero-points {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 14px 18px;
-  width: min(100%, 760px);
+  width: min(100%, 980px);
   margin: 10px 0 0;
   padding: 0;
   list-style: none;
@@ -4398,6 +4398,7 @@ footer .logo svg { height: 56px; }
 @media (max-width: 1100px) {
   .home-hero-watch { top: auto; bottom: 64px; }
   .home-hero-copy { width: min(100%, 640px); }
+  .home-hero-points { grid-template-columns: 1fr 1fr; width: 100%; }
 }
 @media (max-width: 760px) {
   .home-hero {
@@ -4411,6 +4412,7 @@ footer .logo svg { height: 56px; }
   .home-hero-actions { flex-direction: column; align-items: stretch; width: 100%; }
   .hero-btn { width: 100%; min-height: 52px; font-size: 17px; }
   .home-hero-points { grid-template-columns: 1fr 1fr; width: 100%; }
+  .home-hero-points li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .home-hero-watch {
     position: relative;
     top: auto;

@@ -1,24 +1,64 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { ArrowRight, BadgePercent, Gem, ShieldCheck, Truck } from "lucide-react";
+import { ArrowRight, BadgePercent, FileImage, Gem, ShieldCheck, Truck } from "lucide-react";
 
 const points = [
   { icon: Gem, label: "Собственное производство" },
   { icon: BadgePercent, label: "Скидки от тиража" },
   { icon: ShieldCheck, label: "Контроль качества" },
   { icon: Truck, label: "Быстрый расчёт и доставка" },
+  { icon: FileImage, label: "Бесплатный макет от 5 000 шт." },
 ];
 
-/** Первый экран: фото производства и короткий вход в каталог, без фонового видео. */
+const PLAYBACK_RATE = 0.5;
+
+/** Первый экран: тихое видео производства на половинной скорости и вход в каталог. */
 export function HomeHero() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const saveData = "connection" in navigator && Boolean((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData);
+    if (reduce || saveData) return;
+
+    const slow = () => {
+      if (video.playbackRate !== PLAYBACK_RATE) video.playbackRate = PLAYBACK_RATE;
+    };
+    slow();
+    video.addEventListener("play", slow);
+    video.addEventListener("ratechange", slow);
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry) return;
+      if (entry.isIntersecting) void video.play().catch(() => {});
+      else video.pause();
+    }, { threshold: 0.2 });
+    observer.observe(video);
+    return () => {
+      observer.disconnect();
+      video.removeEventListener("play", slow);
+      video.removeEventListener("ratechange", slow);
+    };
+  }, []);
+
   return (
     <section className="home-hero">
-      <img
+      <video
+        ref={videoRef}
         className="home-hero-media"
-        src="/images/hero-poster.jpg"
-        alt=""
-        width={1920}
-        height={1080}
-      />
+        poster="/images/hero-poster.jpg"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        aria-hidden="true"
+      >
+        <source src="/video/hero.mp4" type="video/mp4" />
+      </video>
       <div className="home-hero-scrim" aria-hidden="true" />
       <div className="home-hero-copy">
         <p className="home-hero-kicker">Производство изделий с вашим дизайном</p>
