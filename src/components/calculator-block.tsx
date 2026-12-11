@@ -13,6 +13,18 @@ type FormSeed = {
   variant?: string;
 };
 
+function leadNote(lead: string) {
+  if (lead.startsWith("Можно не знать точных параметров.")) {
+    return {
+      title: "Можно не знать точных параметров.",
+      rest: "Оставьте телефон — менеджер уточнит задачу и подготовит расчёт.",
+    };
+  }
+  const cut = lead.indexOf(". ");
+  if (cut === -1) return { title: lead, rest: "" };
+  return { title: lead.slice(0, cut + 1), rest: lead.slice(cut + 2) };
+}
+
 function withQuery(base: FormSeed): FormSeed {
   const params = new URLSearchParams(window.location.search);
   if (![...params.keys()].length) return base;
@@ -40,8 +52,8 @@ export function CalculatorBlock({
   lead = "Можно не знать точных параметров. Оставьте телефон — менеджер свяжется в течение 10 минут, уточнит задачу и подготовит расчёт.",
   heading = "h2",
   surface = "material",
-  bullets = ["Быстрый расчёт", "Своё производство", "Макет до печати"],
-  band = false,
+  bullets = ["Быстрый расчёт", "Своё производство", "Бесплатный макет от 5 000 шт."],
+  band = true,
   defaultQuantity,
   variants,
   defaultVariant,
@@ -61,6 +73,7 @@ export function CalculatorBlock({
 }) {
   const lines = title.split("\n");
   const Heading = heading;
+  const note = leadNote(lead);
   const likeMaterial = surface === "material";
   const [filled, setFilled] = useState<FormSeed>({
     product: defaultProduct,
@@ -109,8 +122,8 @@ export function CalculatorBlock({
         {band ? (
           <div className="jq-calc-copy">
             <p>
-              <strong>Можно не знать точных параметров.</strong>
-              <span>Оставьте телефон — менеджер уточнит задачу и подготовит расчёт.</span>
+              <strong>{note.title}</strong>
+              {note.rest ? <span>{note.rest}</span> : null}
             </p>
             <CalcResponder light={likeMaterial} />
           </div>
