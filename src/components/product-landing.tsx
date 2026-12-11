@@ -266,21 +266,6 @@ export function ProductLanding({
       />
 
       <MaterialDetails content={content} usedPhotos={usedPhotos} />
-
-      <section className="jq-final">
-        <div>
-          <span className="section-number">06 / ЗАЯВКА</span>
-          <h2>
-            {content.finalTitle.split("\n").map((line) => (
-              <span key={line}>
-                {line}
-                <br />
-              </span>
-            ))}
-          </h2>
-          <p>{content.finalText}</p>
-        </div>
-      </section>
     </>
   );
 }

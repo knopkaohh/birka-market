@@ -8,6 +8,10 @@ import { photoKey } from "@/lib/photo-id";
 import { firstUniquePhoto } from "@/lib/photos";
 import { getProduct } from "@/lib/site";
 
+function isSpecRepeat(question: string) {
+  return /минимальн|сколько занимает|почему минимум|хватит ли \d/i.test(question);
+}
+
 export function MaterialDetails({
   content,
   usedPhotos,
@@ -16,6 +20,7 @@ export function MaterialDetails({
   usedPhotos?: Set<string>;
 }) {
   const related = content.complement.map((slug) => getProduct(slug)).filter(Boolean);
+  const questions = content.faq.filter((item) => !isSpecRepeat(item.q));
   const seen = usedPhotos ?? new Set<string>();
   const onProductPhoto = firstUniquePhoto(
     content.onProduct.map((item) => ({ src: item.image, alt: item.title })),
@@ -29,13 +34,16 @@ export function MaterialDetails({
         <h2>
           <GoldEnd text={content.detailsTitle ?? "Подробнее о материале"} />
         </h2>
-        <p>{content.detailsIntro ?? "Техника, условия и ответы — по желанию, после расчёта."}</p>
+        <p>
+          {content.detailsIntro ??
+            "Куда ставить, что прислать к запуску и что проверяем перед отгрузкой. Тираж, срок и параметры материала — в таблице выше."}
+        </p>
       </div>
       <Accordion className="jq-more-list" multiple defaultValue={[]}>
         <AccordionItem value="material" className="jq-more-item">
           <AccordionTrigger className="jq-more-trigger">
             <span>01</span>
-            Материал и задача
+            Когда этот вариант уместен
           </AccordionTrigger>
           <AccordionContent className="jq-more-panel">
             <div className="jq-reasons">
@@ -44,20 +52,6 @@ export function MaterialDetails({
                   <span>0{index + 1}</span>
                   <h3>{item.title}</h3>
                   <p>{item.text}</p>
-                </article>
-              ))}
-            </div>
-            <div className="jq-specs">
-              {content.specs.map((item) => (
-                <article key={item.title}>
-                  <h3>{item.title}</h3>
-                  <p>
-                    {item.text.split("\n").map((line, index) => (
-                      <span className="spec-line" key={`${item.title}-${index}`}>
-                        {line}
-                      </span>
-                    ))}
-                  </p>
                 </article>
               ))}
             </div>
@@ -75,7 +69,7 @@ export function MaterialDetails({
         <AccordionItem value="making" className="jq-more-item">
           <AccordionTrigger className="jq-more-trigger">
             <span>02</span>
-            На изделии и в производстве
+            Посадка и что прислать к запуску
           </AccordionTrigger>
           <AccordionContent className="jq-more-panel">
             <p className="jq-more-lead">{content.onProductIntro}</p>
@@ -114,19 +108,9 @@ export function MaterialDetails({
         <AccordionItem value="terms" className="jq-more-item">
           <AccordionTrigger className="jq-more-trigger">
             <span>03</span>
-            Условия, проверка и комплект
+            Проверка и комплект
           </AccordionTrigger>
           <AccordionContent className="jq-more-panel">
-            <div className="jq-more-dark">
-              <div className="jq-term-grid">
-                {content.terms.map((item) => (
-                  <article key={item.label}>
-                    <strong>{item.value}</strong>
-                    <span>{item.label}</span>
-                  </article>
-                ))}
-              </div>
-            </div>
             <div className="jq-checks">
               {content.checks.map((item) => (
                 <article key={item.title}>
@@ -153,6 +137,7 @@ export function MaterialDetails({
           </AccordionContent>
         </AccordionItem>
 
+        {questions.length > 0 ? (
         <AccordionItem value="faq" className="jq-more-item">
           <AccordionTrigger className="jq-more-trigger">
             <span>04</span>
@@ -160,7 +145,7 @@ export function MaterialDetails({
           </AccordionTrigger>
           <AccordionContent className="jq-more-panel">
             <div className="jq-more-faq">
-              {content.faq.map((item) => (
+              {questions.map((item) => (
                 <article key={item.q}>
                   <h3>{item.q}</h3>
                   <p>{item.a}</p>
@@ -169,6 +154,7 @@ export function MaterialDetails({
             </div>
           </AccordionContent>
         </AccordionItem>
+        ) : null}
       </Accordion>
     </section>
   );
