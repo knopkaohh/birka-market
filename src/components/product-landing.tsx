@@ -13,6 +13,7 @@ import { importedPhotos } from "@/lib/imported-photos";
 import { photoKey } from "@/lib/photo-id";
 import { takeUniquePhoto, usablePhoto } from "@/lib/photos";
 import { MaterialCatalog } from "@/components/material-catalog";
+import { WebsiteBand } from "@/components/website-band";
 import { SeasonNote } from "@/components/season-note";
 import { VolumePrices } from "@/components/volume-prices";
 import { landingJsonLd } from "@/lib/seo";
@@ -278,6 +279,7 @@ export function ProductLanding({
       />
 
       <MaterialDetails content={content} />
+      <WebsiteBand />
     </>
   );
 }
