@@ -1051,7 +1051,7 @@ const CircularCarousel = ({
       }
       role="region"
       aria-roledescription="carousel"
-      aria-label="Наши материалы"
+      aria-label="Хиты продаж"
       tabIndex={0}
       data-axis={axis}
       data-shape={shape}
