@@ -4407,12 +4407,13 @@ footer .logo svg { height: 56px; }
     margin-top: 0;
     align-items: stretch;
     justify-content: flex-end;
-    padding: calc(var(--header-h, 108px) + env(safe-area-inset-top) + 16px) 18px calc(28px + env(safe-area-inset-bottom));
+    padding: calc(var(--header-h, 108px) + env(safe-area-inset-top) + 4px) 18px calc(84px + env(safe-area-inset-bottom));
   }
-  .home-hero h1 { max-width: none; font-size: clamp(34px, 9.4vw, 48px); }
-  .home-hero-actions { flex-direction: column; flex-wrap: nowrap; align-items: stretch; width: 100%; }
-  .hero-btn { width: 100%; min-height: 52px; font-size: 17px; }
-  .home-hero-points { grid-template-columns: 1fr 1fr; width: 100%; }
+  .home-hero h1 { max-width: none; font-size: clamp(32px, 8.6vw, 44px); }
+  .home-hero-copy { gap: 10px; }
+  .home-hero-actions { flex-direction: column; flex-wrap: nowrap; align-items: stretch; width: 100%; gap: 8px; margin-top: 0; }
+  .hero-btn { width: 100%; min-height: 46px; font-size: 16px; }
+  .home-hero-points { grid-template-columns: 1fr 1fr; width: 100%; gap: 8px 12px; margin-top: 2px; }
   .home-hero-points li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .home-hero-watch {
     position: relative;

@@ -77,10 +77,14 @@ export function HomeHero() {
             Смотреть каталог
             <ArrowRight size={18} aria-hidden="true" />
           </Link>
-          <a className="hero-btn is-ghost" href={company.phoneHref}>
+          <a className="hero-btn" href={company.phoneHref}>
             Позвонить
             <Phone size={18} aria-hidden="true" />
           </a>
+          <Link className="hero-btn is-ghost" href="/kak-vybrat">
+            Как выбрать
+            <ArrowRight size={18} aria-hidden="true" />
+          </Link>
         </nav>
         <ul className="home-hero-points">
           {points.map((item) => (
