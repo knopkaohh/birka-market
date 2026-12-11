@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { Check } from "lucide-react";
 import { LeadForm } from "@/components/lead-form";
 import { CalcResponder } from "@/components/calc-responder";
@@ -79,13 +79,15 @@ export function CalculatorBlock({
             <span className={likeMaterial ? "section-number" : "section-number light"}>РАСЧЁТ ЗАКАЗА</span>
             <Heading>
               {lines.map((line, index) => (
-                <span key={line} className={index === 0 ? "jq-calc-word" : undefined}>
-                  {line}
-                  {index === 0 ? (
-                    <img className="jq-calc-mark" src="/images/brand/tag-logo.png" alt="" width={64} height={59} />
-                  ) : null}
+                <Fragment key={line}>
+                  <span className={index === 0 ? "jq-calc-word" : undefined}>
+                    {line}
+                    {index === 0 ? (
+                      <img className="jq-calc-mark" src="/images/brand/tag-logo.png" alt="" width={64} height={59} />
+                    ) : null}
+                  </span>
                   {(index < lines.length - 1 || titleAccent) && <br />}
-                </span>
+                </Fragment>
               ))}
               {titleAccent ? <em>{titleAccent}</em> : null}
             </Heading>
@@ -104,8 +106,20 @@ export function CalculatorBlock({
             </Heading>
           </>
         )}
-        <p>{lead}</p>
-        <CalcResponder light={likeMaterial} />
+        {band ? (
+          <div className="jq-calc-copy">
+            <p>
+              <strong>Можно не знать точных параметров.</strong>
+              <span>Оставьте телефон — менеджер уточнит задачу и подготовит расчёт.</span>
+            </p>
+            <CalcResponder light={likeMaterial} />
+          </div>
+        ) : (
+          <>
+            <p>{lead}</p>
+            <CalcResponder light={likeMaterial} />
+          </>
+        )}
         {likeMaterial && bullets?.length ? (
           <ul>
             {bullets.map((item) => (
