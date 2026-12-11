@@ -217,23 +217,20 @@ export function ProductLanding({
           </h2>
           <p>{content.quotesIntro}</p>
         </div>
-        <table className="jq-tech-table">
-          <caption>Параметры материала, тираж и срок</caption>
-          <tbody>
-            {specRows(content.specs, product.minQty, product.leadTime).map((item) => (
-              <tr key={item.title}>
-                <th scope="row">{item.title}</th>
-                <td>
-                  {item.text.split("\n").map((line, index) => (
-                    <span className="spec-line" key={`${item.title}-${index}`}>
-                      {line}
-                    </span>
-                  ))}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <div className="jq-spec-grid">
+          {specRows(content.specs, product.minQty, product.leadTime).map((item) => (
+            <article key={item.title}>
+              <h3>{item.title}</h3>
+              <p>
+                {item.text.split("\n").map((line, index) => (
+                  <span className="spec-line" key={`${item.title}-${index}`}>
+                    {line}
+                  </span>
+                ))}
+              </p>
+            </article>
+          ))}
+        </div>
         <VolumePrices quotes={content.quotes} />
         <SeasonNote />
         <div className="jq-quotes">
@@ -241,16 +238,31 @@ export function ProductLanding({
             <article className="jq-quote" key={`${item.qty}-${item.size}-${item.spec}`}>
               <strong>{item.price}</strong>
               <span className="jq-quote-unit">{content.quoteUnit ?? "за штуку"}</span>
-              <ul>
-                <li>{item.qty}</li>
-                <li>{item.size}</li>
-                <li>{item.spec}</li>
-                <li>{item.time}</li>
-              </ul>
+              <dl>
+                <div>
+                  <dt>Тираж</dt>
+                  <dd>{item.qty}</dd>
+                </div>
+                <div>
+                  <dt>Размер</dt>
+                  <dd>{item.size}</dd>
+                </div>
+                <div>
+                  <dt>Параметр</dt>
+                  <dd>{item.spec}</dd>
+                </div>
+                <div>
+                  <dt>Срок</dt>
+                  <dd>{item.time}</dd>
+                </div>
+              </dl>
             </article>
           ))}
         </div>
-        <p className="jq-price-note">Актуальный прайс уточняйте у менеджера. Бесплатный макет — при заказе от 5 000 шт. за тираж.</p>
+        <p className="jq-price-note">
+          Цифры — ориентир, точный расчёт готовит менеджер. Если файла нет, макет делает наш дизайнер: цена зависит от
+          сложности. При заказе от 5 000 шт. за тираж макет бесплатный.
+        </p>
       </section>
 
       <MaterialCatalog slug={content.slug} />
@@ -265,7 +277,7 @@ export function ProductLanding({
         title={"Расчёт\nзаказа"}
       />
 
-      <MaterialDetails content={content} usedPhotos={usedPhotos} />
+      <MaterialDetails content={content} />
     </>
   );
 }
