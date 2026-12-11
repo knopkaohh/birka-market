@@ -1,63 +1,67 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
-import { ArrowRight, BadgePercent, ChevronDown, Gem, Play, ShieldCheck, Truck, X } from "lucide-react";
-
-const rise = { duration: 0.9, ease: [0.22, 1, 0.36, 1] as const };
+import { ArrowRight, BadgePercent, FileImage, Gem, Phone, ShieldCheck, Truck } from "lucide-react";
+import { company } from "@/lib/site";
 
 const points = [
   { icon: Gem, label: "Собственное производство" },
   { icon: BadgePercent, label: "Скидки от тиража" },
   { icon: ShieldCheck, label: "Контроль качества" },
   { icon: Truck, label: "Быстрый расчёт и доставка" },
+  { icon: FileImage, label: "Бесплатный макет от 5 000 шт." },
 ];
 
-/** Первый экран: текущее видео на всю область, текст как на макете. */
+const PLAYBACK_RATE = 0.5;
+
+/** Первый экран: тихое видео производства на половинной скорости и вход в каталог. */
 export function HomeHero() {
-  const [videoOpen, setVideoOpen] = useState(false);
-  const dialogVideo = useRef<HTMLVideoElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
-    if (!videoOpen) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setVideoOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    const video = dialogVideo.current;
-    if (video) {
-      video.muted = true;
-      void video.play().catch(() => {});
-    }
-    return () => window.removeEventListener("keydown", onKey);
-  }, [videoOpen]);
-
-  const scrollNext = () => {
+    const video = videoRef.current;
+    if (!video) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document.getElementById("posle-hero")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
-  };
+    const saveData = "connection" in navigator && Boolean((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData);
+    if (reduce || saveData) return;
+
+    const slow = () => {
+      if (video.playbackRate !== PLAYBACK_RATE) video.playbackRate = PLAYBACK_RATE;
+    };
+    slow();
+    video.addEventListener("play", slow);
+    video.addEventListener("ratechange", slow);
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry) return;
+      if (entry.isIntersecting) void video.play().catch(() => {});
+      else video.pause();
+    }, { threshold: 0.2 });
+    observer.observe(video);
+    return () => {
+      observer.disconnect();
+      video.removeEventListener("play", slow);
+      video.removeEventListener("ratechange", slow);
+    };
+  }, []);
 
   return (
     <section className="home-hero">
       <video
+        ref={videoRef}
         className="home-hero-media"
+        poster="/images/hero-poster.jpg"
         autoPlay
         muted
         loop
         playsInline
-        poster="/images/hero-poster.jpg"
+        preload="metadata"
         aria-hidden="true"
       >
         <source src="/video/hero.mp4" type="video/mp4" />
       </video>
       <div className="home-hero-scrim" aria-hidden="true" />
-      <motion.div
-        className="home-hero-copy"
-        initial={{ opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={rise}
-      >
+      <div className="home-hero-copy">
         <p className="home-hero-kicker">Производство изделий с вашим дизайном</p>
         <h1>
           <span>Производство</span> <br />
@@ -73,6 +77,14 @@ export function HomeHero() {
             Смотреть каталог
             <ArrowRight size={18} aria-hidden="true" />
           </Link>
+          <a className="hero-btn hero-btn-call" href={company.phoneHref}>
+            Позвонить
+            <Phone size={18} aria-hidden="true" />
+          </a>
+          <Link className="hero-btn is-ghost hero-btn-more" href="/kak-vybrat">
+            Как выбрать
+            <ArrowRight size={18} aria-hidden="true" />
+          </Link>
         </nav>
         <ul className="home-hero-points">
           {points.map((item) => (
@@ -82,28 +94,7 @@ export function HomeHero() {
             </li>
           ))}
         </ul>
-      </motion.div>
-      <button type="button" className="home-hero-watch" onClick={() => setVideoOpen(true)}>
-        <span className="home-hero-play" aria-hidden="true">
-          <Play size={18} fill="currentColor" />
-        </span>
-        Смотреть видео
-      </button>
-      <button type="button" className="home-hero-scroll" onClick={scrollNext}>
-        Листайте вниз
-        <ChevronDown size={16} aria-hidden="true" />
-      </button>
-      {videoOpen ? (
-        <div className="hero-video-layer" role="dialog" aria-modal="true" aria-label="Видео производства">
-          <button type="button" className="hero-video-backdrop" aria-label="Закрыть видео" onClick={() => setVideoOpen(false)} />
-          <div className="hero-video-frame">
-            <video ref={dialogVideo} src="/video/hero.mp4" controls playsInline poster="/images/hero-poster.jpg" />
-            <button type="button" className="hero-video-close" onClick={() => setVideoOpen(false)} aria-label="Закрыть">
-              <X size={18} />
-            </button>
-          </div>
-        </div>
-      ) : null}
+      </div>
     </section>
   );
 }

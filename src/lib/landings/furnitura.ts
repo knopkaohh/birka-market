@@ -219,7 +219,7 @@ export const elasticLanding: LandingContent = {
       tone: "ink",
     },
   ],
-  galleryTitle: "Резинка и стропа с наших станов",
+  galleryTitle: "Резинка и стропа с наших станков",
   galleryIntro: "Пояса, отделка, силовые ленты — тканый логотип в длину, не в ярлык.",
   gallery: gallery("elastic", [
     "Жаккардовая резинка с логотипом",

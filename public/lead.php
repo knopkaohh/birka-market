@@ -313,6 +313,9 @@ $lead = [
     'product' => $product,
     'quantity' => field('quantity'),
     'comment' => field('comment'),
+    'role' => field('role'),
+    'monthly' => field('monthly'),
+    'companyInn' => field('companyInn'),
     'variant' => field('variant'),
     'size' => field('size'),
     'colors' => field('colors'),
@@ -352,6 +355,9 @@ $rows = [
     'О себе' => $lead['about'],
     'Страница' => $lead['page'] !== '' ? 'https://birka-market.ru' . $lead['page'] : '',
     'Файл' => $fileName,
+    'Кто вы' => field('role'),
+    'Изделий в месяц' => field('monthly'),
+    'Компания / ИНН' => field('companyInn'),
     'Комментарий' => $lead['comment'],
 ];
 $lines = ['Новая заявка — ' . $title, ''];

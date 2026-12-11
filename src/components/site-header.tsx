@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { ArrowDownRight, Mail, Menu, Phone, X } from "lucide-react";
+import { ArrowDownRight, Mail, Menu, X } from "lucide-react";
 import { LogoMark } from "@/components/logo";
 import { HeaderMessengers } from "@/components/messengers";
 import { scrollPageTop } from "@/lib/scroll-top";
@@ -65,9 +65,6 @@ export function SiteHeader({
   return (
     <header ref={headerRef} className={`site-header${onHome ? " is-home" : ""}${onHome && overVideo ? " is-over-video" : ""}`}>
       <div className="header-inner">
-        <p className="header-brandlab">
-          лаборатория <em>брендов</em>
-        </p>
         <Link
           className="header-mark"
           href="/"
@@ -131,12 +128,12 @@ export function SiteHeader({
           <div className="header-actions-line">
             <div className="header-phones">
               <a className="phone-link" href={company.phoneHref}>
-                <Phone size={14} />
-                {company.phone}
+                <small>{company.phoneLabel}</small>
+                <strong>{company.phone}</strong>
               </a>
               <a className="phone-link" href={company.phone2Href}>
-                <Phone size={14} />
-                {company.phone2}
+                <small>{company.phone2Label}</small>
+                <strong>{company.phone2}</strong>
               </a>
             </div>
             <Link className="header-calc" href="/raschet" prefetch={false}>

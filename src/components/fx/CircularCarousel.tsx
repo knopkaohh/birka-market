@@ -7,6 +7,7 @@ export interface CircularCarouselItem {
   alt?: string;
   title?: string;
   subtitle?: string;
+  badge?: string;
 }
 
 export type CircularCarouselPreset = 'cylinder' | 'orbit' | 'wheel' | 'panorama';
@@ -1050,7 +1051,7 @@ const CircularCarousel = ({
       }
       role="region"
       aria-roledescription="carousel"
-      aria-label="Наши материалы"
+      aria-label="Хиты продаж"
       tabIndex={0}
       data-axis={axis}
       data-shape={shape}
@@ -1085,6 +1086,14 @@ const CircularCarousel = ({
                 >
                   {tiles.map(tile => renderTile(item, tile, false, index))}
                   {layout.backfaces && tiles.map(tile => renderTile(item, tile, true, index))}
+                  {item.badge && index === active ? (
+                    <span
+                      className="cc-hit"
+                      style={{ left: -cardW / 2 + 14, top: -cardH / 2 + 14 }}
+                    >
+                      {item.badge}
+                    </span>
+                  ) : null}
                 </div>
               ))}
             </div>

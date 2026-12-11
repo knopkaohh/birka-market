@@ -64,11 +64,17 @@ export function FloatingContact() {
             </button>
             <a href={company.phoneHref}>
               <Phone size={16} />
-              {company.phone}
+              <span>
+                <small>{company.phoneLabel}</small>
+                {company.phone}
+              </span>
             </a>
             <a href={company.phone2Href}>
               <Phone size={16} />
-              {company.phone2}
+              <span>
+                <small>{company.phone2Label}</small>
+                {company.phone2}
+              </span>
             </a>
             <a href={company.telegram} target="_blank" rel="noreferrer">
               <Send size={16} />

@@ -20,10 +20,12 @@ export function Footer() {
         <div className="footer-contact">
           <span className="footer-heading-amber">Связь с нами</span>
           <a className="footer-phone" href={company.phoneHref}>
-            {company.phone}
+            <small>{company.phoneLabel}</small>
+            <strong>{company.phone}</strong>
           </a>
           <a className="footer-phone" href={company.phone2Href}>
-            {company.phone2}
+            <small>{company.phone2Label}</small>
+            <strong>{company.phone2}</strong>
           </a>
           <div className="footer-messengers">
             <a href={company.max} target="_blank" rel="noreferrer" aria-label="Написать в Макс">
@@ -72,6 +74,7 @@ export function Footer() {
           <img className="footer-tag" src="/images/brand/tag-logo.png" alt="Бирка Маркет" width={84} height={78} />
           <span className="footer-heading-amber">Компания</span>
           <Link href="/o-kompanii">О нас</Link>
+          <Link href="/dlya-opta">Для производств и сетей</Link>
           <Link href="/rabota">Работа у нас</Link>
           <Link href="/kontakty">Контакты</Link>
           <Link href="/dokumenty">Документы</Link>
