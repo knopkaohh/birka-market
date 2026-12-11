@@ -125,19 +125,35 @@ export default function Home() {
       </section>
       <PartnersMarquee />
       <YandexMap />
-      <section className="section home-sites">
-        <div>
+      <section className="home-sites" aria-labelledby="home-sites-title">
+        <div className="home-sites-photos" aria-hidden="true">
+          <div className="home-sites-photo">
+            <Image src="/images/websites/site-02.jpg" alt="" fill sizes="(max-width: 980px) 46vw, 18vw" />
+          </div>
+          <div className="home-sites-photo">
+            <Image src="/images/websites/site-05.jpg" alt="" fill sizes="(max-width: 980px) 46vw, 18vw" />
+          </div>
+        </div>
+        <div className="home-sites-copy">
           <span className="section-number">ДОПОЛНИТЕЛЬНО</span>
-          <h2>
+          <h2 id="home-sites-title">
             Создание сайтов <em>и редизайн</em>
           </h2>
           <p>
             Если маркировка уже собрана, можем собрать сайт бренда: структура, стиль и понятный первый экран. Это
             дополнение к производству.
           </p>
-          <Link className="text-link" href="/sozdanie-sajtov">
+          <Link className="home-sites-cta" href="/sozdanie-sajtov">
             Смотреть услугу
           </Link>
+        </div>
+        <div className="home-sites-photos" aria-hidden="true">
+          <div className="home-sites-photo">
+            <Image src="/images/websites/site-01.jpg" alt="" fill sizes="(max-width: 980px) 46vw, 18vw" />
+          </div>
+          <div className="home-sites-photo">
+            <Image src="/images/websites/site-03.jpg" alt="" fill sizes="(max-width: 980px) 46vw, 18vw" />
+          </div>
         </div>
       </section>
     </>
