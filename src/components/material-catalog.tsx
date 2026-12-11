@@ -1,7 +1,19 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { PhotoFrame } from "@/components/photo-frame";
-import { catalogByMaterial, catalogHref, catalogOrderHref, type CatalogItem } from "@/lib/catalog";
+import { catalogByMaterial, catalogHref, type CatalogItem } from "@/lib/catalog";
+
+function strongExamples(items: CatalogItem[]) {
+  const ranked = items
+    .map((item) => {
+      const description = item.description.trim();
+      const hasRun = /\d/.test(description) && description !== item.title.trim();
+      const detailed = description.length > item.title.trim().length + 12;
+      return { item, score: (hasRun ? 2 : 0) + (detailed ? 1 : 0) };
+    })
+    .sort((a, b) => b.score - a.score);
+  const strong = ranked.filter((entry) => entry.score >= 2).map((entry) => entry.item);
+  return (strong.length >= 6 ? strong : ranked.filter((entry) => entry.score > 0).map((entry) => entry.item)).slice(0, 8);
+}
 
 export function catalogBlurb(item: CatalogItem) {
   if (item.description && item.description !== item.title) return item.description;
@@ -13,14 +25,14 @@ export function MaterialCatalog({
   slug,
   except,
   title = "Каталог примеров",
-  intro = "Готовые комплекты с производства. Карточка открывает страницу примера, кнопка считает ваш заказ по этому образцу.",
+  intro = "Готовые комплекты с производства: фото, описание и тираж. Заказ считается в одной форме ниже.",
 }: {
   slug: string;
   except?: string;
   title?: string;
   intro?: string;
 }) {
-  const items = catalogByMaterial(slug).filter((item) => item.path !== except);
+  const items = strongExamples(catalogByMaterial(slug).filter((item) => item.path !== except));
   if (!items.length) return null;
 
   return (
@@ -48,10 +60,6 @@ export function MaterialCatalog({
                 <Link href={catalogHref(item)}>{item.title}</Link>
               </h3>
               <p>{catalogBlurb(item)}</p>
-              <Link className="catalog-order" href={catalogOrderHref(item)}>
-                Рассчитать свой заказ
-                <ArrowRight size={16} />
-              </Link>
             </div>
           </article>
         ))}

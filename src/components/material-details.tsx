@@ -32,10 +32,10 @@ export function MaterialDetails({
         <p>{content.detailsIntro ?? "Техника, условия и ответы — по желанию, после расчёта."}</p>
       </div>
       <Accordion className="jq-more-list" multiple defaultValue={[]}>
-        <AccordionItem value="reasons" className="jq-more-item">
+        <AccordionItem value="material" className="jq-more-item">
           <AccordionTrigger className="jq-more-trigger">
             <span>01</span>
-            {content.reasonsTitle}
+            Материал и задача
           </AccordionTrigger>
           <AccordionContent className="jq-more-panel">
             <div className="jq-reasons">
@@ -47,15 +47,6 @@ export function MaterialDetails({
                 </article>
               ))}
             </div>
-          </AccordionContent>
-        </AccordionItem>
-
-        <AccordionItem value="specs" className="jq-more-item">
-          <AccordionTrigger className="jq-more-trigger">
-            <span>02</span>
-            Технические возможности
-          </AccordionTrigger>
-          <AccordionContent className="jq-more-panel">
             <div className="jq-specs">
               {content.specs.map((item) => (
                 <article key={item.title}>
@@ -70,15 +61,6 @@ export function MaterialDetails({
                 </article>
               ))}
             </div>
-          </AccordionContent>
-        </AccordionItem>
-
-        <AccordionItem value="fit" className="jq-more-item">
-          <AccordionTrigger className="jq-more-trigger">
-            <span>03</span>
-            {content.fitTitle}
-          </AccordionTrigger>
-          <AccordionContent className="jq-more-panel">
             <div className="jq-fit">
               {content.fit.map((item) => (
                 <article key={item.title}>
@@ -90,10 +72,10 @@ export function MaterialDetails({
           </AccordionContent>
         </AccordionItem>
 
-        <AccordionItem value="onproduct" className="jq-more-item">
+        <AccordionItem value="making" className="jq-more-item">
           <AccordionTrigger className="jq-more-trigger">
-            <span>04</span>
-            {content.onProductTitle}
+            <span>02</span>
+            На изделии и в производстве
           </AccordionTrigger>
           <AccordionContent className="jq-more-panel">
             <p className="jq-more-lead">{content.onProductIntro}</p>
@@ -115,15 +97,6 @@ export function MaterialDetails({
                 </article>
               ))}
             </div>
-          </AccordionContent>
-        </AccordionItem>
-
-        <AccordionItem value="process" className="jq-more-item">
-          <AccordionTrigger className="jq-more-trigger">
-            <span>05</span>
-            {content.processTitle ?? "От заявки до готового тиража"}
-          </AccordionTrigger>
-          <AccordionContent className="jq-more-panel">
             <div className="jq-more-dark">
               <div className="jq-steps">
                 {content.steps.map(([title, text], index) => (
@@ -140,8 +113,8 @@ export function MaterialDetails({
 
         <AccordionItem value="terms" className="jq-more-item">
           <AccordionTrigger className="jq-more-trigger">
-            <span>06</span>
-            Условия для спокойного запуска
+            <span>03</span>
+            Условия, проверка и комплект
           </AccordionTrigger>
           <AccordionContent className="jq-more-panel">
             <div className="jq-more-dark">
@@ -154,15 +127,6 @@ export function MaterialDetails({
                 ))}
               </div>
             </div>
-          </AccordionContent>
-        </AccordionItem>
-
-        <AccordionItem value="checks" className="jq-more-item">
-          <AccordionTrigger className="jq-more-trigger">
-            <span>07</span>
-            Проверяем не только внешний вид
-          </AccordionTrigger>
-          <AccordionContent className="jq-more-panel">
             <div className="jq-checks">
               {content.checks.map((item) => (
                 <article key={item.title}>
@@ -172,15 +136,6 @@ export function MaterialDetails({
                 </article>
               ))}
             </div>
-          </AccordionContent>
-        </AccordionItem>
-
-        <AccordionItem value="complement" className="jq-more-item">
-          <AccordionTrigger className="jq-more-trigger">
-            <span>08</span>
-            Дополните комплект
-          </AccordionTrigger>
-          <AccordionContent className="jq-more-panel">
             <p className="jq-more-lead">{content.complementIntro}</p>
             <div className="product-grid">
               {related.map((item, index) => {
@@ -192,7 +147,7 @@ export function MaterialDetails({
                 }
                 if (seen.has(photoKey(image)) && image === item.image) return null;
                 seen.add(photoKey(image));
-                return <ProductCard key={item.slug} product={item} index={index} image={image} />;
+                return <ProductCard key={item.slug} product={item} index={index} image={image} order={false} />;
               })}
             </div>
           </AccordionContent>
@@ -200,7 +155,7 @@ export function MaterialDetails({
 
         <AccordionItem value="faq" className="jq-more-item">
           <AccordionTrigger className="jq-more-trigger">
-            <span>09</span>
+            <span>04</span>
             Вопросы и ответы
           </AccordionTrigger>
           <AccordionContent className="jq-more-panel">

@@ -315,6 +315,23 @@ export function LeadForm({
           </select>
         </div>
       )}
+      <div className="field">
+        <label htmlFor="role">Вы бренд, производство или маркетплейс-селлер?</label>
+        <select id="role" name="role" defaultValue="">
+          <option value="">Выберите</option>
+          <option value="Бренд">Бренд</option>
+          <option value="Производство">Производство</option>
+          <option value="Маркетплейс-селлер">Маркетплейс-селлер</option>
+        </select>
+      </div>
+      <div className="field">
+        <label htmlFor="monthly">Сколько изделий в месяц?</label>
+        <Input id="monthly" name="monthly" placeholder="Например, 2 000" />
+      </div>
+      <div className="field full">
+        <label htmlFor="companyInn">Компания / ИНН</label>
+        <Input id="companyInn" name="companyInn" placeholder="Необязательно" />
+      </div>
       <div className="field full">
         <label htmlFor="comment">Комментарий</label>
         <Textarea id="comment" name="comment" placeholder={fields.commentPlaceholder} defaultValue={defaultComment} />

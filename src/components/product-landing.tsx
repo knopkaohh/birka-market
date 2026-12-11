@@ -8,13 +8,29 @@ import DriftWall from "@/components/fx/DriftWall";
 import { MaterialPhotos } from "@/components/material-photos";
 import { PhotoFrame } from "@/components/photo-frame";
 import type { LandingContent, QuotePrefill } from "@/lib/landings/types";
-import { quoteComment, quoteHref, quoteQuantity } from "@/lib/landings/types";
+import { quoteComment, quoteQuantity } from "@/lib/landings/types";
 import { importedPhotos } from "@/lib/imported-photos";
 import { photoKey } from "@/lib/photo-id";
 import { takeUniquePhoto, usablePhoto } from "@/lib/photos";
 import { MaterialCatalog } from "@/components/material-catalog";
+import { SeasonNote } from "@/components/season-note";
+import { VolumePrices } from "@/components/volume-prices";
 import { landingJsonLd } from "@/lib/seo";
 import { getCategory, getProduct } from "@/lib/site";
+
+function heroProof(item: { value: string; label: string }) {
+  const aboutRun = /^от\s/i.test(item.value) && /шт|тираж|макет|запуск|набор|издел/i.test(item.label);
+  return aboutRun ? { value: "Скидки", label: "при больших тиражах" } : item;
+}
+
+function heroEyebrow(eyebrow: string) {
+  const next = eyebrow
+    .replace(/тираж от\s+[^•·|,]+/gi, "Скидки при больших тиражах")
+    .replace(/\s*[•·]\s*[•·]\s*/g, " • ")
+    .replace(/^[\s•·]+|[\s•·]+$/g, "")
+    .trim();
+  return next || "Скидки при больших тиражах";
+}
 
 function specRows(
   specs: { title: string; text: string }[],
@@ -84,7 +100,7 @@ export function ProductLanding({
           />
           <span className="eyebrow">
             <span />
-            {content.eyebrow}
+            {heroEyebrow(content.eyebrow)}
           </span>
           <h1>
             {content.title} <br />
@@ -100,13 +116,17 @@ export function ProductLanding({
               Подобрать вариант
             </a>
           </div>
+          <SeasonNote />
           <div className="hero-proof">
-            {content.proof.map((item) => (
-              <div key={item.label}>
-                <strong>{item.value}</strong>
-                <span>{item.label}</span>
-              </div>
-            ))}
+            {content.proof.map((item) => {
+              const proof = heroProof(item);
+              return (
+                <div key={item.label}>
+                  <strong>{proof.value}</strong>
+                  <span>{proof.label}</span>
+                </div>
+              );
+            })}
           </div>
         </div>
         <div className="jq-hero-visual">
@@ -174,10 +194,6 @@ export function ProductLanding({
               <span className="jq-variant-fold">{item.fold}</span>
               <h3>{item.name}</h3>
               <p>{item.text}</p>
-              <span className="jq-variant-cta">
-                {item.href ? "Открыть страницу" : "Рассчитать заказ"}
-                <ArrowRight size={16} />
-              </span>
             </Link>
           ))}
         </div>
@@ -219,14 +235,10 @@ export function ProductLanding({
             ))}
           </tbody>
         </table>
+        <VolumePrices quotes={content.quotes} />
         <div className="jq-quotes">
           {content.quotes.map((item) => (
-            <Link
-              href={quoteHref(content.slug, item, content.variants)}
-              prefetch={false}
-              className="jq-quote"
-              key={`${item.qty}-${item.size}-${item.spec}`}
-            >
+            <article className="jq-quote" key={`${item.qty}-${item.size}-${item.spec}`}>
               <strong>{item.price}</strong>
               <span className="jq-quote-unit">{content.quoteUnit ?? "за штуку"}</span>
               <ul>
@@ -235,14 +247,10 @@ export function ProductLanding({
                 <li>{item.spec}</li>
                 <li>{item.time}</li>
               </ul>
-              <span className="jq-quote-cta">
-                Рассчитать заказ
-                <ArrowRight size={16} />
-              </span>
-            </Link>
+            </article>
           ))}
         </div>
-        <p className="jq-price-note">Актуальный прайс уточняйте у менеджера.</p>
+        <p className="jq-price-note">Актуальный прайс уточняйте у менеджера. Бесплатный макет — при заказе от 5 000 шт. за тираж.</p>
       </section>
 
       <MaterialCatalog slug={content.slug} />
@@ -272,10 +280,6 @@ export function ProductLanding({
           </h2>
           <p>{content.finalText}</p>
         </div>
-        <a className="primary-cta" href="#calc">
-          Рассчитать заказ
-          <ArrowRight />
-        </a>
       </section>
     </>
   );

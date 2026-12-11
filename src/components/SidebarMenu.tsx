@@ -115,10 +115,12 @@ export function SidebarMenu({ open, onClose }: SidebarMenuProps) {
         label: category.name,
         value: category.slug,
         icon: <MenuIcon slug={category.slug} />,
-        children: productsByCategory(category.slug).map((item) => ({
-          value: item.slug,
-          label: item.shortName,
-        })),
+        children: productsByCategory(category.slug)
+          .filter((item) => item.shortName.trim().toLowerCase() !== category.name.trim().toLowerCase())
+          .map((item) => ({
+            value: item.slug,
+            label: item.shortName,
+          })),
       })),
     [],
   );

@@ -3,8 +3,10 @@ export const company = {
   slogan: "Ваш бренд — наша забота!",
   phone: "+7 495 003-88-81",
   phoneHref: "tel:+74950038881",
+  phoneLabel: "Отдел продаж",
   phone2: "+7 495 003-88-82",
   phone2Href: "tel:+74950038882",
+  phone2Label: "Производственный отдел",
   email: "prod@birka-market.ru",
   telegram: "https://t.me/birka_market_ru?direct",
   max: "https://max.ru/u/f9LHodD0cOKGRkpAHJyM_JXjwLbZ_oegbO35hGD4Y6uL3Rvlqd8_mkckv0o",
@@ -45,7 +47,7 @@ export const navLinks = [
   { href: "/novosti", label: "Новости" },
   { href: "/dostavka", label: "Доставка" },
   { href: "/oplata", label: "Оплата" },
-  { href: "/rabota", label: "Работа у нас" },
+  { href: "/dlya-opta", label: "Для опта" },
   { href: "/kontakty", label: "Контакты" },
   { href: "/faq", label: "FAQ" },
 ] as const;
@@ -773,11 +775,11 @@ export const portfolio = [
 
 export const cases = [
   {
-    slug: "birki-karton",
-    image: "/images/birki-karton/g2.jpg",
-    tag: "Картон",
-    title: "Навесные бирки с QR",
-    text: "Фигурные ярлыки для внешней маркировки: логотип, QR и контакты на одном носителе.",
+    slug: "jacquard",
+    image: "/images/jacquard/g5.jpg",
+    tag: "Крупный тираж",
+    title: "Газпром — корпоративные бирки",
+    text: "Жаккардовые бирки с точной передачей логотипа и стойкой цветопередачей, по корпоративным стандартам и в срок.",
   },
   {
     slug: "rubber",

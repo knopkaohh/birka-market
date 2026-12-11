@@ -27,11 +27,13 @@ export default function ContactsPage() {
         </div>
         <div className="contact-board">
           <div className="contact-phones">
-            <span>ТЕЛЕФОН</span>
+            <span>ТЕЛЕФОНЫ</span>
             <a href={company.phoneHref}>
+              <small>{company.phoneLabel}</small>
               <strong>{company.phone}</strong>
             </a>
             <a href={company.phone2Href}>
+              <small>{company.phone2Label}</small>
               <strong>{company.phone2}</strong>
             </a>
           </div>

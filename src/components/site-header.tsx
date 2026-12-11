@@ -65,9 +65,6 @@ export function SiteHeader({
   return (
     <header ref={headerRef} className={`site-header${onHome ? " is-home" : ""}${onHome && overVideo ? " is-over-video" : ""}`}>
       <div className="header-inner">
-        <p className="header-brandlab">
-          лаборатория <em>брендов</em>
-        </p>
         <Link
           className="header-mark"
           href="/"
@@ -132,11 +129,17 @@ export function SiteHeader({
             <div className="header-phones">
               <a className="phone-link" href={company.phoneHref}>
                 <Phone size={14} />
-                {company.phone}
+                <span>
+                  <small>{company.phoneLabel}</small>
+                  {company.phone}
+                </span>
               </a>
               <a className="phone-link" href={company.phone2Href}>
                 <Phone size={14} />
-                {company.phone2}
+                <span>
+                  <small>{company.phone2Label}</small>
+                  {company.phone2}
+                </span>
               </a>
             </div>
             <Link className="header-calc" href="/raschet" prefetch={false}>

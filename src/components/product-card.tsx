@@ -7,10 +7,12 @@ export function ProductCard({
   product,
   index,
   image,
+  order = true,
 }: {
   product: Product;
   index?: number;
   image?: string;
+  order?: boolean;
 }) {
   return (
     <article className="product-card">
@@ -37,7 +39,7 @@ export function ProductCard({
             Подробнее
             <ArrowRight />
           </Link>
-          <Link href={`/raschet?product=${product.slug}`}>Рассчитать заказ</Link>
+          {order ? <Link href={`/raschet?product=${product.slug}`}>Рассчитать заказ</Link> : null}
         </div>
       </div>
     </article>

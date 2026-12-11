@@ -8,7 +8,7 @@ export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://birka-market.ru";
   const now = new Date();
-  const staticPages = ["", "/katalog", "/kak-vybrat", "/o-kompanii", "/rabota", "/novosti", "/dostavka", "/oplata", "/kontakty", "/faq", "/dokumenty", "/privacy", "/raschet"];
+  const staticPages = ["", "/katalog", "/kak-vybrat", "/o-kompanii", "/dlya-opta", "/rabota", "/novosti", "/dostavka", "/oplata", "/kontakty", "/faq", "/dokumenty", "/privacy", "/raschet"];
   return [
     ...staticPages.map((path) => ({ url: `${base}${path || "/"}`, lastModified: now })),
     ...categories.map((item) => ({ url: `${base}/katalog/${item.slug}`, lastModified: now })),

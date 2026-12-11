@@ -38,6 +38,16 @@ export async function POST(request: Request) {
   const purpose = String(form.get("purpose") ?? "").trim();
   const currentSite = String(form.get("currentSite") ?? "").trim();
   const note = String(form.get("comment") ?? "").trim();
+  const role = String(form.get("role") ?? "").trim();
+  const monthly = String(form.get("monthly") ?? "").trim();
+  const companyInn = String(form.get("companyInn") ?? "").trim();
+  const qualification = [
+    role ? `Кто вы: ${role}` : "",
+    monthly ? `Изделий в месяц: ${monthly}` : "",
+    companyInn ? `Компания / ИНН: ${companyInn}` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
 
   const check = job
     ? validateJobApplication({ name, phone, city, age, previousWork, sales, about, consent })
@@ -98,7 +108,7 @@ export async function POST(request: Request) {
           ]
             .filter(Boolean)
             .join("\n")
-        : String(form.get("comment") ?? ""),
+        : [note, qualification].filter(Boolean).join("\n"),
     variant: String(form.get("variant") ?? ""),
     size: String(form.get("size") ?? ""),
     colors: String(form.get("colors") ?? ""),
