@@ -24,7 +24,7 @@ export function MaterialPhotos({ items }: { items: MaterialPhoto[] }) {
         focusOnClick
         captions
         fit="natural"
-        radius={0}
+        radius={18}
         lensWidth={0.86}
         lensHeight={1.04}
         tilt={48}
