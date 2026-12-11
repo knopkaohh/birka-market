@@ -4579,7 +4579,7 @@ footer .logo svg { height: 56px; }
 .case-card:hover .case-photo::after,
 .guide-result:hover .guide-result-photo::after { opacity: 1; }
 
-.material-photos { width: 100%; height: 400px; position: relative; }
+.material-photos { width: 100%; height: 460px; position: relative; }
 .material-photos [aria-hidden="true"] { color: #111; font-family: var(--font-manrope), Arial, sans-serif; }
 #variants.jq-section { padding-bottom: 28px; }
 #works.jq-section { padding-top: 32px; padding-bottom: 28px; }
@@ -4611,7 +4611,7 @@ footer .logo svg { height: 56px; }
   .guide-materials article,
   .faq-item,
   .product-card { max-width: 100%; }
-  .material-photos { height: 340px; }
+  .material-photos { height: 400px; }
   .idle-overlay { padding: 16px 16px calc(84px + env(safe-area-inset-bottom)); }
   .idle-hanger { width: min(420px, 100%); }
   .idle-card { width: 100%; padding: 52px 20px 26px; }

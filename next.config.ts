@@ -6,8 +6,12 @@ const nextConfig: NextConfig = {
   // Обычная сборка — сервер для VPS. STATIC_EXPORT=1 собирает HTML-файлы
   // для распаковки в ispmanager: в корне архива лежит index.html.
   ...(staticExport
-    ? { output: "export" as const, images: { unoptimized: true }, trailingSlash: true }
+    ? { output: "export" as const, trailingSlash: true }
     : { output: "standalone" as const }),
+  images: {
+    qualities: [90],
+    ...(staticExport ? { unoptimized: true } : {}),
+  },
   devIndicators: false,
   allowedDevOrigins: [
     "127.0.0.1",
