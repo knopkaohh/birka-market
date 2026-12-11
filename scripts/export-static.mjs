@@ -69,8 +69,11 @@ function htaccess() {
   ];
   const lines = [
     "DirectoryIndex index.html",
-    "Options -MultiViews",
+    "Options -MultiViews -Indexes",
+    "AddType font/woff2 .woff2",
+    "AddType font/woff .woff",
     "RewriteEngine On",
+    "RewriteRule ^leads/ - [F,L]",
     "RewriteCond %{HTTP_HOST} ^www\\.birka-market\\.ru$ [NC]",
     "RewriteRule ^ https://birka-market.ru%{REQUEST_URI} [R=301,L]",
     "RewriteCond %{HTTPS} !=on",

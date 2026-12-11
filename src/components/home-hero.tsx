@@ -77,11 +77,11 @@ export function HomeHero() {
             Смотреть каталог
             <ArrowRight size={18} aria-hidden="true" />
           </Link>
-          <a className="hero-btn" href={company.phoneHref}>
+          <a className="hero-btn hero-btn-call" href={company.phoneHref}>
             Позвонить
             <Phone size={18} aria-hidden="true" />
           </a>
-          <Link className="hero-btn is-ghost" href="/kak-vybrat">
+          <Link className="hero-btn is-ghost hero-btn-more" href="/kak-vybrat">
             Как выбрать
             <ArrowRight size={18} aria-hidden="true" />
           </Link>
