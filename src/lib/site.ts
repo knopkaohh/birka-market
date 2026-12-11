@@ -76,7 +76,6 @@ export const tickerItems = [
   { label: "КОРОБКИ", href: "/cardboardbox" },
   { label: "ЖУРНАЛЫ", href: "/magazine" },
   { label: "DTF-ПЕЧАТЬ", href: "/directtofilm" },
-  { label: "САЙТЫ И РЕДИЗАЙН", href: "/sozdanie-sajtov" },
 ] as const;
 
 export type Product = {

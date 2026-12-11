@@ -20,7 +20,7 @@ function formatUnit(value: number) {
   return `${new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 1 }).format(rounded)} ₽`;
 }
 
-export type VolumePrice = { qty: string; unit: string };
+export type VolumePrice = { qty: string; unit: string; value: number };
 
 export function volumePrices(quotes: LandingQuote[]): VolumePrice[] {
   const points = quotes
@@ -44,9 +44,11 @@ export function volumePrices(quotes: LandingQuote[]): VolumePrice[] {
 
   return TIERS.map((tier, index) => {
     const near = points.find((point) => Math.abs(point.qty - tier) / tier <= 0.2);
+    const value = near ? near.unit : unitAtThousand * RATIOS[index];
     return {
       qty: formatQty(tier),
-      unit: formatUnit(near ? near.unit : unitAtThousand * RATIOS[index]),
+      unit: formatUnit(value),
+      value,
     };
   });
 }

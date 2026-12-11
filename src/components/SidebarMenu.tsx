@@ -111,7 +111,7 @@ export function SidebarMenu({ open, onClose }: SidebarMenuProps) {
   const [query, setQuery] = useState("");
   const branchItems = useMemo(
     () =>
-      categories.map((category) => ({
+      categories.filter((category) => category.slug !== "sajty").map((category) => ({
         label: category.name,
         value: category.slug,
         icon: <MenuIcon slug={category.slug} />,
@@ -126,7 +126,10 @@ export function SidebarMenu({ open, onClose }: SidebarMenuProps) {
   );
   const openIndex = categories.findIndex((category) => category.slug === currentSlug);
   const activeSlug = products.some((item) => pathname === `/${item.slug}`) ? pathname.slice(1) : "";
-  const matches = useMemo(() => products.filter((item) => matchesProduct(item, query)), [query]);
+  const matches = useMemo(
+    () => products.filter((item) => item.category !== "sajty" && matchesProduct(item, query)),
+    [query],
+  );
 
   const submitSearch = (event: FormEvent) => {
     event.preventDefault();

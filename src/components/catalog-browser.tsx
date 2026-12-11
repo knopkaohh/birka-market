@@ -14,15 +14,17 @@ function CatalogBrowserInner() {
   const [query, setQuery] = useState(params.get("q") ?? "");
   const [category, setCategory] = useState("");
 
+  const catalogCategories = categories.filter((item) => item.slug !== "sajty");
   const list = useMemo(() => {
     return products.filter((item) => {
+      if (item.category === "sajty") return false;
       if (category && item.category !== category) return false;
       return matchesProduct(item, query);
     });
   }, [query, category]);
 
   const groups = useMemo(() => {
-    return categories
+    return catalogCategories
       .map((item, index) => ({
         item,
         index,
@@ -53,7 +55,7 @@ function CatalogBrowserInner() {
         <button type="button" className={!category ? "is-active" : undefined} onClick={() => setCategory("")}>
           Все
         </button>
-        {categories.map((item) => (
+        {catalogCategories.map((item) => (
           <button
             type="button"
             key={item.slug}

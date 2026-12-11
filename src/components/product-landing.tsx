@@ -116,7 +116,6 @@ export function ProductLanding({
               Подобрать вариант
             </a>
           </div>
-          <SeasonNote />
           <div className="hero-proof">
             {content.proof.map((item) => {
               const proof = heroProof(item);
@@ -236,6 +235,7 @@ export function ProductLanding({
           </tbody>
         </table>
         <VolumePrices quotes={content.quotes} />
+        <SeasonNote />
         <div className="jq-quotes">
           {content.quotes.map((item) => (
             <article className="jq-quote" key={`${item.qty}-${item.size}-${item.spec}`}>

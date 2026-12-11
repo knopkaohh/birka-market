@@ -5,9 +5,7 @@ import { CalculatorBlock } from "@/components/calculator-block";
 import { HomeHero } from "@/components/home-hero";
 import { MaterialGrid } from "@/components/material-grid";
 import { PartnersMarquee } from "@/components/partners-marquee";
-import { SeasonNote } from "@/components/season-note";
 import { YandexMap } from "@/components/yandex-map";
-import { formatNewsDate, newsPosts } from "@/lib/news";
 import { canonical } from "@/lib/seo";
 import { company } from "@/lib/site";
 
@@ -27,17 +25,11 @@ export const metadata: Metadata = {
   },
 };
 
-/** Главная: видео, команда, материалы, расчёт, партнёры, новости и офис. */
-const homeNews = ["bee-together-2026", "intertkan-2026", "gazprom"]
-  .map((slug) => newsPosts.find((post) => post.slug === slug))
-  .filter((post): post is (typeof newsPosts)[number] => Boolean(post));
-
+/** Главная: производство, хиты, расчёт, партнёры и офис. */
 export default function Home() {
-
   return (
     <>
       <HomeHero />
-      <SeasonNote />
       <section id="posle-hero" className="section home-intro">
         <h2>
           <span>Вас приветствует команда</span>
@@ -45,10 +37,10 @@ export default function Home() {
           <em>Бирка Маркет!</em>
         </h2>
         <p>
-          К нам обращаются те, кому важны ответственность и скорость. Уже более 10 лет партнёры приходят, чтобы бренд
-          выглядел собранно: от размера и состава до вкладыша и упаковки.
+          К нам обращаются те, кому важны ответственность и скорость. Уже более 10 лет партнёры приходят, чтобы маркировка
+          выглядела собранно: от размера и состава до вкладыша и упаковки.
         </p>
-        <p>Полный цикл: бирки, упаковка, полиграфия, мерч, корпоративная продукция и сайт. С нуля сделаем ваш бренд.</p>
+        <p>Полный цикл на своём производстве: бирки, упаковка, полиграфия и мерч.</p>
       </section>
       <MaterialGrid />
       <CalculatorBlock
@@ -61,7 +53,7 @@ export default function Home() {
           <div>
             <span className="section-number">ПРОИЗВОДСТВО</span>
             <h2 className="type-title">
-              Крупные тиражи и <em>живые заказы</em>
+              Крупные тиражи и <em>свой цех</em>
             </h2>
           </div>
         </div>
@@ -71,16 +63,24 @@ export default function Home() {
             <span>бирок изготовлено на своём производстве</span>
           </article>
           <article>
-            <strong>10+ лет</strong>
-            <span>шьём и печатаем маркировку для брендов одежды</span>
+            <strong>Полный цикл</strong>
+            <span>Собственное производство в Москве: от макета до отгрузки</span>
           </article>
           <article>
-            <strong>{company.legal}</strong>
-            <span>
-              ИНН {company.inn}
-              <br />
-              ОГРНИП {company.ogrnip}
-            </span>
+            <strong>Контроль</strong>
+            <span>Качество проверяем на каждом этапе, до того как тираж уедет</span>
+          </article>
+          <article>
+            <strong>Мощности</strong>
+            <span>Цех рассчитан на крупные и регулярные тиражи</span>
+          </article>
+          <article>
+            <strong>10+ лет</strong>
+            <span>Шьём и печатаем маркировку для брендов одежды</span>
+          </article>
+          <article>
+            <strong>Для опта</strong>
+            <span>Договор, менеджер и повторный запуск без нового брифа</span>
           </article>
         </div>
         <div className="cases-grid">
@@ -122,6 +122,8 @@ export default function Home() {
           </article>
         </div>
       </section>
+      <PartnersMarquee />
+      <YandexMap />
       <section className="section home-sites">
         <div>
           <span className="section-number">ДОПОЛНИТЕЛЬНО</span>
@@ -130,44 +132,13 @@ export default function Home() {
           </h2>
           <p>
             Если маркировка уже собрана, можем собрать сайт бренда: структура, стиль и понятный первый экран. Это
-            дополнение к производству, не отдельная студия.
+            дополнение к производству.
           </p>
           <Link className="text-link" href="/sozdanie-sajtov">
             Смотреть услугу
           </Link>
         </div>
       </section>
-      <PartnersMarquee />
-
-      <section className="section home-news">
-        <div className="section-heading">
-          <div>
-            <span className="section-number">НОВОСТИ</span>
-            <h2 className="type-title">
-              Что происходит <em>сейчас</em>
-            </h2>
-          </div>
-          <Link className="text-link" href="/novosti">
-            Все новости
-          </Link>
-        </div>
-        <div className="news-grid">
-          {homeNews.map((post) => (
-            <Link key={post.slug} href={`/novosti/${post.slug}`} className="news-card">
-              <span className="news-card-photo">
-                <Image src={post.cover} alt={post.title} fill sizes="(max-width: 760px) 100vw, 33vw" />
-              </span>
-              <span className="news-card-copy">
-                <time dateTime={post.date}>{formatNewsDate(post.date)}</time>
-                <h2>{post.title}</h2>
-                <p>{post.excerpt}</p>
-                <em>Читать</em>
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
-      <YandexMap />
     </>
   );
 }

@@ -21,11 +21,11 @@ export function Footer() {
           <span className="footer-heading-amber">Связь с нами</span>
           <a className="footer-phone" href={company.phoneHref}>
             <small>{company.phoneLabel}</small>
-            {company.phone}
+            <strong>{company.phone}</strong>
           </a>
           <a className="footer-phone" href={company.phone2Href}>
             <small>{company.phone2Label}</small>
-            {company.phone2}
+            <strong>{company.phone2}</strong>
           </a>
           <div className="footer-messengers">
             <a href={company.max} target="_blank" rel="noreferrer" aria-label="Написать в Макс">
