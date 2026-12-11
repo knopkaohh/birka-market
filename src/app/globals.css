@@ -4556,7 +4556,8 @@ footer .logo svg { height: 56px; }
 .material-photos [aria-hidden="true"] { color: #111; font-family: var(--font-manrope), Arial, sans-serif; }
 #variants.jq-section { padding-bottom: 28px; }
 #works.jq-section { padding-top: 32px; padding-bottom: 28px; }
-#orientir.jq-section { padding-top: 32px; }
+#orientir.jq-section { padding-top: 32px; padding-bottom: 20px; }
+#katalog-primerov.jq-section { padding-top: 12px; padding-bottom: 28px; }
 
 @media (max-width: 760px) {
   .loader-wordmark { width: min(86vw, 340px); }
@@ -4590,7 +4591,8 @@ footer .logo svg { height: 56px; }
   .idle-card p { font-size: 18px; }
   #variants.jq-section { padding-bottom: 8px; }
   #works.jq-section { padding-top: 12px; padding-bottom: 8px; }
-  #orientir.jq-section { padding-top: 12px; }
+  #orientir.jq-section { padding-top: 12px; padding-bottom: 8px; }
+  #katalog-primerov.jq-section { padding-top: 8px; padding-bottom: 16px; }
   .primary-cta,
   .ghost-cta,
   .submit-button,
