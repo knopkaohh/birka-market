@@ -1,9 +1,5 @@
-"use client";
-
-import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import CircularCarousel from "@/components/fx/CircularCarousel";
+import Image from "next/image";
 import { importedPhotos } from "@/lib/imported-photos";
 import { categories, getProduct, productsByCategory } from "@/lib/site";
 
@@ -77,25 +73,12 @@ function MaterialRun({ groups }: { groups: typeof otherGroups }) {
   );
 }
 
-/** Кольцо только из хитов: листается, перетаскивается и открывается по клику. */
+/** Хиты продаж — обычный ряд фото, без кольца. */
 export function MaterialGrid() {
-  const router = useRouter();
-  const [front, setFront] = useState(0);
   const materials = hits.flatMap(([slug]) => {
     const product = getProduct(slug);
     return product ? [product] : [];
   });
-  const items = materials.map((product) => {
-    const photo = importedPhotos[product.slug]?.[0];
-    return {
-      src: photo?.src ?? product.image,
-      alt: product.name,
-      title: product.shortName,
-      subtitle: product.summary,
-      badge: "Хит продаж",
-    };
-  });
-  const current = materials[front] ?? materials[0];
 
   return (
     <section className="section materials-section" id="materials">
@@ -103,53 +86,24 @@ export function MaterialGrid() {
         <h2>
           Хиты <em>продаж</em>
         </h2>
-        <p>В кольце то, что заказывают чаще всего. Остальные материалы идут строкой ниже — каждый открывает свой раздел.</p>
       </div>
-      <div className="materials-stage">
-      <div className="materials-main">
-      <div className="materials-carousel">
-        <CircularCarousel
-          items={items}
-          preset="cylinder"
-          intro="rise"
-          cardWidth={320}
-          aspectRatio={1}
-          speed={7}
-          captions={false}
-          gap={68}
-          pin="top"
-          tilt={-5}
-          curve={0.53}
-          perspective={3020}
-          autoplay="drift"
-          interval={3}
-          direction="left"
-          momentum={0.51}
-          snap
-          pauseOnHover
-          focusOnClick
-          draggable
-          parallax={0.3}
-          stretch={0.5}
-          fadeColor="#000000"
-          depthFade={0.55}
-          innerShade={0.6}
-          cornerRadius={12}
-          onChange={setFront}
-          onItemClick={(_item, index) => {
-            const product = materials[index];
-            if (product) router.push(`/${product.slug}`);
-          }}
-        />
-      </div>
-      {current ? (
-        <Link className="materials-current" href={`/${current.slug}`}>
-          <em className="materials-hit">Хит продаж</em>
-          <strong>{current.shortName}</strong>
-          <span>{current.summary}</span>
-        </Link>
-      ) : null}
-      </div>
+      <div className="materials-line">
+        {materials.map((product) => {
+          const photo = importedPhotos[product.slug]?.[0];
+          return (
+            <Link key={product.slug} className="materials-hit-card" href={`/${product.slug}`}>
+              <figure>
+                <Image
+                  src={photo?.src ?? product.image}
+                  alt={product.name}
+                  fill
+                  sizes="(max-width: 900px) 42vw, 16vw"
+                />
+              </figure>
+              <strong>{product.shortName}</strong>
+            </Link>
+          );
+        })}
       </div>
       <MaterialRun groups={otherGroups} />
       <div className="section-ornament" aria-hidden="true">
