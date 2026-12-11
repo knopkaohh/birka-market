@@ -3093,6 +3093,7 @@ footer .logo svg { height: 56px; }
   .jq-gallery figure:last-child:nth-child(odd) { grid-column: auto; grid-row: auto; min-height: 280px; }
   .jq-calc, .jq-tech, .jq-process, .jq-terms, .jq-final { padding: 72px 18px; }
   .jq-calc { padding-bottom: 120px; }
+  .field-line { grid-template-columns: 1fr; gap: 17px; align-items: stretch; }
   .jq-more-trigger { font-size: 16px !important; min-height: 62px; }
   .jq-tech-table th,
   .jq-tech-table td { display: block; width: 100%; padding: 8px 16px; }
