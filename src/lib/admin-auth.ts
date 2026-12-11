@@ -13,7 +13,7 @@ function adminUser() {
 }
 
 function adminPassword() {
-  return process.env.ADMIN_PASSWORD || "Knopka2000";
+  return process.env.ADMIN_PASSWORD?.trim() ?? "";
 }
 
 function secretFile() {
@@ -70,7 +70,9 @@ export function clearLoginFailures(ip: string) {
 }
 
 export function credentialsMatch(login: string, password: string) {
-  return safeEqual(login, adminUser()) && safeEqual(password, adminPassword());
+  const expected = adminPassword();
+  if (!expected || !login || !password) return false;
+  return safeEqual(login, adminUser()) && safeEqual(password, expected);
 }
 
 export async function createSessionToken() {
