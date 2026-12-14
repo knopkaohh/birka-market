@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CalculatorBlock } from "@/components/calculator-block";
 import { YandexMap } from "@/components/yandex-map";
+import { YandexReviews } from "@/components/yandex-reviews";
 import { company, team } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -101,6 +102,7 @@ export default function ContactsPage() {
             </article>
           ))}
         </div>
+        <YandexReviews />
       </div>
       <YandexMap compact height={560} />
       <CalculatorBlock />
