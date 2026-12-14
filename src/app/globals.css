@@ -1185,6 +1185,62 @@ footer .logo svg { height: 56px; }
 .map-section.is-compact .map-badge { padding-top: 20px; }
 .inner-note { margin-top: 40px; color: var(--muted-ink); }
 
+.reviews-block { margin-top: 88px; }
+.reviews-head {
+  display: grid;
+  grid-template-columns: 1.25fr .75fr;
+  align-items: end;
+  gap: 48px;
+  margin-bottom: 28px;
+}
+.reviews-head h2 {
+  margin: 0;
+  font-size: clamp(36px, 4.4vw, 58px);
+  font-weight: 650;
+  line-height: .96;
+  letter-spacing: -.055em;
+}
+.reviews-head h2 em {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-weight: 500;
+  color: #8e721f;
+}
+.reviews-head p {
+  max-width: 380px;
+  margin: 0 0 6px;
+  color: var(--muted-ink);
+  font-size: 15px;
+  line-height: 1.65;
+}
+.reviews-stage {
+  min-height: 280px;
+  padding: 22px 18px 10px;
+  background: #eae5db;
+}
+.reviews-stage .sw-app:empty::before {
+  content: "Загружаем отзывы с Яндекс Карт";
+  display: block;
+  padding: 48px 12px;
+  color: var(--muted-ink);
+  font-size: 14px;
+}
+.reviews-stage .sw-review-box,
+.reviews-stage .sw-reviews-btn,
+.reviews-stage #sw-app-02ffb175ce276db79d40cbdd537b55c8 .sw-review-item {
+  border-radius: 0;
+}
+.reviews-more {
+  display: inline-flex;
+  margin-top: 18px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--ink);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
 .guide-kit {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1578,7 +1634,7 @@ footer .logo svg { height: 56px; }
   .category-grid, .stat-row, .contact-board, .news-grid, .guide-materials, .guide-two, .guide-kit { grid-template-columns: repeat(2, 1fr); }
   .guide-folds { grid-template-columns: repeat(2, 1fr); }
   .guide-result { grid-template-columns: 1fr; }
-  .product-layout, .content-grid, .map-heading { grid-template-columns: 1fr; }
+  .product-layout, .content-grid, .map-heading, .reviews-head { grid-template-columns: 1fr; }
   .product-hero-image { min-height: 420px; }
   .team-grid, .cases-grid { grid-template-columns: repeat(2, 1fr); }
   .catalog-toolbar { flex-direction: column; align-items: stretch; }
@@ -1598,6 +1654,9 @@ footer .logo svg { height: 56px; }
   .news-pager a:last-child { align-items: flex-start; text-align: left; }
   .news-cover { aspect-ratio: 1; }
   .about-cover { height: 320px; }
+  .reviews-block { margin-top: 56px; }
+  .reviews-head h2 { font-size: 40px; }
+  .reviews-head p { margin-top: 16px; }
   .map-heading { width: calc(100% - 36px); padding: 70px 0 24px; }
   .map-heading h2 { font-size: 42px; }
   .map-badge { width: calc(100% - 36px); }
