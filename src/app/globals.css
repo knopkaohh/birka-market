@@ -2103,6 +2103,18 @@ footer .logo svg { height: 56px; }
 .reviews-slot { margin-top: 72px; }
 .reviews-slot .block-title { margin-top: 0; }
 .reviews-slot .sw-app { width: 100%; }
+.reviews-slot .sw-review-box,
+.reviews-slot #sw-app-02ffb175ce276db79d40cbdd537b55c8 .sw-review-item {
+  border-radius: 22px;
+  box-shadow: 0 0 0 1px rgba(237, 193, 71, .45);
+}
+.reviews-slot .sw-review-box {
+  margin-bottom: 14px;
+  padding: 14px 18px;
+}
+.reviews-slot .sw-review-box-left-top:empty { display: none; }
+.reviews-slot .sw-review-box-bottom { align-items: center; }
+.reviews-slot #sw-app-02ffb175ce276db79d40cbdd537b55c8 .sw-review-item-images { display: none; }
 .reviews-source {
   display: inline-block;
   margin-top: 8px;
