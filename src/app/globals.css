@@ -2106,7 +2106,15 @@ footer .logo svg { height: 56px; }
 .reviews-slot .sw-review-box,
 .reviews-slot #sw-app-02ffb175ce276db79d40cbdd537b55c8 .sw-review-item {
   border-radius: 22px;
-  box-shadow: 0 0 0 1px rgba(237, 193, 71, .45);
+  box-shadow: 0 0 0 1px rgba(237, 193, 71, .45), 0 10px 24px rgba(142, 114, 31, .08);
+  transition: box-shadow .35s ease;
+}
+.reviews-slot #sw-app-02ffb175ce276db79d40cbdd537b55c8 .sw-review-item.sw-shadow-type1 {
+  box-shadow: 0 0 0 1px rgba(237, 193, 71, .45), 0 10px 24px rgba(142, 114, 31, .08) !important;
+}
+.reviews-slot .sw-review-box:hover,
+.reviews-slot #sw-app-02ffb175ce276db79d40cbdd537b55c8 .sw-review-item.sw-shadow-type1:hover {
+  box-shadow: 0 0 0 2px #edc147, 0 18px 40px rgba(142, 114, 31, .28), 0 0 32px rgba(237, 193, 71, .55) !important;
 }
 .reviews-slot .sw-review-box {
   margin-bottom: 14px;
