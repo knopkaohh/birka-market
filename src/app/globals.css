@@ -2100,6 +2100,15 @@ footer .logo svg { height: 56px; }
   .jobs-field textarea { transition: none; }
 }
 .block-title { margin: 72px 0 24px; font-size: 34px; }
+.reviews-slot { margin-top: 72px; }
+.reviews-slot .block-title { margin-top: 0; }
+.reviews-slot .sw-app { width: 100%; }
+.reviews-source {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 800;
+}
 .team-intro { margin: -12px 0 28px; color: var(--muted-ink); font-size: 15px; line-height: 1.6; max-width: 720px; }
 .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .team-grid article { display: flex; flex-direction: column; overflow: hidden; background: #eae5db; }
