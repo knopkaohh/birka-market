@@ -25,6 +25,7 @@ export const company = {
     widget: "https://yandex.ru/map-widget/v1/?ll=37.436238%2C55.83802&z=16&pt=37.436238,55.83802,pm2rdm&l=map",
     route: "https://yandex.ru/maps/?pt=37.436238,55.83802&z=16&l=map",
     sprav: "https://yandex.ru/sprav/widget/rating-badge/242141870878?type=award",
+    reviews: "https://yandex.ru/maps/org/242141870878/reviews/",
   },
   howToGet:
     "Метро Сходненская, 2-й выход, трамвай 6 до остановки «Западный мост». Дальше 2 минуты пешком: коричневые ворота, направо во двор, отдельный подъём с железной дверью. Позвоните в звонок слева.",
