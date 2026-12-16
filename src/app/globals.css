@@ -3152,6 +3152,7 @@ footer .logo svg { height: 56px; }
 .jq-story-links { max-width: 760px; margin: 22px 0 0; color: var(--muted-ink); font-size: 15px; line-height: 1.6; }
 .jq-story-links a { color: var(--ink); font-weight: 800; border-bottom: 1px solid rgba(142, 114, 31, .45); }
 .jq-process .jq-term-grid { margin-top: 14px; }
+.jq-order-notes { margin-top: 14px; }
 .jq-checks svg { width: 22px; color: #8e721f; }
 
 .jq-tech { padding: 90px var(--page-gutter); background: var(--yellow); }
