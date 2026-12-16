@@ -67,12 +67,14 @@ export function ProductLanding({
   const prefillComment = quote ? quoteComment(quote) : "";
   const live = (importedPhotos[content.slug] ?? []).filter((item) => usablePhoto(item.src));
   const usedPhotos = new Set<string>();
+  const heroFromLive = Boolean(live[0]?.src);
   const heroPhoto = live[0]?.src ?? takeUniquePhoto(content.hero[0], usedPhotos);
+  const heroAlt = heroFromLive ? `${product.name}, пример с производства` : content.heroAlts[0];
   if (live[0]) usedPhotos.add(photoKey(live[0].src));
   const galleryPhotos = live.length
     ? live.map((item, index) => ({
         src: item.src,
-        alt: `${product.shortName}: фото ${index + 1}`,
+        alt: `${product.name}, пример с производства ${index + 1}`,
         title: product.shortName,
       }))
     : content.gallery
@@ -164,7 +166,7 @@ export function ProductLanding({
           ) : (
             <PhotoFrame
               src={heroPhoto}
-              alt={content.heroAlts[0]}
+              alt={heroAlt}
               width={1400}
               height={1600}
               sizes="(max-width: 900px) 100vw, 50vw"
@@ -280,7 +282,11 @@ export function ProductLanding({
       />
 
       <MaterialDetails content={content} />
-      <WebsiteBand />
+      {product.category === "vshivnye-birki" ||
+      product.category === "navesnye-birki" ||
+      product.category === "upakovka" ? null : (
+        <WebsiteBand />
+      )}
     </>
   );
 }
