@@ -45,7 +45,11 @@ export const navLinks = [
   { href: "/katalog", label: "Продукция" },
   { href: "/kak-vybrat", label: "Как выбрать?" },
   { href: "/o-kompanii", label: "О компании" },
+  { href: "/stati", label: "Статьи" },
+  { href: "/dostavka", label: "Доставка" },
+  { href: "/oplata", label: "Оплата" },
   { href: "/kontakty", label: "Контакты" },
+  { href: "/faq", label: "FAQ" },
 ] as const;
 
 export const tickerItems = [

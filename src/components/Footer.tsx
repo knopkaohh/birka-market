@@ -76,10 +76,6 @@ export function Footer() {
         <div className="footer-company">
           <span className="footer-heading-amber">Компания</span>
           <Link href="/novosti">Новости</Link>
-          <Link href="/stati">Статьи</Link>
-          <Link href="/dostavka">Доставка</Link>
-          <Link href="/oplata">Оплата</Link>
-          <Link href="/faq">FAQ</Link>
           <Link href="/rabota">Работа у нас</Link>
           <Link href="/dokumenty">Документы</Link>
           <Link href="/otzyvy">Отзывы и работы</Link>
