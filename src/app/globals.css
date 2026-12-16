@@ -3148,6 +3148,10 @@ footer .logo svg { height: 56px; }
 .jq-reasons span { color: var(--ink); font-size: 11px; font-weight: 800; }
 .jq-reasons h3, .jq-fit h3, .jq-checks h3 { margin: 16px 0 12px; font-size: 22px; letter-spacing: -.03em; }
 .jq-reasons p, .jq-fit p, .jq-checks p { margin: 0; color: var(--muted-ink); font-size: 14px; line-height: 1.6; }
+.jq-heading p + p { margin-top: 12px; }
+.jq-story-links { max-width: 760px; margin: 22px 0 0; color: var(--muted-ink); font-size: 15px; line-height: 1.6; }
+.jq-story-links a { color: var(--ink); font-weight: 800; border-bottom: 1px solid rgba(142, 114, 31, .45); }
+.jq-process .jq-term-grid { margin-top: 14px; }
 .jq-checks svg { width: 22px; color: #8e721f; }
 
 .jq-tech { padding: 90px var(--page-gutter); background: var(--yellow); }

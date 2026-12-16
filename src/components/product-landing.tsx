@@ -4,6 +4,7 @@ import { GoldEnd } from "@/components/gold-end";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CalculatorBlock } from "@/components/calculator-block";
 import { MaterialDetails } from "@/components/material-details";
+import { MaterialStory } from "@/components/material-story";
 import DriftWall from "@/components/fx/DriftWall";
 import { MaterialPhotos } from "@/components/material-photos";
 import { PhotoFrame } from "@/components/photo-frame";
@@ -215,6 +216,8 @@ export function ProductLanding({
           ))}
         </div>
       </section>
+
+      <MaterialStory content={content} />
 
       <section className="jq-section" id="works">
         <div className="jq-heading">
