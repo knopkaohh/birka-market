@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { permanentRedirect } from "next/navigation";
+import { isArticle } from "@/lib/articles";
 import { getNewsByUid, getNewsPost, newsPosts } from "@/lib/news";
 import { pageTitle } from "@/lib/seo";
 
@@ -27,7 +28,7 @@ export default async function OldBlogRedirect({ params }: { params: Promise<Para
   const { slug } = await params;
   const uid = slug.split("-")[0] ?? "";
   const post = getNewsByUid(uid) ?? getNewsPost(slug);
-  const dest = post ? `/novosti/${post.slug}` : "/novosti";
+  const dest = post ? `/${isArticle(post.slug) ? "stati" : "novosti"}/${post.slug}` : "/novosti";
   if (process.env.STATIC_EXPORT === "1") {
     return (
       <main className="page-wrap">

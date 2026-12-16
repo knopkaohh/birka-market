@@ -79,6 +79,8 @@ export function Footer() {
           <Link href="/kontakty">Контакты</Link>
           <Link href="/dokumenty">Документы</Link>
           <Link href="/faq">FAQ</Link>
+          <Link href="/stati">Статьи</Link>
+          <Link href="/otzyvy">Отзывы и работы</Link>
           <Link href="/privacy">Политика конфиденциальности</Link>
           <p>© {new Date().getFullYear()} Бирка Маркет</p>
         </div>

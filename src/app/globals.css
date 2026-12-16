@@ -3577,6 +3577,7 @@ footer .logo svg { height: 56px; }
   .hero.hero-atmosphere { display: flex; }
 }
 @media (max-width: 760px) {
+  .home-hero-media { display: none; }
   .hero.hero-atmosphere { display: flex; min-height: 100svh; }
   .hero-atmosphere .hero-copy { padding: 36px 18px 32px; }
   .hero-atmosphere h1.type-display { margin: 18px 0 16px; font-size: clamp(34px, 10vw, 46px); line-height: 1.02; }

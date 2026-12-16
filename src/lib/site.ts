@@ -46,6 +46,7 @@ export const navLinks = [
   { href: "/kak-vybrat", label: "Как выбрать?" },
   { href: "/o-kompanii", label: "О компании" },
   { href: "/novosti", label: "Новости" },
+  { href: "/stati", label: "Статьи" },
   { href: "/dostavka", label: "Доставка" },
   { href: "/oplata", label: "Оплата" },
   { href: "/dlya-opta", label: "Для опта" },

@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { GoldEnd } from "@/components/gold-end";
 import { CalculatorBlock } from "@/components/calculator-block";
+import { isArticle } from "@/lib/articles";
 import { formatNewsDate, getNewsNeighbors, getNewsPost, newsPosts } from "@/lib/news";
 import { pageTitle } from "@/lib/seo";
 import { company } from "@/lib/site";
@@ -26,7 +27,9 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return {
     title,
     description,
-    alternates: { canonical: `https://birka-market.ru/novosti/${post.slug}` },
+    alternates: {
+      canonical: `https://birka-market.ru/${isArticle(post.slug) ? "stati" : "novosti"}/${post.slug}`,
+    },
     openGraph: {
       title: title.absolute,
       description,
