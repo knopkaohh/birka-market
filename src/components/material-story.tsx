@@ -43,7 +43,28 @@ const orderNotes = [
   },
 ];
 
-/** Тексты, которые уже написаны для материала: технология, посадка, ход заказа и соседние позиции. */
+/** Коротко о самом материале: сразу после главного экрана. */
+export function MaterialIntro({ content }: { content: LandingContent }) {
+  const paragraphs = materialPortraits[content.slug] ?? [content.lead];
+  return (
+    <section className="jq-section" id="about-material">
+      <div className="jq-heading">
+        <span className="section-number">МАТЕРИАЛ</span>
+        <h2>
+          <GoldEnd text={content.title} />
+        </h2>
+        <p>{content.lead}</p>
+      </div>
+      <div className="material-about">
+        {paragraphs.map((paragraph) => (
+          <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/** Сравнение, посадка и прочие подробности — ниже заявки. */
 export function MaterialStory({ content }: { content: LandingContent }) {
   return (
     <>
@@ -53,7 +74,6 @@ export function MaterialStory({ content }: { content: LandingContent }) {
           <h2>
             <GoldEnd text={content.reasonsTitle} />
           </h2>
-          <p>{content.lead}</p>
         </div>
         <div className="jq-reasons">
           {content.reasons.map((item) => (
@@ -63,11 +83,6 @@ export function MaterialStory({ content }: { content: LandingContent }) {
             </article>
           ))}
         </div>
-        {(materialPortraits[content.slug] ?? []).map((paragraph) => (
-          <p className="jq-story-links" key={paragraph.slice(0, 24)}>
-            {paragraph}
-          </p>
-        ))}
       </section>
 
       <section className="jq-section" id="fit">
