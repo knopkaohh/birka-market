@@ -1288,7 +1288,16 @@ body.quick-calc-open.quick-calc-in > *:not(.quick-calc-overlay):not(.thanks-over
 footer { padding: 56px var(--page-gutter) 24px; color: var(--paper); background: #1f201f; }
 footer .logo { color: #f2c555; background: transparent; }
 footer .logo svg { height: 56px; }
-.footer-tag { display: block; width: 84px; height: auto; margin: 0 0 4px; }
+.footer-tag { display: block; width: 72px; height: auto; margin: 0; flex: none; }
+.footer-grid .footer-brand {
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 6px;
+}
+.footer-brand .footer-heading-amber { margin-bottom: 0; }
+.footer-company { gap: 2px; }
+.footer-company a { min-height: 0; padding: 4px 0; }
 .footer-top { display: grid; grid-template-columns: .4fr 1.3fr .3fr; align-items: start; gap: 30px; padding-bottom: 90px; }
 .footer-top h2 { margin: -10px 0 0; font-size: clamp(56px, 7vw, 100px); font-weight: 590; line-height: .88; letter-spacing: -.07em; }
 .footer-top h2 em { color: var(--yellow); }
