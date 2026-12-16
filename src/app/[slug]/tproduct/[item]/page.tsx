@@ -44,6 +44,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     title,
     description,
     alternates: canonical(`/${slug}/tproduct/${item.path}`),
+    robots: { index: false, follow: true },
     openGraph: {
       title: title.absolute,
       description,

@@ -19,15 +19,25 @@ function renderFaqAnswer(item: (typeof faqItems)[number]) {
 }
 
 export const metadata: Metadata = {
-  title: "Вопросы о бирках и этикетках для одежды с логотипом на заказ в Москве — производство оптом",
+  title: "Вопросы о бирках на заказ: тираж от 50 шт. и сроки",
   description:
-    "Тираж, макет, сроки и оплата бирок и упаковки от производителя Бирка Маркет в Москве. Печать оптом: жаккард, сатин, хлопок, нейлон, силикон.",
+    "Тираж, макет и сроки бирок от производителя в Москве. От 50 шт., срок от 2 дней. Цена по размеру и тиражу. Печать оптом, доставка по России.",
   alternates: { canonical: "https://birka-market.ru/faq" },
 };
 
 export default function FaqPage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqItems.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  };
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="inner-page faq-page">
         <div className="inner-hero">
           <Breadcrumbs items={[{ label: "FAQ" }]} />

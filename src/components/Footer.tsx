@@ -18,7 +18,10 @@ export function Footer() {
     <footer>
       <div className="footer-grid">
         <div className="footer-contact">
-          <span className="footer-heading-amber">Связь с нами</span>
+          <div className="footer-brand">
+            <img className="footer-tag" src="/images/brand/tag-logo.png" alt="Бирка Маркет" width={84} height={78} />
+            <span className="footer-heading-amber">Связь с нами</span>
+          </div>
           <a className="footer-phone" href={company.phoneHref}>
             <small>{company.phoneLabel}</small>
             <strong>{company.phone}</strong>
@@ -70,22 +73,18 @@ export function Footer() {
           <p>{company.schedule[1]}</p>
           <p>{company.schedule[2]}</p>
         </div>
-        <div>
-          <img className="footer-tag" src="/images/brand/tag-logo.png" alt="Бирка Маркет" width={84} height={78} />
+        <div className="footer-company">
           <span className="footer-heading-amber">Компания</span>
-          <Link href="/o-kompanii">О нас</Link>
-          <Link href="/dlya-opta">Для производств и сетей</Link>
+          <Link href="/novosti">Новости</Link>
           <Link href="/rabota">Работа у нас</Link>
-          <Link href="/kontakty">Контакты</Link>
           <Link href="/dokumenty">Документы</Link>
-          <Link href="/faq">FAQ</Link>
+          <Link href="/otzyvy">Отзывы и работы</Link>
           <Link href="/privacy">Политика конфиденциальности</Link>
-          <p>© {new Date().getFullYear()} Бирка Маркет</p>
         </div>
       </div>
       <div className="footer-bottom">
         <span>
-          {company.legal} · ИНН {company.inn} · ОГРНИП {company.ogrnip}
+          © {new Date().getFullYear()} Бирка Маркет · {company.legal} · ИНН {company.inn} · ОГРНИП {company.ogrnip}
         </span>
         <span>Бирки • упаковка • фурнитура • мерч</span>
         <BackToTop />

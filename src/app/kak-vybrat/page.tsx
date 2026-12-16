@@ -5,18 +5,22 @@ import { ArrowDownRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CalculatorBlock } from "@/components/calculator-block";
 import { LabelGuide } from "@/components/label-guide";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { colorRules, folds, materials, qtyRules } from "@/lib/guide";
-import { company } from "@/lib/site";
+import { pageTitle } from "@/lib/seo";
+import { company, faqItems } from "@/lib/site";
+
+const guideTitle = pageTitle("Как выбрать бирки для одежды на заказ в Москве");
+const guideDescription =
+  "Как выбрать бирки для одежды: жаккард, сатин, хлопок, нейлон. Тираж от 50 шт., срок от 2 дней. Производство в Москве, печать оптом. Доставка по России.";
 
 export const metadata: Metadata = {
-  title: "Как выбрать бирки и этикетки для одежды с логотипом на заказ в Москве — производство оптом",
-  description:
-    "Как выбрать бирки на заказ у производителя Бирка Маркет в Москве: жаккард, сатин, хлопок, нейлон, силикон и светоотражающие. Печать оптом, подсказка по сгибу и тиражу.",
+  title: guideTitle,
+  description: guideDescription,
   alternates: { canonical: "https://birka-market.ru/kak-vybrat" },
   openGraph: {
-    title: "Как выбрать бирки и этикетки для одежды с логотипом на заказ в Москве — производство оптом | Бирка Маркет",
-    description:
-      "Жаккард, сатин, хлопок, нейлон, силикон и светоотражающие бирки на заказ от производителя Бирка Маркет. Печать оптом.",
+    title: guideTitle.absolute,
+    description: guideDescription,
     url: "https://birka-market.ru/kak-vybrat",
     locale: "ru_RU",
     type: "website",
@@ -25,15 +29,26 @@ export const metadata: Metadata = {
 };
 
 export default function GuidePage() {
+  const guideFaq = faqItems.slice(0, 6);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: guideFaq.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  };
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="inner-page">
         <div className="inner-hero">
           <Breadcrumbs items={[{ label: "Как выбрать" }]} />
           <span className="section-number">КАК ВЫБРАТЬ</span>
           <h1>
-            Не знаете, какие бирки нужны — <br />
-            <em>начните с этой страницы</em>
+            Как выбрать <br />
+            <em>бирки для одежды</em>
           </h1>
           <p>
             Обычно нужен комплект: фирменная бирка и составник. Ниже три коротких вопроса, затем материалы, сгибы, цвета
@@ -66,6 +81,50 @@ export default function GuidePage() {
         </div>
 
         <LabelGuide />
+
+        <section className="guide-section" aria-labelledby="guide-table-title">
+          <div className="jq-heading">
+            <span className="section-number">СВОДКА</span>
+            <h2 id="guide-table-title">
+              Материалы, тираж <em>и срок</em>
+            </h2>
+          </div>
+          <table className="jq-tech-table">
+            <caption>Ориентир с карточек материалов. Цена за штуку зависит от размера и цветов.</caption>
+            <tbody>
+              {materials.map((item) => (
+                <tr key={item.slug}>
+                  <th>
+                    <Link href={`/${item.slug}`}>{item.name}</Link>
+                  </th>
+                  <td>
+                    {item.minQty}, {item.time}. {item.bestFor}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+
+        <section className="guide-section" aria-labelledby="guide-faq-title">
+          <div className="jq-heading">
+            <span className="section-number">ВОПРОСЫ</span>
+            <h2 id="guide-faq-title">
+              Коротко <em>перед заявкой</em>
+            </h2>
+          </div>
+          <Accordion className="faq-list">
+            {guideFaq.map((item, index) => (
+              <AccordionItem value={`guide-${index}`} key={item.q} className="faq-item">
+                <AccordionTrigger className="faq-trigger">
+                  <span className="faq-index">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="faq-q">{item.q}</span>
+                </AccordionTrigger>
+                <AccordionContent className="faq-content">{item.a}</AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </section>
 
         <section className="guide-section" aria-labelledby="guide-materials-title">
           <div className="jq-heading">

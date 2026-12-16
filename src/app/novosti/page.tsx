@@ -3,17 +3,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CalculatorBlock } from "@/components/calculator-block";
+import { isArticle } from "@/lib/articles";
 import { formatNewsDate, newsPosts } from "@/lib/news";
 
 export const metadata: Metadata = {
-  title: "Новости о бирках и этикетках для одежды с логотипом — производство оптом в Москве",
+  title: "Новости производства бирок и упаковки в Москве",
   description:
-    "Новости Бирка Маркет: акции на бирки и упаковку на заказ от производителя в Москве. Печать оптом, выставки и кейсы производства.",
+    "Новости производства бирок и упаковки в Москве. Тираж от 50 шт., срок от 2 рабочих дней. Печать оптом, акции, выставки и кейсы с производства.",
   alternates: { canonical: "https://birka-market.ru/novosti" },
   openGraph: {
-    title: "Новости о бирках и этикетках для одежды с логотипом — производство оптом в Москве | Бирка Маркет",
+    title: "Новости производства бирок и упаковки в Москве | Бирка Маркет",
     description:
-      "Новости Бирка Маркет: бирки и упаковка на заказ от производителя в Москве. Печать оптом, акции и выставки.",
+      "Новости производства бирок и упаковки в Москве. Тираж от 50 шт., срок от 2 рабочих дней. Печать оптом, акции, выставки и кейсы с производства.",
     url: "https://birka-market.ru/novosti",
     locale: "ru_RU",
     type: "website",
@@ -35,7 +36,7 @@ export default function NewsPage() {
           <p>Акции, выставки и заметки с производства: что делаем и куда ездим.</p>
         </div>
         <div className="news-grid">
-          {newsPosts.map((post) => (
+          {newsPosts.filter((post) => !isArticle(post.slug)).map((post) => (
             <Link key={post.slug} href={`/novosti/${post.slug}`} className="news-card">
               <span className="news-card-photo">
                 <Image src={post.cover} alt={post.title} fill sizes="(max-width: 760px) 100vw, 33vw" />

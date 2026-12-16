@@ -60,6 +60,9 @@ export function ThanksCard({
           <Phone size={18} />
           {company.phone2Label}: {company.phone2}
         </a>
+        <a className="text-link" href={company.map.reviews} target="_blank" rel="noreferrer">
+          Оставить отзыв на Яндекс Картах
+        </a>
         {onClose ? (
           <button type="button" className="text-link" onClick={onClose}>
             Вернуться на сайт

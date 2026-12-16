@@ -4,6 +4,7 @@ import { GoldEnd } from "@/components/gold-end";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CalculatorBlock } from "@/components/calculator-block";
 import { MaterialDetails } from "@/components/material-details";
+import { MaterialIntro, MaterialNotes, MaterialProcess, MaterialReference } from "@/components/material-story";
 import DriftWall from "@/components/fx/DriftWall";
 import { MaterialPhotos } from "@/components/material-photos";
 import { PhotoFrame } from "@/components/photo-frame";
@@ -67,12 +68,14 @@ export function ProductLanding({
   const prefillComment = quote ? quoteComment(quote) : "";
   const live = (importedPhotos[content.slug] ?? []).filter((item) => usablePhoto(item.src));
   const usedPhotos = new Set<string>();
+  const heroFromLive = Boolean(live[0]?.src);
   const heroPhoto = live[0]?.src ?? takeUniquePhoto(content.hero[0], usedPhotos);
+  const heroAlt = heroFromLive ? `${product.name}, пример с производства` : content.heroAlts[0];
   if (live[0]) usedPhotos.add(photoKey(live[0].src));
   const galleryPhotos = live.length
     ? live.map((item, index) => ({
         src: item.src,
-        alt: `${product.shortName}: фото ${index + 1}`,
+        alt: `${product.name}, пример с производства ${index + 1}`,
         title: product.shortName,
       }))
     : content.gallery
@@ -89,6 +92,20 @@ export function ProductLanding({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(landingJsonLd(content, product)) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: content.faq.map((item) => ({
+              "@type": "Question",
+              name: item.q,
+              acceptedAnswer: { "@type": "Answer", text: item.a },
+            })),
+          }),
+        }}
       />
       <section className="jq-hero">
         <div className="jq-hero-copy">
@@ -164,7 +181,7 @@ export function ProductLanding({
           ) : (
             <PhotoFrame
               src={heroPhoto}
-              alt={content.heroAlts[0]}
+              alt={heroAlt}
               width={1400}
               height={1600}
               sizes="(max-width: 900px) 100vw, 50vw"
@@ -175,9 +192,11 @@ export function ProductLanding({
         </div>
       </section>
 
+      <MaterialIntro content={content} />
+
       <section className="jq-section" id="variants">
         <div className="jq-heading">
-          <span className="section-number">01 / {content.variantLabel}</span>
+          <span className="section-number">{content.variantLabel}</span>
           <h2>
             <GoldEnd text={content.variantTitle} />
           </h2>
@@ -202,7 +221,7 @@ export function ProductLanding({
 
       <section className="jq-section" id="works">
         <div className="jq-heading">
-          <span className="section-number">02 / РАБОТЫ</span>
+          <span className="section-number">РАБОТЫ</span>
           <h2>
             <GoldEnd text={content.galleryTitle} />
           </h2>
@@ -213,7 +232,7 @@ export function ProductLanding({
 
       <section className="jq-section" id="orientir">
         <div className="jq-heading">
-          <span className="section-number">03 / ОРИЕНТИР</span>
+          <span className="section-number">РАСЧЁТ</span>
           <h2>
             <GoldEnd text={content.quotesTitle} />
           </h2>
@@ -269,6 +288,8 @@ export function ProductLanding({
 
       <MaterialCatalog slug={content.slug} />
 
+      <MaterialProcess content={content} />
+
       <CalculatorBlock
         key={formKey || "default"}
         defaultProduct={content.slug}
@@ -279,8 +300,16 @@ export function ProductLanding({
         title={"Расчёт\nзаказа"}
       />
 
+      <MaterialNotes content={content} />
+
+      <MaterialReference content={content} />
+
       <MaterialDetails content={content} />
-      <WebsiteBand />
+      {product.category === "vshivnye-birki" ||
+      product.category === "navesnye-birki" ||
+      product.category === "upakovka" ? null : (
+        <WebsiteBand />
+      )}
     </>
   );
 }

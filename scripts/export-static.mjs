@@ -82,10 +82,15 @@ function htaccess() {
     "RewriteRule ^api/lead/?$ /lead.php [L]",
     ...fixed.map(([source, destination]) => rule(source, destination)),
   ];
+  const articleFile = fs.readFileSync(path.join(root, "src/lib/articles.ts"), "utf8");
+  const articleSlugs = new Set([...articleFile.matchAll(/"([a-z0-9-]+)"/g)].map((item) => item[1]));
   sources.forEach((source, index) => {
     const slug = slugs[index];
     if (!source || !slug) return;
-    lines.push(rule(source, `/novosti/${slug}`));
+    lines.push(rule(source, `${articleSlugs.has(slug) ? "/stati" : "/novosti"}/${slug}`));
+  });
+  articleSlugs.forEach((slug) => {
+    lines.push(rule(`/novosti/${slug}`, `/stati/${slug}`));
   });
   lines.push("RewriteRule ^blog/(.+)$ /novosti/ [R=301,L]");
   lines.push("DirectorySlash On");

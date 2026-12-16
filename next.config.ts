@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { articleSlugs } from "./src/lib/articles";
 
 const staticExport = process.env.STATIC_EXPORT === "1";
 
@@ -62,6 +63,11 @@ const hostRedirects = [
   { source: "/guide", destination: "/kak-vybrat", permanent: true },
   { source: "/podbor", destination: "/kak-vybrat", permanent: true },
   { source: "/printing", destination: "/katalog/poligrafiya", permanent: true },
+  ...articleSlugs.map((slug) => ({
+    source: `/novosti/${slug}`,
+    destination: `/stati/${slug}`,
+    permanent: true,
+  })),
 ];
 
 if (!staticExport) {
