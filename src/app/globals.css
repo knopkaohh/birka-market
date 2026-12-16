@@ -1695,6 +1695,8 @@ footer .logo svg { height: 56px; }
 .cases-section .section-heading a { font-weight: 800; border-bottom: 1px solid currentColor; }
 .cases-section.is-compact { margin: 56px 0 12px; }
 .cases-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.cases-grid.is-pair { grid-template-columns: repeat(2, 1fr); }
+.inner-page .cases-grid { margin-bottom: 48px; }
 .case-card { display: flex; flex-direction: column; background: #eae5db; overflow: hidden; }
 .case-photo { position: relative; display: block; aspect-ratio: 1.15; background: #d7d3c9; }
 .case-photo img { object-fit: cover; }
@@ -2777,7 +2779,7 @@ footer .logo svg { height: 56px; }
 @media (max-width: 760px) {
   .inner-page { width: calc(100% - 36px); padding-top: 28px; padding-bottom: 90px; }
   .category-grid, .stat-row, .contact-board, .feature-list, .about-cards { grid-template-columns: 1fr; }
-  .team-grid, .cases-grid { grid-template-columns: 1fr; }
+  .team-grid, .cases-grid, .cases-grid.is-pair { grid-template-columns: 1fr; }
   .inner-hero h1 { font-size: 42px; }
   .news-grid, .news-pager, .guide-kit, .guide-options, .guide-steps, .guide-materials, .guide-folds, .guide-two { grid-template-columns: 1fr; }
   .guide-materials article { grid-template-columns: 1fr; }
