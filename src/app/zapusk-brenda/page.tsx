@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { InfoPage } from "@/components/info-page";
-import { OfferCards } from "@/components/offer-cards";
+import { MaterialChoices } from "@/components/offer-cards";
 import { pageTitle } from "@/lib/seo";
 
 const title = pageTitle("Запуск бренда одежды: бирки, состав и пакет в Москве");
@@ -21,43 +20,31 @@ export default function BrandLaunchPage() {
       eyebrow="ЗАПУСК"
       title="Запуск бренда"
       titleEm="одежды"
-      lead="Обычно хватает трёх позиций: фирменная бирка, составник и пакет."
+      lead="Для первой партии обычно берут фирменную бирку, состав с размером и пакет. Материалы можно выбрать по тиражу и сроку."
     >
-      <OfferCards
-        items={[
+      <MaterialChoices
+        groups={[
           {
-            href: "/jacquard",
-            image: "/images/products/jacquard.jpg",
-            alt: "Жаккардовая бирка для нового бренда",
-            kicker: "Фирменная бирка",
-            title: "Жаккард",
-            text: "От 100 штук, срок 4–6 рабочих дней. Мягкий вариант — сатин от 50 штук.",
+            eyebrow: "БИРКА",
+            title: "Лицо",
+            titleEm: "бренда",
+            slugs: ["jacquard", "satin", "cotton", "silikon", "neylon", "reflective"],
           },
           {
-            href: "/sostavniki",
-            image: "/images/products/satin.jpg",
-            alt: "Сатиновый составник",
-            kicker: "Состав и размер",
-            title: "Составник",
-            text: "Сатин или нейлон, от 50 штук, срок 2–3 рабочих дня.",
+            eyebrow: "СОСТАВ И РАЗМЕР",
+            title: "Мягкая",
+            titleEm: "лента",
+            slugs: ["satin", "neylon", "cotton"],
           },
           {
-            href: "/zip-pack",
-            image: "/images/products/zip-pack.jpg",
-            alt: "Пакет ZIP Lock",
-            kicker: "Упаковка",
-            title: "ZIP Lock или крафт",
-            text: "ZIP от 500 штук. Крафт — если пакет должен выглядеть как магазинный.",
+            eyebrow: "УПАКОВКА",
+            title: "Пакет",
+            titleEm: "для выдачи",
+            slugs: ["zip-pack", "kraft", "paper", "ldpebag", "cardboardbox"],
           },
         ]}
       />
-      <section className="guide-section">
-        <p>
-          Макет бесплатный от 5 000 штук за тираж. Селлерам Wildberries и Ozon удобнее страница{" "}
-          <Link href="/wildberries">для селлеров</Link>. Про пакеты для маркетплейса —{" "}
-          <Link href="/stati/upakovka-dlya-marketpleisov">статья</Link>.
-        </p>
-      </section>
+      <p>Макет бесплатный от 5 000 штук за тираж.</p>
     </InfoPage>
   );
 }

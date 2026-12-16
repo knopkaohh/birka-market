@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { InfoPage } from "@/components/info-page";
-import { OfferCards } from "@/components/offer-cards";
+import { MaterialChoices } from "@/components/offer-cards";
 import { pageTitle } from "@/lib/seo";
 
 const title = pageTitle("Термобирки на заказ в Москве, тираж от 10 шт.");
@@ -20,35 +19,19 @@ export default function ThermalLabelsPage() {
       crumb="Термобирки"
       eyebrow="ТЕРМО"
       title="Термобирки"
-      titleEm="и термоперенос"
-      lead="Знак припекают к ткани, а не вшивают. Наверху два рабочих способа из каталога."
+      titleEm="и нанесение"
+      lead="Знак на ткани: полноцвет, объёмный перенос, вышивка и патч. Срок и тираж указаны на карточке."
     >
-      <OfferCards
-        items={[
+      <MaterialChoices
+        groups={[
           {
-            href: "/directtofilm",
-            image: "/images/products/directtofilm.jpg",
-            alt: "DTF-печать на ткани",
-            kicker: "Полноцвет",
-            title: "DTF",
-            text: "От 10 штук, срок 3–6 рабочих дней. Фото, градиенты и мелкий текст.",
-          },
-          {
-            href: "/flextran",
-            image: "/images/products/flextran.jpg",
-            alt: "Объёмный термоперенос FlexTran",
-            kicker: "Объём",
-            title: "FlexTran",
-            text: "От 50 штук, срок 7–10 рабочих дней. Гибкий знак на ткани.",
+            eyebrow: "НАНЕСЕНИЕ",
+            title: "Как",
+            titleEm: "поставить знак",
+            slugs: ["directtofilm", "flextran", "embroideryprint", "rubber"],
           },
         ]}
       />
-      <section className="guide-section">
-        <p>
-          Вшивная бирка состава остаётся отдельно: <Link href="/sostavniki">составники</Link>. Сравнение нанесений — в статье{" "}
-          <Link href="/stati/dtf-vyshivka-ili-shelkografiya">DTF, вышивка или шелкография</Link>.
-        </p>
-      </section>
     </InfoPage>
   );
 }

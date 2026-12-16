@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { InfoPage } from "@/components/info-page";
-import { OfferCards } from "@/components/offer-cards";
+import { MaterialChoices } from "@/components/offer-cards";
 import { pageTitle } from "@/lib/seo";
 
 const title = pageTitle("Бирки для селлеров Wildberries и Ozon, от 50 шт.");
@@ -21,43 +21,40 @@ export default function SellersPage() {
       eyebrow="МАРКЕТПЛЕЙСЫ"
       title="Для селлеров"
       titleEm="Wildberries и Ozon"
-      lead="На карточке товара нужны состав, фирменная бирка и упаковка, которая доезжает до пункта выдачи."
+      lead="Состав, фирменная бирка, навес, упаковка и нанесение для карточки товара. Тираж и срок — с карточки материала."
     >
-      <OfferCards
-        items={[
+      <MaterialChoices
+        groups={[
           {
-            href: "/satin",
-            image: "/images/products/satin.jpg",
-            alt: "Сатиновая бирка состава",
-            kicker: "Состав и размер",
-            title: "Сатин или нейлон",
-            text: "От 50 штук на макет, срок 2–3 рабочих дня.",
+            eyebrow: "ВШИВНЫЕ",
+            title: "Бирка",
+            titleEm: "на изделии",
+            slugs: ["jacquard", "satin", "neylon", "cotton", "silikon", "reflective"],
           },
           {
-            href: "/jacquard",
-            image: "/images/products/jacquard.jpg",
-            alt: "Жаккардовая бирка с логотипом",
-            kicker: "Фирменный знак",
-            title: "Жаккард",
-            text: "От 100 штук, срок 4–6 рабочих дней.",
+            eyebrow: "НАВЕСНЫЕ",
+            title: "Ярлык",
+            titleEm: "снаружи",
+            slugs: ["birki-karton", "tracing", "plastic"],
           },
           {
-            href: "/zip-pack",
-            image: "/images/products/zip-pack.jpg",
-            alt: "ZIP-пакет с бегунком",
-            kicker: "Упаковка",
-            title: "ZIP Lock",
-            text: "От 500 штук, срок 5–7 рабочих дней.",
+            eyebrow: "УПАКОВКА",
+            title: "Пакет",
+            titleEm: "и коробка",
+            slugs: ["zip-pack", "kraft", "paper", "ldpebag", "cardboardbox"],
+          },
+          {
+            eyebrow: "НАНЕСЕНИЕ",
+            title: "Знак",
+            titleEm: "на ткани",
+            slugs: ["directtofilm", "flextran", "embroideryprint", "rubber"],
           },
         ]}
       />
-      <section className="guide-section">
-        <p>
-          Макет бесплатный от 5 000 штук за тираж. Если бренд только запускается, комплект собран на странице{" "}
-          <Link href="/zapusk-brenda">запуск бренда одежды</Link>. Разбор печати для карточки товара — в статье{" "}
-          <Link href="/stati/birki-dlya-wildberries-i-ozon">про бирки для Wildberries и Ozon</Link>.
-        </p>
-      </section>
+      <p>
+        Макет бесплатный от 5 000 штук за тираж. Первая партия целиком — на странице{" "}
+        <Link href="/zapusk-brenda">запуска бренда</Link>.
+      </p>
     </InfoPage>
   );
 }

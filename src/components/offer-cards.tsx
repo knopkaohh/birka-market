@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { getProduct } from "@/lib/site";
 
 export function OfferCards({
   items,
@@ -28,5 +29,44 @@ export function OfferCards({
         </article>
       ))}
     </div>
+  );
+}
+
+export function MaterialChoices({
+  groups,
+}: {
+  groups: { eyebrow: string; title: string; titleEm: string; slugs: string[] }[];
+}) {
+  return (
+    <>
+      {groups.map((group) => {
+        const items = group.slugs.flatMap((slug) => {
+          const product = getProduct(slug);
+          if (!product) return [];
+          return [
+            {
+              href: `/${product.slug}`,
+              image: product.image,
+              alt: product.name,
+              kicker: `от ${product.minQty} шт.`,
+              title: product.shortName,
+              text: product.leadTime,
+            },
+          ];
+        });
+        if (!items.length) return null;
+        return (
+          <section className="guide-section" key={group.eyebrow}>
+            <div className="jq-heading">
+              <span className="section-number">{group.eyebrow}</span>
+              <h2>
+                {group.title} <em>{group.titleEm}</em>
+              </h2>
+            </div>
+            <OfferCards items={items} />
+          </section>
+        );
+      })}
+    </>
   );
 }

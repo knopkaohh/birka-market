@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { InfoPage } from "@/components/info-page";
-import { OfferCards } from "@/components/offer-cards";
+import { MaterialChoices } from "@/components/offer-cards";
 import { pageTitle } from "@/lib/seo";
 
 const title = pageTitle("Размерники на заказ в Москве, тираж от 50 шт.");
@@ -21,34 +20,24 @@ export default function SizeLabelsPage() {
       eyebrow="РАЗМЕР"
       title="Размерники"
       titleEm="для одежды"
-      lead="Размер печатают на той же мягкой ленте, что и состав. Чаще это боковой шов, чтобы бирка не натирала."
+      lead="Размер можно вшить в шов на мягкой ленте или повесить снаружи на ярлыке."
     >
-      <OfferCards
-        items={[
+      <MaterialChoices
+        groups={[
           {
-            href: "/satin",
-            image: "/images/products/satin.jpg",
-            alt: "Сатиновый размерник",
-            kicker: "Сатин",
-            title: "Размер на сатине",
-            text: "От 50 штук на макет, срок 2–3 рабочих дня.",
+            eyebrow: "ВШИВНОЙ",
+            title: "Размер",
+            titleEm: "в шве",
+            slugs: ["satin", "neylon", "cotton"],
           },
           {
-            href: "/neylon",
-            image: "/images/products/neylon.jpg",
-            alt: "Нейлоновый размерник",
-            kicker: "Нейлон",
-            title: "Размер на нейлоне",
-            text: "Тот же тираж и срок, если нужна более тонкая лента.",
+            eyebrow: "НАВЕСНОЙ",
+            title: "Размер",
+            titleEm: "снаружи",
+            slugs: ["birki-karton", "plastic", "tracing"],
           },
         ]}
       />
-      <section className="guide-section">
-        <p>
-          Состав на этой же бирке — на странице <Link href="/sostavniki">составников</Link>. Навесной размер снаружи —{" "}
-          <Link href="/birki-karton">картон</Link> от 1 000 штук, он не заменяет вшивной размерник.
-        </p>
-      </section>
     </InfoPage>
   );
 }
