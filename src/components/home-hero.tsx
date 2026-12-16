@@ -58,7 +58,7 @@ export function HomeHero() {
         preload="metadata"
         aria-hidden="true"
       >
-        <source src="/video/hero.mp4" type="video/mp4" />
+        <source src="/video/hero.mp4" type="video/mp4" media="(min-width: 761px)" />
       </video>
       <div className="home-hero-scrim" aria-hidden="true" />
       <div className="home-hero-copy">
