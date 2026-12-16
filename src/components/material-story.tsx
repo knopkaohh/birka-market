@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { GoldEnd } from "@/components/gold-end";
 import type { LandingContent } from "@/lib/landings/types";
+import { materialPortraits } from "@/lib/landings/material-portraits";
 import { getProduct, type Product } from "@/lib/site";
 
 function fact(slug: string) {
@@ -86,6 +87,9 @@ export function MaterialStory({ content }: { content: LandingContent }) {
           </h2>
           <p>{content.lead}</p>
           {showDescription ? <p>{description}</p> : null}
+          {(materialPortraits[content.slug] ?? []).map((paragraph) => (
+            <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+          ))}
           {product ? relatedCopy(product).map((paragraph) => <p key={paragraph.slice(0, 24)}>{paragraph}</p>) : null}
         </div>
         <div className="jq-reasons">
