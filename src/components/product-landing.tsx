@@ -4,7 +4,7 @@ import { GoldEnd } from "@/components/gold-end";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CalculatorBlock } from "@/components/calculator-block";
 import { MaterialDetails } from "@/components/material-details";
-import { MaterialIntro, MaterialReference, MaterialStory } from "@/components/material-story";
+import { MaterialIntro, MaterialReference } from "@/components/material-story";
 import DriftWall from "@/components/fx/DriftWall";
 import { MaterialPhotos } from "@/components/material-photos";
 import { PhotoFrame } from "@/components/photo-frame";
@@ -295,8 +295,6 @@ export function ProductLanding({
           ))}
         </div>
       </section>
-
-      <MaterialStory content={content} />
 
       <MaterialReference content={content} />
 

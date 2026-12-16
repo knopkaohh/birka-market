@@ -3153,7 +3153,9 @@ footer .logo svg { height: 56px; }
 .jq-story-links a { color: var(--ink); font-weight: 800; border-bottom: 1px solid rgba(142, 114, 31, .45); }
 .jq-process .jq-term-grid { margin-top: 14px; }
 .jq-order-notes { margin-top: 14px; }
+.material-next { margin-top: 36px; }
 .material-about { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.jq-reasons h3 a, .jq-fit h3 a { color: inherit; border-bottom: 1px solid rgba(142, 114, 31, .45); }
 .material-about p {
   margin: 0;
   padding: 28px 24px;
