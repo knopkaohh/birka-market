@@ -26,33 +26,9 @@ export function offerDescription(subject: string, detail: string) {
   return body.length > 200 ? `${body.slice(0, 197).trimEnd()}…` : body;
 }
 
-const brandSuffix = " | Бирка Маркет";
-
-/** Title 60–70 знаков вместе с брендом: имя материала, город и минимальный тираж. */
-export function commercialTitle(name: string, minQty: number) {
-  const options = [
-    `${name} на заказ в Москве, от ${minQty} шт.`,
-    `${name} на заказ, от ${minQty} шт.`,
-    `${name}, от ${minQty} шт.`,
-  ];
-  let head = options.find((item) => item.length + brandSuffix.length <= 70) ?? options[options.length - 1];
-  while (head.length + brandSuffix.length > 70 && head.includes(" ")) {
-    head = head.slice(0, head.lastIndexOf(" ")).trim();
-  }
-  return pageTitle(head);
-}
-
-/** Description 140–160 знаков: тираж, срок и город. Цену за штуку называет менеджер. */
-export function commercialDescription(name: string, minQty: number, leadTime: string) {
-  let text = `${name} на заказ от производителя в Москве. Тираж от ${minQty} шт., срок ${leadTime}. Цена по размеру и тиражу. Печать оптом.`;
-  if (text.length < 140) text = `${text} Доставка по России.`;
-  if (text.length > 160) text = `${text.slice(0, 157).trimEnd()}…`;
-  return text;
-}
-
 export function landingMetadata(landing: LandingContent, product: Product): Metadata {
-  const description = commercialDescription(product.name, product.minQty, product.leadTime);
-  const title = commercialTitle(product.name, product.minQty);
+  const description = offerDescription(product.name, product.summary || landing.seoDescription);
+  const title = pageTitle(landing.seoTitle);
   return {
     title,
     description,

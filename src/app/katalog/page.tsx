@@ -6,7 +6,7 @@ import { CalculatorBlock } from "@/components/calculator-block";
 import { CatalogBrowser } from "@/components/catalog-browser";
 
 export const metadata: Metadata = {
-  title: "Каталог бирок и упаковки на заказ, от 50 шт.",
+  title: "Каталог бирок и этикеток для одежды с логотипом на заказ в Москве — производство оптом",
   description:
     "Каталог Бирка Маркет: вшивные и навесные бирки, ZIP-пакеты, полиграфия, мерч, фурнитура и ПВХ-патчи на заказ от производителя в Москве. Печать оптом.",
   alternates: { canonical: "https://birka-market.ru/katalog" },

@@ -7,7 +7,7 @@ import { YandexReviews } from "@/components/yandex-reviews";
 import { company, team } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Контакты производства бирок и упаковки в Москве",
+  title: "Контакты производителя бирок и этикеток для одежды с логотипом в Москве — печать оптом",
   description:
     "Бирка Маркет в Москве: телефоны +7 495 003-88-81 и +7 495 003-88-82, почта, Telegram и Max. Бирки и упаковка на заказ от производителя. Печать оптом, менеджер ответит за 10 минут.",
   alternates: { canonical: "https://birka-market.ru/kontakty" },

@@ -7,7 +7,7 @@ import { isArticle } from "@/lib/articles";
 import { formatNewsDate, newsPosts } from "@/lib/news";
 
 export const metadata: Metadata = {
-  title: "Новости производства бирок и упаковки в Москве",
+  title: "Новости о бирках и этикетках для одежды с логотипом — производство оптом в Москве",
   description:
     "Новости Бирка Маркет: акции на бирки и упаковку на заказ от производителя в Москве. Печать оптом, выставки и кейсы производства.",
   alternates: { canonical: "https://birka-market.ru/novosti" },
