@@ -9,7 +9,7 @@ function fact(slug: string) {
   return item ? `${item.shortName} — от ${item.minQty} шт., ${item.leadTime}` : "";
 }
 
-/** Рассказ о материале сразу после главного экрана: что это, зачем берут, куда ставят. */
+/** Короткий рассказ о материале: сразу после главного экрана, до фото работ. */
 export function MaterialIntro({ content }: { content: LandingContent }) {
   const paragraphs = materialPortraits[content.slug] ?? [content.lead];
   return (
@@ -25,7 +25,21 @@ export function MaterialIntro({ content }: { content: LandingContent }) {
           <p key={paragraph.slice(0, 24)}>{paragraph}</p>
         ))}
       </div>
-      <div className="jq-reasons material-next">
+    </section>
+  );
+}
+
+/** Зачем берут и куда ставят. Ниже заявки. */
+export function MaterialNotes({ content }: { content: LandingContent }) {
+  return (
+    <section className="jq-section" id="fit">
+      <div className="jq-heading">
+        <span className="section-number">ПОДРОБНЕЕ</span>
+        <h2>
+          <GoldEnd text={content.fitTitle} />
+        </h2>
+      </div>
+      <div className="jq-reasons">
         {content.reasons.map((item) => (
           <article key={item.title}>
             <h3>{item.title}</h3>
@@ -33,12 +47,7 @@ export function MaterialIntro({ content }: { content: LandingContent }) {
           </article>
         ))}
       </div>
-      <div className="jq-heading material-next" id="fit">
-        <h2>
-          <GoldEnd text={content.fitTitle} />
-        </h2>
-      </div>
-      <div className="jq-fit">
+      <div className="jq-fit material-next">
         {content.fit.map((item) => (
           <article key={item.title}>
             <h3>{item.title}</h3>

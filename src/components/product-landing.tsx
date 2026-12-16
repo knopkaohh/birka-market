@@ -4,7 +4,7 @@ import { GoldEnd } from "@/components/gold-end";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CalculatorBlock } from "@/components/calculator-block";
 import { MaterialDetails } from "@/components/material-details";
-import { MaterialIntro, MaterialProcess, MaterialReference } from "@/components/material-story";
+import { MaterialIntro, MaterialNotes, MaterialProcess, MaterialReference } from "@/components/material-story";
 import DriftWall from "@/components/fx/DriftWall";
 import { MaterialPhotos } from "@/components/material-photos";
 import { PhotoFrame } from "@/components/photo-frame";
@@ -192,6 +192,33 @@ export function ProductLanding({
         </div>
       </section>
 
+      <MaterialIntro content={content} />
+
+      <section className="jq-section" id="variants">
+        <div className="jq-heading">
+          <span className="section-number">{content.variantLabel}</span>
+          <h2>
+            <GoldEnd text={content.variantTitle} />
+          </h2>
+          <p>{content.variantIntro}</p>
+        </div>
+        <div className="jq-variants">
+          {content.variants.map((item, index) => (
+            <Link
+              href={item.href ?? `${path}?variant=${item.id}#calc`}
+              prefetch={false}
+              className={`jq-variant is-${item.tone}`}
+              key={item.id}
+            >
+              <span className="jq-variant-mark">{String(index + 1).padStart(2, "0")}</span>
+              <span className="jq-variant-fold">{item.fold}</span>
+              <h3>{item.name}</h3>
+              <p>{item.text}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       <section className="jq-section" id="works">
         <div className="jq-heading">
           <span className="section-number">РАБОТЫ</span>
@@ -273,32 +300,7 @@ export function ProductLanding({
         title={"Расчёт\nзаказа"}
       />
 
-      <MaterialIntro content={content} />
-
-      <section className="jq-section" id="variants">
-        <div className="jq-heading">
-          <span className="section-number">{content.variantLabel}</span>
-          <h2>
-            <GoldEnd text={content.variantTitle} />
-          </h2>
-          <p>{content.variantIntro}</p>
-        </div>
-        <div className="jq-variants">
-          {content.variants.map((item, index) => (
-            <Link
-              href={item.href ?? `${path}?variant=${item.id}#calc`}
-              prefetch={false}
-              className={`jq-variant is-${item.tone}`}
-              key={item.id}
-            >
-              <span className="jq-variant-mark">{String(index + 1).padStart(2, "0")}</span>
-              <span className="jq-variant-fold">{item.fold}</span>
-              <h3>{item.name}</h3>
-              <p>{item.text}</p>
-            </Link>
-          ))}
-        </div>
-      </section>
+      <MaterialNotes content={content} />
 
       <MaterialReference content={content} />
 
