@@ -62,6 +62,13 @@ function MenuIcon({ slug }: { slug: string }) {
     merch: (
       <path d="M9.1 5.4c.5 1.2 1.6 1.9 2.9 1.9s2.4-.7 2.9-1.9l2.8 1.4-1.5 3h-1.2V19H9V9.8H7.8l-1.5-3 2.8-1.4Z" />
     ),
+    "dlya-opta": (
+      <>
+        <path d="M4.8 19.4h14.4" />
+        <path d="M6.4 19.4V9.4L12 5.2l5.6 4.2v10" />
+        <path d="M10.2 19.4v-4.4h3.6v4.4" />
+      </>
+    ),
     poligrafiya: (
       <>
         <path d="M7.2 4.4h7.4L17.8 8v10.6a1.2 1.2 0 0 1-1.2 1.2H7.2A1.2 1.2 0 0 1 6 18.6V5.6a1.2 1.2 0 0 1 1.2-1.2Z" />
@@ -128,6 +135,7 @@ export function SidebarMenu({ open, onClose }: SidebarMenuProps) {
     () => [
       { value: "zapusk-brenda", label: "Запуск бренда", icon: <MenuIcon slug="merch" /> },
       { value: "wildberries", label: "Для селлеров", icon: <MenuIcon slug="upakovka" /> },
+      { value: "dlya-opta", label: "Для опта", icon: <MenuIcon slug="dlya-opta" /> },
       { value: "sostavniki", label: "Составники", icon: <MenuIcon slug="vshivnye-birki" /> },
       { value: "razmerniki", label: "Размерники", icon: <MenuIcon slug="navesnye-birki" /> },
       { value: "termobirki", label: "Термобирки", icon: <MenuIcon slug="nanesenie" /> },
