@@ -252,6 +252,29 @@ export function SidebarMenu({ open, onClose }: SidebarMenuProps) {
               <MenuIcon slug="kak-vybrat" />
               <span>Как выбрать?</span>
             </Link>
+            <nav className="side-menu-pages" aria-label="Страницы">
+              <span>СТРАНИЦЫ</span>
+              {[
+                { href: "/zapusk-brenda", label: "Запуск бренда" },
+                { href: "/wildberries", label: "Для Wildberries" },
+                { href: "/sostavniki", label: "Составники" },
+                { href: "/razmerniki", label: "Размерники" },
+                { href: "/termobirki", label: "Термобирки" },
+                { href: "/stati/birki-dlya-wildberries-i-ozon", label: "Бирки для WB и Ozon" },
+                { href: "/stati/upakovka-dlya-marketpleisov", label: "Упаковка маркетплейсов" },
+                { href: "/otzyvy", label: "Отзывы и работы" },
+              ].map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={pathname === item.href ? "is-current" : ""}
+                  prefetch={false}
+                  onClick={onClose}
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
           </div>
         </div>
       </aside>

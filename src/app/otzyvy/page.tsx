@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CalculatorBlock } from "@/components/calculator-block";
 import { YandexReviews } from "@/components/yandex-reviews";
 import { pageTitle } from "@/lib/seo";
+import { cases } from "@/lib/site";
 
 const title = pageTitle("Отзывы и работы по биркам и упаковке в Москве");
 const description =
@@ -16,33 +18,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://birka-market.ru/otzyvy" },
 };
 
-const works = [
-  {
-    href: "/novosti/gazprom",
-    src: "/images/jacquard/g5.jpg",
-    alt: "Жаккардовые бирки для Газпрома",
-    kicker: "Крупный заказ",
-    title: "Газпром — жаккардовые бирки",
-    text: "Точная передача логотипа и стойкая цветопередача, срок и корпоративные стандарты выдержаны.",
-  },
-  {
-    href: "/novosti/bee-together-2026",
-    src: "/images/news/bee-together-2026.jpg",
-    alt: "Стенд Бирка Маркет на выставке",
-    kicker: "Выставки",
-    title: "BEE-TOGETHER, Интерткань, UPAKEXPO",
-    text: "Показываем материалы вживую и забираем тиражи брендов прямо с площадки.",
-  },
-  {
-    href: "/dlya-opta",
-    src: "/images/products/jacquard.jpg",
-    alt: "Производство жаккардовых бирок",
-    kicker: "Для опта",
-    title: "Производства и сети",
-    text: "Персональный менеджер, договор, отсрочка, складское хранение и повторные заказы.",
-  },
-];
-
 export default function ReviewsPage() {
   return (
     <>
@@ -53,26 +28,30 @@ export default function ReviewsPage() {
           <h1>
             Отзывы <em>и работы</em>
           </h1>
-          <p>Тексты отзывов подгружаются с карточки офиса в Яндекс Картах. Ниже три работы, которые уже есть на сайте.</p>
+          <p>Примеры тиражей с производства. Отзывы покупателей — с карточки офиса в Яндекс Картах, ниже.</p>
         </div>
         <div className="cases-grid">
-          {works.map((item) => (
-            <article className="case-card" key={item.href}>
-              <Link href={item.href} className="case-photo">
-                <Image src={item.src} alt={item.alt} fill sizes="(max-width: 700px) 90vw, 33vw" />
+          {cases.map((item) => (
+            <article className="case-card" key={item.slug}>
+              <Link href={`/${item.slug}`} className="case-photo">
+                <Image src={item.image} alt={item.title} fill sizes="(max-width: 700px) 90vw, 33vw" />
               </Link>
               <div className="case-copy">
-                <span>{item.kicker}</span>
-                <h2>
-                  <Link href={item.href}>{item.title}</Link>
-                </h2>
+                <span>{item.tag}</span>
+                <h3>
+                  <Link href={`/${item.slug}`}>{item.title}</Link>
+                </h3>
                 <p>{item.text}</p>
+                <Link href={`/${item.slug}#calc`} className="case-cta">
+                  Рассчитать заказ
+                  <ArrowRight size={16} />
+                </Link>
               </div>
             </article>
           ))}
         </div>
+        <YandexReviews />
       </div>
-      <YandexReviews />
       <CalculatorBlock />
     </>
   );
