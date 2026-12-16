@@ -4,7 +4,7 @@ import { GoldEnd } from "@/components/gold-end";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CalculatorBlock } from "@/components/calculator-block";
 import { MaterialDetails } from "@/components/material-details";
-import { MaterialIntro, MaterialReference } from "@/components/material-story";
+import { MaterialIntro, MaterialProcess, MaterialReference } from "@/components/material-story";
 import DriftWall from "@/components/fx/DriftWall";
 import { MaterialPhotos } from "@/components/material-photos";
 import { PhotoFrame } from "@/components/photo-frame";
@@ -192,8 +192,6 @@ export function ProductLanding({
         </div>
       </section>
 
-      <MaterialIntro content={content} />
-
       <section className="jq-section" id="works">
         <div className="jq-heading">
           <span className="section-number">РАБОТЫ</span>
@@ -207,7 +205,7 @@ export function ProductLanding({
 
       <section className="jq-section" id="orientir">
         <div className="jq-heading">
-          <span className="section-number">ОРИЕНТИР</span>
+          <span className="section-number">РАСЧЁТ</span>
           <h2>
             <GoldEnd text={content.quotesTitle} />
           </h2>
@@ -261,6 +259,10 @@ export function ProductLanding({
         </p>
       </section>
 
+      <MaterialCatalog slug={content.slug} />
+
+      <MaterialProcess content={content} />
+
       <CalculatorBlock
         key={formKey || "default"}
         defaultProduct={content.slug}
@@ -270,6 +272,8 @@ export function ProductLanding({
         variants={content.variants.map((item) => ({ id: item.id, name: item.name }))}
         title={"Расчёт\nзаказа"}
       />
+
+      <MaterialIntro content={content} />
 
       <section className="jq-section" id="variants">
         <div className="jq-heading">
@@ -297,8 +301,6 @@ export function ProductLanding({
       </section>
 
       <MaterialReference content={content} />
-
-      <MaterialCatalog slug={content.slug} />
 
       <MaterialDetails content={content} />
       {product.category === "vshivnye-birki" ||

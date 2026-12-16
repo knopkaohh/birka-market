@@ -50,13 +50,43 @@ export function MaterialIntro({ content }: { content: LandingContent }) {
   );
 }
 
-/** Соседние позиции этого материала и ход его заказа. Ниже заявки. */
+/** Ход заказа этого материала. Стоит перед заявкой. */
+export function MaterialProcess({ content }: { content: LandingContent }) {
+  return (
+    <section className="jq-process" id="process">
+      <div className="jq-heading">
+        <span className="section-number">ЗАКАЗ</span>
+        <h2>
+          <GoldEnd text="Как проходит заказ" />
+        </h2>
+      </div>
+      <div className="jq-steps">
+        {content.steps.map(([title, text], index) => (
+          <article key={title}>
+            <span>{String(index + 1).padStart(2, "0")}</span>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </article>
+        ))}
+      </div>
+      <div className="jq-term-grid">
+        {content.terms.map((item) => (
+          <article key={item.label}>
+            <strong>{item.value}</strong>
+            <span>{item.label}</span>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/** Соседние позиции этого материала. Ниже заявки. */
 export function MaterialReference({ content }: { content: LandingContent }) {
   const related = content.complement.map((slug) => getProduct(slug)).filter((item) => item != null);
 
   return (
-    <>
-      <section className="jq-section" id="companions">
+    <section className="jq-section" id="companions">
         <div className="jq-heading">
           <span className="section-number">РЯДОМ</span>
           <h2>
@@ -76,33 +106,6 @@ export function MaterialReference({ content }: { content: LandingContent }) {
             </article>
           ))}
         </div>
-      </section>
-
-      <section className="jq-process" id="process">
-        <div className="jq-heading">
-          <span className="section-number">ЗАКАЗ</span>
-          <h2>
-            <GoldEnd text="Как проходит заказ" />
-          </h2>
-        </div>
-        <div className="jq-steps">
-          {content.steps.map(([title, text], index) => (
-            <article key={title}>
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </article>
-          ))}
-        </div>
-        <div className="jq-term-grid">
-          {content.terms.map((item) => (
-            <article key={item.label}>
-              <strong>{item.value}</strong>
-              <span>{item.label}</span>
-            </article>
-          ))}
-        </div>
-      </section>
-    </>
+    </section>
   );
 }
