@@ -1,6 +1,4 @@
 import { randomUUID } from "crypto";
-import { mkdir, writeFile } from "fs/promises";
-import path from "path";
 import { NextResponse } from "next/server";
 import {
   LEAD_GOAL,
@@ -11,11 +9,16 @@ import {
   type LeadKind,
   type LeadRecord,
 } from "@/lib/lead";
-import { appendLead, updateLead, uploadsDir } from "@/lib/leads-store";
+import { appendLead, updateLead } from "@/lib/leads-store";
+import { allowAttempt, clientIp } from "@/lib/rate-limit";
 import { notifyTelegram } from "@/lib/telegram";
 import { getProduct } from "@/lib/site";
 
 export async function POST(request: Request) {
+  const ip = clientIp(request);
+  if (!(await allowAttempt(`lead:${ip}`, 6, 10 * 60)) || !(await allowAttempt("lead:all", 120, 10 * 60))) {
+    return NextResponse.json({ ok: false, message: "Слишком много заявок. Попробуйте чуть позже." }, { status: 429 });
+  }
   const form = await request.formData();
   const phone = String(form.get("phone") ?? "").trim();
   const name = String(form.get("name") ?? "").trim();
@@ -60,15 +63,14 @@ export async function POST(request: Request) {
 
   const file = form.get("file");
   let fileName = "";
+  let fileBytes: Buffer | null = null;
   if (file instanceof File && file.size > 0) {
     if (file.size > MAX_FILE_BYTES) {
       return NextResponse.json({ ok: false, message: "Файл больше 15 МБ." }, { status: 400 });
     }
-    const uploadDir = uploadsDir();
-    await mkdir(uploadDir, { recursive: true });
-    const safe = file.name.replace(/[^\w.\-]+/g, "_");
-    fileName = `${Date.now()}-${safe}`;
-    await writeFile(path.join(uploadDir, fileName), Buffer.from(await file.arrayBuffer()));
+    const safe = file.name.replace(/[^\w.\-]+/g, "_").replace(/^\.+/, "").slice(0, 80);
+    fileName = `${Date.now()}-${safe || "maket"}`;
+    fileBytes = Buffer.from(await file.arrayBuffer());
   }
 
   const kind: LeadKind = job ? "job" : website ? "website" : phoneOnly ? "call" : quick ? "quick" : "order";
@@ -117,7 +119,7 @@ export async function POST(request: Request) {
     fileName,
   };
 
-  await appendLead(lead);
+  await appendLead({ ...lead, fileBytes });
   try {
     const telegram = await notifyTelegram(lead);
     await updateLead(lead.id!, { telegram });

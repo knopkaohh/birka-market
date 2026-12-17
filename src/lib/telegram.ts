@@ -1,15 +1,10 @@
-import { mkdir, readFile, writeFile } from "fs/promises";
-import path from "path";
 import type { LeadRecord } from "@/lib/lead";
+import { sql } from "@/lib/db";
 import { inferKind } from "@/lib/leads-store";
 
 export type TelegramChat = { id: string; title: string; kind: string };
 
 type TelegramSettings = { token: string; chatId: string; chatTitle: string };
-
-function settingsFile() {
-  return path.join(process.env.VERCEL ? "/tmp" : process.cwd(), "data", "telegram.json");
-}
 
 const kindTitle: Record<ReturnType<typeof inferKind>, string> = {
   order: "Расчёт заказа",
@@ -30,7 +25,8 @@ async function readSettings(): Promise<TelegramSettings> {
     chatTitle: process.env.TELEGRAM_CHAT_TITLE?.trim() || "",
   };
   try {
-    const saved = JSON.parse(await readFile(settingsFile(), "utf8")) as Partial<TelegramSettings>;
+    const rows = await sql<{ value: string }>("select value from app_settings where key = 'telegram'");
+    const saved = rows[0] ? (JSON.parse(rows[0].value) as Partial<TelegramSettings>) : {};
     return {
       token: saved.token?.trim() || fromEnv.token,
       chatId: saved.chatId?.trim() || fromEnv.chatId,
@@ -60,8 +56,11 @@ export async function saveTelegramSettings(next: Partial<TelegramSettings>) {
     chatId: next.chatId?.trim() ?? current.chatId,
     chatTitle: next.chatTitle?.trim() ?? current.chatTitle,
   };
-  await mkdir(path.dirname(settingsFile()), { recursive: true });
-  await writeFile(settingsFile(), JSON.stringify(settings, null, 2), { mode: 0o600 });
+  await sql(
+    `insert into app_settings (key, value) values ('telegram', $1)
+     on conflict (key) do update set value = excluded.value`,
+    [JSON.stringify(settings)],
+  );
   return telegramStatus();
 }
 

@@ -4,8 +4,30 @@ declare(strict_types=1);
 header('X-Robots-Tag: noindex, nofollow');
 header('Cache-Control: no-store');
 
-const PANEL_USER = 'admin';
-const PANEL_HASH = '$2y$10$b1z9x0wugU36Zpu/fCKY2.EE0Q7oTRCaQb88JJgbjvIxjsJwgFPTC';
+function panelCredentials(): array
+{
+    $user = trim((string) getenv('PANEL_USER'));
+    $hash = trim((string) getenv('PANEL_PASSWORD_HASH'));
+    $path = dirname(__DIR__, 2) . '/data/panel.hash';
+    if (is_file($path)) {
+        $line = trim((string) file_get_contents($path));
+        if (str_contains($line, ':')) {
+            [$fileUser, $fileHash] = explode(':', $line, 2);
+            if (trim($fileUser) !== '') {
+                $user = trim($fileUser);
+            }
+            if (trim($fileHash) !== '') {
+                $hash = trim($fileHash);
+            }
+        } elseif ($line !== '') {
+            $hash = $line;
+        }
+    }
+    if (!str_starts_with($hash, '$2')) {
+        $hash = '';
+    }
+    return [$user, $hash];
+}
 
 $secure = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
 session_set_cookie_params([
@@ -135,15 +157,19 @@ if (!$authed && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     } else {
         $user = trim((string) ($_POST['login'] ?? ''));
         $password = (string) ($_POST['password'] ?? '');
-        if (hash_equals(PANEL_USER, $user) && password_verify($password, PANEL_HASH)) {
+        [$panelUser, $panelHash] = panelCredentials();
+        if ($panelUser === '' || $panelHash === '') {
+            $loginError = 'Вход не настроен.';
+        } elseif (hash_equals($panelUser, $user) && password_verify($password, $panelHash)) {
             session_regenerate_id(true);
             $_SESSION['panel'] = 'ok';
             $_SESSION['fails'] = 0;
             header('Location: /admin/');
             exit;
+        } else {
+            $_SESSION['fails'] = $fails + 1;
+            $loginError = 'Неверный логин или пароль.';
         }
-        $_SESSION['fails'] = $fails + 1;
-        $loginError = 'Неверный логин или пароль.';
     }
 }
 

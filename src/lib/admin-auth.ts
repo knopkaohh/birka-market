@@ -1,12 +1,9 @@
 import { createHmac, randomBytes, timingSafeEqual } from "crypto";
-import { mkdir, readFile, writeFile } from "fs/promises";
-import path from "path";
 import { cookies } from "next/headers";
+import { sql } from "@/lib/db";
 
 const COOKIE = "birka_admin";
 const WEEK = 60 * 60 * 24 * 14;
-
-const attempts = new Map<string, { count: number; reset: number }>();
 
 function adminUser() {
   return process.env.ADMIN_USER || "admin";
@@ -16,24 +13,24 @@ function adminPassword() {
   return process.env.ADMIN_PASSWORD?.trim() ?? "";
 }
 
-function secretFile() {
-  return path.join(process.env.VERCEL ? "/tmp" : process.cwd(), "data", "session-secret");
-}
-
 let secretCache = "";
 
 async function sessionSecret() {
-  if (process.env.ADMIN_SESSION_SECRET) return process.env.ADMIN_SESSION_SECRET;
   if (secretCache) return secretCache;
-  try {
-    secretCache = (await readFile(secretFile(), "utf8")).trim();
-    if (secretCache) return secretCache;
-  } catch {
-    secretCache = "";
+  const rows = await sql<{ value: string }>("select value from app_settings where key = 'session_secret'");
+  const saved = rows[0]?.value?.trim();
+  if (saved) {
+    secretCache = saved;
+    return secretCache;
   }
   secretCache = randomBytes(32).toString("base64url");
-  await mkdir(path.dirname(secretFile()), { recursive: true });
-  await writeFile(secretFile(), secretCache, { mode: 0o600 });
+  await sql(
+    `insert into app_settings (key, value) values ('session_secret', $1)
+     on conflict (key) do update set value = app_settings.value`,
+    [secretCache],
+  );
+  const stored = await sql<{ value: string }>("select value from app_settings where key = 'session_secret'");
+  secretCache = stored[0]?.value?.trim() || secretCache;
   return secretCache;
 }
 
@@ -46,27 +43,6 @@ function safeEqual(left: string, right: string) {
   const b = Buffer.from(right);
   if (a.length !== b.length) return false;
   return timingSafeEqual(a, b);
-}
-
-export function loginAllowed(ip: string) {
-  const now = Date.now();
-  const slot = attempts.get(ip);
-  if (!slot || slot.reset < now) return true;
-  return slot.count < 8;
-}
-
-export function noteLoginFailure(ip: string) {
-  const now = Date.now();
-  const slot = attempts.get(ip);
-  if (!slot || slot.reset < now) {
-    attempts.set(ip, { count: 1, reset: now + 15 * 60 * 1000 });
-    return;
-  }
-  slot.count += 1;
-}
-
-export function clearLoginFailures(ip: string) {
-  attempts.delete(ip);
 }
 
 export function credentialsMatch(login: string, password: string) {

@@ -46,6 +46,8 @@ next-env.d.ts
 /data/uploads
 /data/telegram.json
 /data/session-secret
+/data/panel.hash
 /public/leads/telegram.php
 /public/leads/leads.jsonl
 /public/leads/files
+/.pglite/

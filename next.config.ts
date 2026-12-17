@@ -4,6 +4,7 @@ import { articleSlugs } from "./src/lib/articles";
 const staticExport = process.env.STATIC_EXPORT === "1";
 
 const nextConfig: NextConfig = {
+  serverExternalPackages: ["@electric-sql/pglite"],
   // Обычная сборка — сервер для VPS. STATIC_EXPORT=1 собирает HTML-файлы
   // для распаковки в ispmanager: в корне архива лежит index.html.
   ...(staticExport
