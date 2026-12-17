@@ -1,18 +1,21 @@
-import { mkdir, writeFile } from "fs/promises";
-import path from "path";
 import { NextResponse } from "next/server";
-import { LEAD_GOAL, MAX_FILE_BYTES, validateLeadInput, type LeadRecord } from "@/lib/lead";
+import { sql } from "@/lib/db";
+import { LEAD_GOAL, MAX_FILE_BYTES, validateLeadInput } from "@/lib/lead";
 import { getProduct } from "@/lib/site";
+
+function clip(value: FormDataEntryValue | null, max: number) {
+  return String(value ?? "").trim().slice(0, max);
+}
 
 export async function POST(request: Request) {
   const form = await request.formData();
-  const phone = String(form.get("phone") ?? "").trim();
-  const name = String(form.get("name") ?? "").trim();
+  const phone = clip(form.get("phone"), 40);
+  const name = clip(form.get("name"), 120);
   const quantity = Number(form.get("quantity") ?? 0);
-  const productSlug = String(form.get("product") ?? "unknown");
+  const productSlug = clip(form.get("product"), 80) || "unknown";
   const product = getProduct(productSlug);
   const minQty = product?.minQty ?? 1;
-  const quick = String(form.get("quick") ?? "") === "1";
+  const quick = form.get("quick") === "1";
 
   const check = validateLeadInput({ phone, quantity, minQty, name, quick });
   if (!check.ok) {
@@ -21,47 +24,41 @@ export async function POST(request: Request) {
 
   const file = form.get("file");
   let fileName = "";
+  let fileBytes: Buffer | null = null;
   if (file instanceof File && file.size > 0) {
     if (file.size > MAX_FILE_BYTES) {
       return NextResponse.json({ ok: false, message: "Файл больше 15 МБ." }, { status: 400 });
     }
-    const uploadDir = path.join(process.env.VERCEL ? "/tmp" : process.cwd(), "data", "uploads");
-    await mkdir(uploadDir, { recursive: true });
-    const safe = file.name.replace(/[^\w.\-]+/g, "_");
-    fileName = `${Date.now()}-${safe}`;
-    await writeFile(path.join(uploadDir, fileName), Buffer.from(await file.arrayBuffer()));
+    const safe = file.name.replace(/[^\w.\-]+/g, "_").replace(/^\.+/, "").slice(0, 120);
+    fileName = safe || "maket";
+    fileBytes = Buffer.from(await file.arrayBuffer());
   }
 
-  const lead: LeadRecord = {
-    createdAt: new Date().toISOString(),
-    product: productSlug,
-    productName: product?.name ?? "Нужна помощь с выбором",
-    quantity: quick ? 0 : quantity,
-    name,
-    phone,
-    contact: String(form.get("contact") ?? "phone"),
-    comment: String(form.get("comment") ?? ""),
-    variant: String(form.get("variant") ?? ""),
-    size: String(form.get("size") ?? ""),
-    colors: String(form.get("colors") ?? ""),
-    sample: Boolean(form.get("sample")),
-    page: String(form.get("page") ?? ""),
-    fileName,
-  };
+  const rows = await sql<{ id: string | number; created_at: string | Date }>(
+    `insert into leads (
+      product, product_name, quantity, name, phone, contact, comment,
+      variant, size, colors, sample, page, file_name, file_bytes
+    ) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)
+    returning id, created_at`,
+    [
+      productSlug,
+      product?.name ?? "Нужна помощь с выбором",
+      quick ? 0 : quantity,
+      name,
+      phone,
+      clip(form.get("contact"), 40) || "phone",
+      clip(form.get("comment"), 4000),
+      clip(form.get("variant"), 200),
+      clip(form.get("size"), 200),
+      clip(form.get("colors"), 200),
+      Boolean(form.get("sample")),
+      clip(form.get("page"), 300),
+      fileName,
+      fileBytes,
+    ],
+  );
+  const saved = rows[0];
+  const createdAt = saved?.created_at instanceof Date ? saved.created_at.toISOString() : String(saved?.created_at ?? "");
 
-  const dataDir = path.join(process.env.VERCEL ? "/tmp" : process.cwd(), "data");
-  await mkdir(dataDir, { recursive: true });
-  const leadsPath = path.join(dataDir, "leads.json");
-  const { readFile } = await import("fs/promises");
-  let leads: LeadRecord[] = [];
-  try {
-    leads = JSON.parse(await readFile(leadsPath, "utf8")) as LeadRecord[];
-    if (!Array.isArray(leads)) leads = [];
-  } catch {
-    leads = [];
-  }
-  leads.push(lead);
-  await writeFile(leadsPath, JSON.stringify(leads, null, 2));
-
-  return NextResponse.json({ ok: true, id: lead.createdAt, goal: LEAD_GOAL });
+  return NextResponse.json({ ok: true, id: createdAt, goal: LEAD_GOAL });
 }
