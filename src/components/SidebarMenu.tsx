@@ -131,17 +131,6 @@ export function SidebarMenu({ open, onClose }: SidebarMenuProps) {
       })),
     [],
   );
-  const guideItems = useMemo(
-    () => [
-      { value: "zapusk-brenda", label: "Запуск бренда", icon: <MenuIcon slug="merch" /> },
-      { value: "wildberries", label: "Для селлеров", icon: <MenuIcon slug="upakovka" /> },
-      { value: "dlya-opta", label: "Для опта", icon: <MenuIcon slug="dlya-opta" /> },
-      { value: "sostavniki", label: "Составники", icon: <MenuIcon slug="vshivnye-birki" /> },
-      { value: "razmerniki", label: "Размерники", icon: <MenuIcon slug="navesnye-birki" /> },
-      { value: "termobirki", label: "Термобирки", icon: <MenuIcon slug="nanesenie" /> },
-    ],
-    [],
-  );
   const openIndex = categories.findIndex((category) => category.slug === currentSlug);
   const activeSlug = products.some((item) => pathname === `/${item.slug}`) ? pathname.slice(1) : "";
   const matches = useMemo(
@@ -270,27 +259,6 @@ export function SidebarMenu({ open, onClose }: SidebarMenuProps) {
               <MenuIcon slug="kak-vybrat" />
               <span>Как выбрать?</span>
             </Link>
-            <BranchedMenu
-              className="side-branch"
-              items={guideItems}
-              defaultActive={guideItems.some((item) => pathname === `/${item.value}`) ? pathname.slice(1) : ""}
-              onSelect={(value) => {
-                router.push(`/${value}`);
-                onClose();
-              }}
-              color="#f5f5f5"
-              accentColor="#f5f5f5"
-              lineColor="#3f3f46"
-              width={roomy ? 460 : 240}
-              rowHeight={roomy ? 64 : 40}
-              indent={roomy ? 52 : 40}
-              trunk={14}
-              radius={10}
-              lineWidth={1.5}
-              fontSize={roomy ? 24 : 16}
-              drawDuration={400}
-              foldDuration={300}
-            />
           </div>
         </div>
       </aside>
