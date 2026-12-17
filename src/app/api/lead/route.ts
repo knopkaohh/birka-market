@@ -10,10 +10,15 @@ import {
   type LeadRecord,
 } from "@/lib/lead";
 import { appendLead, updateLead } from "@/lib/leads-store";
+import { allowAttempt, clientIp } from "@/lib/rate-limit";
 import { notifyTelegram } from "@/lib/telegram";
 import { getProduct } from "@/lib/site";
 
 export async function POST(request: Request) {
+  const ip = clientIp(request);
+  if (!(await allowAttempt(`lead:${ip}`, 6, 10 * 60)) || !(await allowAttempt("lead:all", 120, 10 * 60))) {
+    return NextResponse.json({ ok: false, message: "Слишком много заявок. Попробуйте чуть позже." }, { status: 429 });
+  }
   const form = await request.formData();
   const phone = String(form.get("phone") ?? "").trim();
   const name = String(form.get("name") ?? "").trim();

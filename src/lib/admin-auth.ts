@@ -5,8 +5,6 @@ import { sql } from "@/lib/db";
 const COOKIE = "birka_admin";
 const WEEK = 60 * 60 * 24 * 14;
 
-const attempts = new Map<string, { count: number; reset: number }>();
-
 function adminUser() {
   return process.env.ADMIN_USER || "admin";
 }
@@ -45,27 +43,6 @@ function safeEqual(left: string, right: string) {
   const b = Buffer.from(right);
   if (a.length !== b.length) return false;
   return timingSafeEqual(a, b);
-}
-
-export function loginAllowed(ip: string) {
-  const now = Date.now();
-  const slot = attempts.get(ip);
-  if (!slot || slot.reset < now) return true;
-  return slot.count < 8;
-}
-
-export function noteLoginFailure(ip: string) {
-  const now = Date.now();
-  const slot = attempts.get(ip);
-  if (!slot || slot.reset < now) {
-    attempts.set(ip, { count: 1, reset: now + 15 * 60 * 1000 });
-    return;
-  }
-  slot.count += 1;
-}
-
-export function clearLoginFailures(ip: string) {
-  attempts.delete(ip);
 }
 
 export function credentialsMatch(login: string, password: string) {
