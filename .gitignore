@@ -49,3 +49,4 @@ next-env.d.ts
 /public/leads/telegram.php
 /public/leads/leads.jsonl
 /public/leads/files
+/.pglite/

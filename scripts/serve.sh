@@ -8,9 +8,10 @@ if [ ! -f .next/standalone/server.js ]; then
   exit 1
 fi
 mkdir -p .next/standalone/.next
-rm -rf .next/standalone/public .next/standalone/.next/static
+rm -rf .next/standalone/public .next/standalone/.next/static .next/standalone/migrations
 cp -a public .next/standalone/public
 cp -a .next/static .next/standalone/.next/static
+cp -a migrations .next/standalone/migrations
 cd .next/standalone
 export HOSTNAME="${HOSTNAME:-0.0.0.0}"
 export PORT="${PORT:-3000}"
