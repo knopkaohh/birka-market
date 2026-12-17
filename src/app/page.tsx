@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import { BusinessSolutions } from "@/components/business-solutions";
 import { CalculatorBlock } from "@/components/calculator-block";
 import { HomeHero } from "@/components/home-hero";
 import { MaterialGrid } from "@/components/material-grid";
@@ -42,6 +43,7 @@ export default function Home() {
         </p>
         <p>Полный цикл на своём производстве: бирки, пакеты, упаковка, полиграфия и мерч.</p>
       </section>
+      <BusinessSolutions />
       <MaterialGrid />
       <CalculatorBlock
         title={"Расчёт\nзаказа"}

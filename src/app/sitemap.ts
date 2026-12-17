@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/novosti",
     "/stati",
     "/zapusk-brenda",
+    "/kategorii-tovarov",
     "/wildberries",
     "/sostavniki",
     "/razmerniki",
