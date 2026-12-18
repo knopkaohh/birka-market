@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { articleSlugs } from "./src/lib/articles";
+import { catalogPathRedirects } from "./src/lib/catalog-seo";
 
 const staticExport = process.env.STATIC_EXPORT === "1";
 
@@ -61,8 +62,9 @@ const hostRedirects = [
   { source: "/korporativnyy-sayt", destination: "/katalog", permanent: true },
   { source: "/landing", destination: "/katalog", permanent: true },
   { source: "/landing-page", destination: "/katalog", permanent: true },
-  { source: "/guide", destination: "/kak-vybrat", permanent: true },
-  { source: "/podbor", destination: "/kak-vybrat", permanent: true },
+  { source: "/guide", destination: "/birki", permanent: true },
+  { source: "/podbor", destination: "/birki", permanent: true },
+  ...catalogPathRedirects,
   { source: "/printing", destination: "/katalog/poligrafiya", permanent: true },
   ...articleSlugs.map((slug) => ({
     source: `/novosti/${slug}`,

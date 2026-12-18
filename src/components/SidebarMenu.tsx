@@ -251,8 +251,8 @@ export function SidebarMenu({ open, onClose }: SidebarMenuProps) {
             ) : null}
 
             <Link
-              href="/kak-vybrat"
-              className={`side-main-link ${pathname.startsWith("/kak-vybrat") ? "is-open" : ""}`}
+              href="/birki"
+              className={`side-main-link ${pathname.startsWith("/birki") || pathname.startsWith("/kak-vybrat") ? "is-open" : ""}`}
               prefetch={false}
               onClick={onClose}
             >

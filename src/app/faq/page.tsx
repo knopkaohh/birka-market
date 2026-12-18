@@ -47,7 +47,7 @@ export default function FaqPage() {
           </h1>
           <p>Тираж, макет, сроки, оплата, опт и доставка. Не нашли ответ — оставьте заявку, разберём за 10 минут.</p>
         </div>
-        <Accordion className="faq-list">
+        <Accordion className="faq-list audience-faq">
           {faqItems.map((item, index) => (
             <AccordionItem value={`item-${index}`} key={item.q} className="faq-item">
               <AccordionTrigger className="faq-trigger">

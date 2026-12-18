@@ -5,6 +5,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CalculatorBlock } from "@/components/calculator-block";
 import { MaterialDetails } from "@/components/material-details";
 import { MaterialIntro, MaterialNotes, MaterialProcess, MaterialReference } from "@/components/material-story";
+import { YandexReviews } from "@/components/yandex-reviews";
 import DriftWall from "@/components/fx/DriftWall";
 import { MaterialPhotos } from "@/components/material-photos";
 import { PhotoFrame } from "@/components/photo-frame";
@@ -75,7 +76,7 @@ export function ProductLanding({
   const galleryPhotos = live.length
     ? live.map((item, index) => ({
         src: item.src,
-        alt: `${product.name}, пример с производства ${index + 1}`,
+        alt: item.alt ?? `${product.name}, пример с производства ${index + 1}`,
         title: product.shortName,
       }))
     : content.gallery
@@ -121,8 +122,7 @@ export function ProductLanding({
             {heroEyebrow(content.eyebrow)}
           </span>
           <h1>
-            {content.title} <br />
-            <em>{content.titleEm}</em>
+            <GoldEnd text={content.title} />
           </h1>
           <p className="jq-material-line">{product.summary}</p>
           <div className="hero-actions">
@@ -299,6 +299,8 @@ export function ProductLanding({
         variants={content.variants.map((item) => ({ id: item.id, name: item.name }))}
         title={"Расчёт\nзаказа"}
       />
+
+      <YandexReviews />
 
       <MaterialNotes content={content} />
 

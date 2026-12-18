@@ -43,7 +43,10 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
   const { slug } = await params;
   const post = getNewsPost(slug);
   if (!post || !isArticle(slug)) notFound();
-  const posts = newsPosts.filter((item) => isArticle(item.slug));
+  const posts = newsPosts
+    .filter((item) => isArticle(item.slug))
+    .slice()
+    .sort((a, b) => b.date.localeCompare(a.date));
   const index = posts.findIndex((item) => item.slug === slug);
   const prev = posts[index + 1];
   const next = posts[index - 1];

@@ -25,7 +25,10 @@ export const metadata: Metadata = {
 };
 
 export default function ArticlesPage() {
-  const posts = newsPosts.filter((post) => isArticle(post.slug));
+  const posts = newsPosts
+    .filter((post) => isArticle(post.slug))
+    .slice()
+    .sort((a, b) => b.date.localeCompare(a.date));
   return (
     <>
       <div className="inner-page">

@@ -5,6 +5,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { GoldEnd } from "@/components/gold-end";
 import { CalculatorBlock } from "@/components/calculator-block";
 import { ProductCard } from "@/components/product-card";
+import { YandexReviews } from "@/components/yandex-reviews";
 import { canonical, commercialDescription, commercialTitle, offerDescription, pageTitle } from "@/lib/seo";
 import { categories, getCategory, productsByCategory } from "@/lib/site";
 
@@ -64,6 +65,7 @@ export default async function CategoryPage({ params }: { params: Promise<Params>
             <ProductCard key={product.slug} product={product} index={index} />
           ))}
         </div>
+        <YandexReviews />
       </div>
       <CalculatorBlock title={`Рассчитать\n${item.name.toLowerCase()}`} />
     </>

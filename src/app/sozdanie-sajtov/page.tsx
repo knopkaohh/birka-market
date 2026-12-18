@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
+import { YandexReviews } from "@/components/yandex-reviews";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import DriftWall from "@/components/fx/DriftWall";
 import { GoldEnd } from "@/components/gold-end";
@@ -128,6 +129,7 @@ export default function WebsitePage() {
           ))}
         </ul>
       </section>
+      <YandexReviews />
     </>
   );
 }
