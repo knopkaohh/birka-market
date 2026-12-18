@@ -3,7 +3,6 @@ export const articleSlugs = [
   "chto-takoe-birka",
   "zachem-nuzhny-birki",
   "sostavnik-razmernik-brend",
-  "kuda-vshivat-birku",
   "navesnaya-birka-i-birkoderzhatel",
   "zhakkard-satin-hlopok-neylon",
   "zhiv-li-glyanets",
