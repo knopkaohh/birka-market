@@ -140,7 +140,7 @@ export const materials = [
     minQty: "от 500 шт.",
     time: "4–6 раб. дней",
     colors: "1–2 цвета",
-    folds: "Навес, люверс",
+    folds: "Навесная бирка, люверс",
     image: "/images/products/tracing.jpg",
   },
 ] as const;
@@ -221,7 +221,7 @@ function foldFor(place: PlaceId, priority: PriorityId, garment: GarmentId) {
   if (place === "hang") {
     return {
       foldId: "hang",
-      foldName: "Навес с люверсом",
+      foldName: "Навесная бирка с люверсом",
       foldWhy: "Вшив не нужен: ярлык вешают на биркодержатель. Форму и плотность подберём под изделие.",
     };
   }
