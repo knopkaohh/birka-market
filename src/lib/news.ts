@@ -14,7 +14,7 @@ export const newsPosts: NewsPost[] = [
     slug: "chto-takoe-birka",
     uid: "artwhat26",
     title: "Что такое бирка и чем она отличается от этикетки",
-    date: "2026-12-18",
+    date: "2022-03-17",
     excerpt:
       "Бирка остаётся с изделием: вшитая лента или навесной ярлык. Этикетка и стикер живут на упаковке и уходят вместе с ней.",
     cover: "/images/jacquard/aeroflot-01.jpg",
@@ -32,7 +32,7 @@ export const newsPosts: NewsPost[] = [
     slug: "zachem-nuzhny-birki",
     uid: "artwhy26",
     title: "Зачем на одежде бирка",
-    date: "2026-12-18",
+    date: "2023-06-21",
     excerpt:
       "Бирка называет бренд, состав, размер и уход. Без неё вещь теряет голос, как только её снимают с вешалки.",
     cover: "/images/satin/sakrato-01.jpg",
@@ -54,7 +54,7 @@ export const newsPosts: NewsPost[] = [
     slug: "sostavnik-razmernik-brend",
     uid: "artkit26",
     title: "Составник, размерник и брендовая бирка",
-    date: "2026-12-18",
+    date: "2024-02-14",
     excerpt:
       "Это три разные задачи. Знак, состав и размер можно собрать на одной ленте или разнести по швам.",
     cover: "/images/satin/tebe-idet-01.jpg",
@@ -73,7 +73,7 @@ export const newsPosts: NewsPost[] = [
     slug: "navesnaya-birka-i-birkoderzhatel",
     uid: "arthang26",
     title: "Навесная бирка и биркодержатель",
-    date: "2026-12-18",
+    date: "2025-08-06",
     excerpt:
       "Ярлык снаружи несёт знак, размер и короткую историю. Биркодержатель не даёт ему потеряться до кассы.",
     cover: "/images/birki-karton/g1.jpg",
@@ -92,7 +92,7 @@ export const newsPosts: NewsPost[] = [
     slug: "zhakkard-satin-hlopok-neylon",
     uid: "artmat26",
     title: "Жаккард, сатин, хлопок и нейлон: чем отличаются бирки",
-    date: "2026-12-18",
+    date: "2024-11-19",
     excerpt:
       "Жаккард ткут ради знака. Сатин, хлопок и нейлон печатают, когда нужен состав, размер и мягкая лента.",
     cover: "/images/cotton/g1.jpg",
