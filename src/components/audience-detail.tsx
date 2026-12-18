@@ -4,7 +4,7 @@ export function AudienceDetail({
   kicker,
   storyTitle,
   storyEm,
-  answers,
+  paragraphs,
   pointsTitle,
   pointsEm,
   pointsLead,
@@ -14,7 +14,7 @@ export function AudienceDetail({
   kicker: string;
   storyTitle: string;
   storyEm: string;
-  answers: { title: string; text: string }[];
+  paragraphs: string[];
   pointsTitle: string;
   pointsEm: string;
   pointsLead: string;
@@ -23,20 +23,17 @@ export function AudienceDetail({
 }) {
   return (
     <>
-      <div className="audience-answer">
-        <div className="jq-heading">
+      <div className="about-story audience-story">
+        <div>
           <span className="section-number">{kicker}</span>
           <h2>
-            {storyTitle} <em>{storyEm}</em>
+            {storyTitle} <br />
+            <em>{storyEm}</em>
           </h2>
         </div>
-        <div className="about-cards audience-answers audience-points">
-          {answers.map((item, index) => (
-            <article key={item.title}>
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              <h2>{item.title}</h2>
-              <p>{item.text}</p>
-            </article>
+        <div>
+          {paragraphs.map((text) => (
+            <p key={text}>{text}</p>
           ))}
         </div>
       </div>

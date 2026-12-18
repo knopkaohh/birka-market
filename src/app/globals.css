@@ -2569,13 +2569,24 @@ footer .logo svg { height: 56px; }
 .map-section.is-compact { padding-bottom: 8px; }
 .inner-note { margin-top: 40px; color: var(--muted-ink); }
 .inner-note a { font-weight: 700; border-bottom: 1px solid currentColor; }
-.audience-answer { margin-top: 64px; }
-.audience-answer .jq-heading { margin-bottom: 22px; }
-.about-cards.audience-answers {
-  grid-template-columns: 1fr 1fr;
-  margin-bottom: 56px;
+.about-story.audience-story {
+  margin-top: 56px;
+  margin-bottom: 8px;
+  padding: 36px 40px 32px;
+  background: rgba(255, 252, 246, .72);
+  border-radius: 28px;
+  box-shadow:
+    0 0 0 1px rgba(237, 193, 71, .9),
+    0 0 0 7px rgba(237, 193, 71, .16);
 }
-.about-cards.audience-answers p { font-size: 15px; line-height: 1.55; }
+.about-story.audience-story h2 { font-size: clamp(34px, 3.4vw, 48px); }
+.opt-offer {
+  margin-top: 36px;
+  border-radius: 28px;
+  box-shadow:
+    0 0 0 1px rgba(237, 193, 71, .9),
+    0 0 0 7px rgba(237, 193, 71, .16);
+}
 .faq-list.audience-faq {
   grid-template-columns: 1fr 1fr;
   gap: 12px;
@@ -3123,8 +3134,8 @@ footer .logo svg { height: 56px; }
   .team-grid, .cases-grid, .cases-grid.is-pair { grid-template-columns: 1fr; }
   .inner-hero h1 { font-size: 42px; }
   .news-grid, .news-pager, .guide-kit, .guide-options, .guide-steps, .guide-materials, .guide-folds, .guide-two { grid-template-columns: 1fr; }
-  .faq-list.audience-faq,
-  .about-cards.audience-answers { grid-template-columns: 1fr; }
+  .faq-list.audience-faq { grid-template-columns: 1fr; }
+  .about-story.audience-story { padding: 22px 18px; border-radius: 22px; }
   .guide-materials article { grid-template-columns: 1fr; }
   .guide-material-photo { min-height: 220px; aspect-ratio: 1.35; }
   .guide-banner { flex-direction: column; align-items: flex-start; }
