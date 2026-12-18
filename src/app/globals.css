@@ -3918,9 +3918,9 @@ footer .logo svg { height: 56px; }
 }
 .home-hero-points {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 14px 18px;
-  width: min(100%, 980px);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px 16px;
+  width: min(100%, 1080px);
   margin: 10px 0 0;
   padding: 0;
   list-style: none;
@@ -4764,9 +4764,23 @@ footer .logo svg { height: 56px; }
     overflow: visible;
     padding: calc(var(--header-h, 64px) + env(safe-area-inset-top) + 168px) 18px calc(84px + env(safe-area-inset-bottom));
   }
-  .home-hero h1 { max-width: none; font-size: clamp(30px, 8vw, 40px); line-height: 1.02; }
-  .home-hero-kicker { font-size: 10.5px; letter-spacing: .03em; line-height: 1; white-space: nowrap; }
-  .home-hero-copy { flex: 1; gap: 8px; width: 100%; }
+  .home-hero h1,
+  .home-hero-copy > p { max-width: none; }
+  .home-hero h1 { font-size: clamp(30px, 8vw, 40px); line-height: 1.02; }
+  .home-hero-copy > .home-hero-kicker {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    color: var(--yellow);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    line-height: 1.15;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .home-hero-copy { flex: none; gap: 8px; width: 100%; min-width: 0; }
   .home-hero-actions {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -4780,17 +4794,27 @@ footer .logo svg { height: 56px; }
   .hero-btn-call { display: none; }
   .home-hero-actions .hero-btn-more {
     grid-column: 1 / -1;
-    min-height: 36px;
-    border: 0;
+    min-height: 46px;
+    border: 1px solid rgba(242, 197, 85, .9);
     background: transparent;
     box-shadow: none;
     color: #fff;
     font-weight: 800;
     text-decoration: none;
-    justify-content: center;
+    justify-content: space-between;
   }
-  .home-hero-actions .hero-btn-more svg { display: none; }
-  .home-hero-points { grid-template-columns: 1fr; width: 100%; gap: 8px; margin-top: auto; padding-top: 22px; padding-right: 58px; }
+  .home-hero-actions .hero-btn-more span {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .home-hero-actions .hero-btn-more svg { display: block; }
+  .home-hero-points {
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    gap: 12px 14px;
+    margin-top: 18px;
+    padding: 0;
+  }
   .home-hero-points li:last-child:nth-child(odd) { grid-column: auto; }
   .home-hero-watch {
     position: relative;

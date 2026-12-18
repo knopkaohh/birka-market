@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { ArrowRight, BadgePercent, FileImage, Gem, Phone, ShieldCheck, Truck } from "lucide-react";
+import { ArrowRight, BadgePercent, CalendarDays, FileImage, Gem, Phone, ShieldCheck, Truck } from "lucide-react";
 import { company } from "@/lib/site";
 
 const points = [
@@ -11,6 +11,7 @@ const points = [
   { icon: ShieldCheck, label: "Контроль качества" },
   { icon: Truck, label: "Быстрый расчёт и доставка" },
   { icon: FileImage, label: "Бесплатный макет от 5 000 шт." },
+  { icon: CalendarDays, label: "Больше 10 лет" },
 ];
 
 const PLAYBACK_RATE = 0.5;
@@ -82,7 +83,7 @@ export function HomeHero() {
             <Phone size={18} aria-hidden="true" />
           </a>
           <Link className="hero-btn is-ghost hero-btn-more" href="/birki">
-            Как выбрать
+            <span>Как выбрать?</span>
             <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </nav>
