@@ -961,6 +961,7 @@ body.quick-calc-open.quick-calc-in > *:not(.quick-calc-overlay):not(.thanks-over
 .birki-facts li { display: grid; gap: 3px; }
 .birki-facts strong { font-size: 22px; font-weight: 800; letter-spacing: -.03em; }
 .birki-facts span { color: var(--muted-ink); font-size: 13px; }
+.birki-runs { max-width: 42em; margin: 18px 0 0; color: var(--muted-ink); font-size: 15px; line-height: 1.5; }
 .birki-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 .birki-actions .ghost-cta { min-height: 48px; color: var(--ink); background: transparent; border: 1px solid rgba(34, 35, 34, .22); }
 .birki-actions .ghost-cta:hover { color: var(--paper); background: var(--ink); }

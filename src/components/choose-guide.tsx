@@ -51,8 +51,8 @@ export function ChooseGuide({ mode = "guide" }: { mode?: "guide" | "birki" }) {
                 </p>
                 <ul className="birki-facts">
                   <li>
-                    <strong>от 50 шт</strong>
-                    <span>минимальный тираж</span>
+                    <strong>Опт выгоднее</strong>
+                    <span>чем больше тираж, тем ниже цена</span>
                   </li>
                   <li>
                     <strong>Москва</strong>
@@ -67,6 +67,10 @@ export function ChooseGuide({ mode = "guide" }: { mode?: "guide" | "birki" }) {
                     <span>на расчёт комплекта</span>
                   </li>
                 </ul>
+                <p className="birki-runs">
+                  Заказывают по-разному: около 50, около 1 000 или от 5 000 штук. Это примеры, а не правило. При большом
+                  тираже цена за штуку ниже.
+                </p>
                 <div className="birki-actions">
                   <Link className="primary-cta" href="#calc">
                     Рассчитать комплект
