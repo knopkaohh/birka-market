@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CalculatorBlock } from "@/components/calculator-block";
+import { YandexReviews } from "@/components/yandex-reviews";
 
 export function InfoPage({
   crumb,
@@ -30,6 +31,7 @@ export function InfoPage({
           <p>{lead}</p>
         </div>
         {children}
+        <YandexReviews />
       </div>
       <CalculatorBlock />
     </>

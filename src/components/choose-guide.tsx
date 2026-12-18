@@ -338,9 +338,9 @@ export function ChooseGuide({ mode = "guide" }: { mode?: "guide" | "birki" }) {
               </div>
             </article>
           </div>
-            <YandexReviews />
           </>
         ) : null}
+        <YandexReviews />
       </div>
       <CalculatorBlock
         title={"Расчёт\nкомплекта"}

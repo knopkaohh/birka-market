@@ -7,23 +7,39 @@ import { company } from "@/lib/site";
 const WIDGET_SRC = "https://res.smartwidgets.ru/app.js";
 const WIDGET_APP = "02ffb175ce276db79d40cbdd537b55c8";
 
-function paintReviews(root: HTMLElement | null) {
+function paintReviews(root: HTMLElement | null, reset = false) {
   const node = root?.querySelector<HTMLElement>(".sw-app");
-  if (!node || node.querySelector(".sw-review-item, .sw-review-list")) return;
+  if (!node || node.querySelector(".sw-review-item")) return false;
+  const refresh = (window as Window & { swAppRefresh?: () => void }).swAppRefresh;
+  if (!refresh) return false;
+  if (node.id && !reset) return false;
+  document.querySelectorAll(`#sw-app-${WIDGET_APP}`).forEach((el) => {
+    if (el !== node) el.removeAttribute("id");
+  });
   node.removeAttribute("id");
   node.removeAttribute("data-sw-state");
-  const refresh = (window as Window & { swAppRefresh?: () => void }).swAppRefresh;
-  refresh?.();
+  refresh();
+  return true;
 }
 
 export function YandexReviews() {
   const rootRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const tick = () => paintReviews(rootRef.current);
+    let resets = 0;
+    const tick = () => {
+      const node = rootRef.current?.querySelector(".sw-app");
+      if (node?.querySelector(".sw-review-item")) {
+        window.clearInterval(timer);
+        return;
+      }
+      const reset = Boolean(node?.id) && resets < 1;
+      if (reset) resets += 1;
+      paintReviews(rootRef.current, reset);
+    };
+    const timer = window.setInterval(tick, 700);
+    const stop = window.setTimeout(() => window.clearInterval(timer), 12000);
     tick();
-    const timer = window.setInterval(tick, 500);
-    const stop = window.setTimeout(() => window.clearInterval(timer), 10000);
     return () => {
       window.clearInterval(timer);
       window.clearTimeout(stop);

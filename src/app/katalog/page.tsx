@@ -4,6 +4,7 @@ import { ArrowDownRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CalculatorBlock } from "@/components/calculator-block";
 import { CatalogBrowser } from "@/components/catalog-browser";
+import { YandexReviews } from "@/components/yandex-reviews";
 
 export const metadata: Metadata = {
   title: "Каталог бирок и упаковки на заказ в Москве, от 50 шт.",
@@ -41,6 +42,7 @@ export default function CatalogPage() {
         </Link>
       </div>
       <CatalogBrowser />
+      <YandexReviews />
     </div>
     <CalculatorBlock title={"Расчёт\nзаказа"} />
     </>

@@ -4,6 +4,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CalculatorBlock } from "@/components/calculator-block";
 import { SeasonNote } from "@/components/season-note";
 import { VolumePrices } from "@/components/volume-prices";
+import { YandexReviews } from "@/components/yandex-reviews";
 import { jacquardLanding } from "@/lib/landings/vshivnye";
 import { company } from "@/lib/site";
 
@@ -85,6 +86,7 @@ export default function WholesalePage() {
             Смотреть материалы
           </Link>
         </section>
+        <YandexReviews />
       </div>
       <CalculatorBlock
         title={"Оптовый\nрасчёт"}
