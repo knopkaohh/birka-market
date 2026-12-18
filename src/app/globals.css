@@ -4789,7 +4789,7 @@ footer .logo svg { height: 56px; }
     grid-template-columns: 1fr 1fr;
     align-items: center;
     width: 100%;
-    gap: 8px 6px;
+    gap: 18px 6px;
     margin-top: 36px;
   }
   .home-hero-actions .hero-btn.is-ghost:not(.hero-btn-more) {
@@ -4802,10 +4802,10 @@ footer .logo svg { height: 56px; }
   .hero-btn-call { display: none; }
   .home-hero-actions .hero-btn-more {
     grid-column: 1 / -1;
-    justify-self: stretch;
-    width: 100%;
-    min-height: 40px;
-    height: 40px;
+    justify-self: center;
+    width: auto;
+    min-height: 32px;
+    height: 32px;
     padding: 0 14px;
     border: 1px solid rgba(242, 197, 85, .9);
     background: transparent;
