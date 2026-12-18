@@ -1904,6 +1904,43 @@ footer .logo svg { height: 56px; }
     transform: translate(-50%, -52%) rotate(0deg) scale(1.04);
   }
 }
+@keyframes audience-orb-in {
+  from { opacity: 0; translate: 0 28px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes audience-orb-photo {
+  from { transform: scale(1.14); }
+  to { transform: scale(1); }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .audience-orbs .case-card:not(.is-in) {
+    opacity: 0;
+    translate: 0 28px;
+  }
+  .audience-orbs .case-card.is-in {
+    animation: audience-orb-in .72s cubic-bezier(.22, 1, .36, 1) both;
+  }
+  .audience-orbs .case-card.is-in:nth-child(2) { animation-delay: .12s; }
+  .audience-orbs .case-card.is-in:nth-child(3) { animation-delay: .24s; }
+  .audience-orbs .case-photo img { transform: scale(1.1); }
+  .audience-orbs .case-card.is-in .case-photo img {
+    animation: audience-orb-photo .85s cubic-bezier(.22, 1, .36, 1) both;
+  }
+  .audience-orbs .case-card.is-in:nth-child(2) .case-photo img { animation-delay: .12s; }
+  .audience-orbs .case-card.is-in:nth-child(3) .case-photo img { animation-delay: .24s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .audience-orbs .case-card,
+  .audience-orbs .case-card.is-in {
+    opacity: 1;
+    translate: none;
+    animation: none;
+  }
+  .audience-orbs .case-photo img {
+    transform: none;
+    animation: none;
+  }
+}
 
 .side-search { margin: 0 24px 16px; }
 .search-line-dark { color: #6f706a; }

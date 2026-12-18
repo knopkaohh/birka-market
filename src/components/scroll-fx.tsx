@@ -8,9 +8,11 @@ export function ScrollFX() {
 
   useLayoutEffect(() => {
     const nodes = Array.from(document.querySelectorAll<HTMLElement>("main .section"));
+    const orbs = Array.from(document.querySelectorAll<HTMLElement>(".audience-orbs .case-card"));
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
       nodes.forEach((node) => node.classList.add("is-in"));
+      orbs.forEach((node) => node.classList.add("is-in"));
       return;
     }
     const seen = new IntersectionObserver(
@@ -27,6 +29,7 @@ export function ScrollFX() {
       node.classList.add("reveal");
       seen.observe(node);
     });
+    orbs.forEach((node) => seen.observe(node));
     return () => seen.disconnect();
   }, [pathname]);
 
