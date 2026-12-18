@@ -14,6 +14,9 @@ export const importedPhotos: Record<string, LivePhoto[]> = {
     { src: "/images/jacquard/live-10.jpg", width: 960, height: 1280 },
     { src: "/images/jacquard/the-burst-01.jpg", width: 768, height: 1024, alt: "Изготовление жаккардовых бирок — бренд THE BURST" },
     { src: "/images/jacquard/napominanie-02.jpg", width: 768, height: 1024, alt: "Жаккардовые бирки с надписью — бренд Napominanie" },
+    { src: "/images/jacquard/aeroflot-02.jpg", width: 768, height: 1024, alt: "Жаккардовые бирки чёрные и белые — бренд Аэрофлот" },
+    { src: "/images/jacquard/citydrive-01.jpg", width: 768, height: 1024, alt: "Жаккардовые бирки с рисунком — бренд Ситидрайв" },
+    { src: "/images/jacquard/megafon-01.jpg", width: 768, height: 1024, alt: "Цветные жаккардовые бирки — бренд Мегафон" },
   ],
   "satin": [
     { src: "/images/satin/live-01.jpg", width: 1600, height: 2134 },

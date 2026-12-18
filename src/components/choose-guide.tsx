@@ -256,6 +256,44 @@ export function ChooseGuide({ mode = "guide" }: { mode?: "guide" | "birki" }) {
             </p>
           </section>
           <CasesSection eyebrow="РАБОТЫ" compact />
+          <div className="cases-grid">
+            <article className="case-card">
+              <Link href="/jacquard/tproduct/zhakkardovye-birki-chernye-i-belye" className="case-photo">
+                <Image src="/images/jacquard/aeroflot-02.jpg" alt="Жаккардовые бирки чёрные и белые — бренд Аэрофлот" fill sizes="(max-width: 700px) 90vw, 33vw" />
+              </Link>
+              <div className="case-copy">
+                <span>Жаккард</span>
+                <h3>
+                  <Link href="/jacquard/tproduct/zhakkardovye-birki-chernye-i-belye">Аэрофлот</Link>
+                </h3>
+                <p>Чёрные и белые тканые бирки с текстом и логотипом.</p>
+              </div>
+            </article>
+            <article className="case-card">
+              <Link href="/jacquard/tproduct/zhakkardovye-birki-s-risunkom" className="case-photo">
+                <Image src="/images/jacquard/citydrive-01.jpg" alt="Жаккардовые бирки с рисунком — бренд Ситидрайв" fill sizes="(max-width: 700px) 90vw, 33vw" />
+              </Link>
+              <div className="case-copy">
+                <span>Жаккард</span>
+                <h3>
+                  <Link href="/jacquard/tproduct/zhakkardovye-birki-s-risunkom">Ситидрайв</Link>
+                </h3>
+                <p>Зелёные тканые бирки с рисунком и названием бренда.</p>
+              </div>
+            </article>
+            <article className="case-card">
+              <Link href="/jacquard/tproduct/tsvetnye-zhakkardovye-birki" className="case-photo">
+                <Image src="/images/jacquard/megafon-01.jpg" alt="Цветные жаккардовые бирки — бренд Мегафон" fill sizes="(max-width: 700px) 90vw, 33vw" />
+              </Link>
+              <div className="case-copy">
+                <span>Жаккард</span>
+                <h3>
+                  <Link href="/jacquard/tproduct/tsvetnye-zhakkardovye-birki">Мегафон</Link>
+                </h3>
+                <p>Тканые бирки в зелёном, белом и сером цвете с логотипом.</p>
+              </div>
+            </article>
+          </div>
             <YandexReviews />
           </>
         ) : null}
