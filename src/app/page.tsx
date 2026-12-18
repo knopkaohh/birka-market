@@ -100,6 +100,30 @@ export default function Home() {
             </div>
           </article>
           <article className="case-card">
+            <Link href="/jacquard/tproduct/izgotovlenie-zhakkardovykh-birok" className="case-photo">
+              <Image src="/images/jacquard/the-burst-02.jpg" alt="Жаккардовые бирки THE BURST" fill sizes="(max-width: 700px) 90vw, 33vw" />
+            </Link>
+            <div className="case-copy">
+              <span>Жаккард</span>
+              <h3>
+                <Link href="/jacquard/tproduct/izgotovlenie-zhakkardovykh-birok">THE BURST</Link>
+              </h3>
+              <p>Тканая бирка с цветочным раппортом и строкой made to stand out.</p>
+            </div>
+          </article>
+          <article className="case-card">
+            <Link href="/jacquard/tproduct/zhakkardovye-birki-napominanie" className="case-photo">
+              <Image src="/images/jacquard/napominanie-01.jpg" alt="Жаккардовые бирки Napominanie" fill sizes="(max-width: 700px) 90vw, 33vw" />
+            </Link>
+            <div className="case-copy">
+              <span>Жаккард</span>
+              <h3>
+                <Link href="/jacquard/tproduct/zhakkardovye-birki-napominanie">Napominanie</Link>
+              </h3>
+              <p>Белые тканые бирки с короткими фразами и подписью бренда.</p>
+            </div>
+          </article>
+          <article className="case-card">
             <Link href="/novosti/bee-together-2026" className="case-photo">
               <Image src="/images/news/bee-together-2026.jpg" alt="Стенд Бирка Маркет на выставке" fill sizes="(max-width: 700px) 90vw, 33vw" />
             </Link>

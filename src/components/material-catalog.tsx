@@ -8,7 +8,8 @@ function strongExamples(items: CatalogItem[]) {
       const description = item.description.trim();
       const hasRun = /\d/.test(description) && description !== item.title.trim();
       const detailed = description.length > item.title.trim().length + 12;
-      return { item, score: (hasRun ? 2 : 0) + (detailed ? 1 : 0) };
+      const pictured = (item.images?.length ?? 0) > 1;
+      return { item, score: (hasRun ? 2 : 0) + (detailed ? 1 : 0) + (pictured ? 2 : 0) };
     })
     .sort((a, b) => b.score - a.score);
   const strong = ranked.filter((entry) => entry.score >= 2).map((entry) => entry.item);

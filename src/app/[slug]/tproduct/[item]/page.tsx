@@ -124,6 +124,24 @@ export default async function CatalogExamplePage({ params }: { params: Promise<P
         </div>
       </section>
 
+      {item.images && item.images.length > 1 ? (
+        <section className="jq-section" id="photos">
+          <div className="jq-heading">
+            <span className="section-number">ФОТО</span>
+            <h2>
+              <GoldEnd text="Фото этого тиража" />
+            </h2>
+          </div>
+          <div className="catalog-photo-grid">
+            {item.images.map((photo) => (
+              <figure key={photo.src}>
+                <Image src={photo.src} alt={photo.alt} width={768} height={1024} sizes="(max-width: 760px) 100vw, 50vw" />
+              </figure>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
       <section className="jq-section" id="orientir">
         <div className="jq-heading">
           <span className="section-number">ЦЕНА</span>

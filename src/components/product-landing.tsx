@@ -76,7 +76,7 @@ export function ProductLanding({
   const galleryPhotos = live.length
     ? live.map((item, index) => ({
         src: item.src,
-        alt: `${product.name}, пример с производства ${index + 1}`,
+        alt: item.alt ?? `${product.name}, пример с производства ${index + 1}`,
         title: product.shortName,
       }))
     : content.gallery

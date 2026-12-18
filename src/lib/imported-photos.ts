@@ -1,4 +1,4 @@
-export type LivePhoto = { src: string; width: number; height: number };
+export type LivePhoto = { src: string; width: number; height: number; alt?: string };
 
 export const importedPhotos: Record<string, LivePhoto[]> = {
   "jacquard": [
@@ -12,6 +12,8 @@ export const importedPhotos: Record<string, LivePhoto[]> = {
     { src: "/images/jacquard/live-08.jpg", width: 1600, height: 2134 },
     { src: "/images/jacquard/live-09.jpg", width: 1600, height: 2134 },
     { src: "/images/jacquard/live-10.jpg", width: 960, height: 1280 },
+    { src: "/images/jacquard/the-burst-01.jpg", width: 768, height: 1024, alt: "Жаккардовые бирки THE BURST" },
+    { src: "/images/jacquard/napominanie-02.jpg", width: 768, height: 1024, alt: "Жаккардовые бирки Napominanie" },
   ],
   "satin": [
     { src: "/images/satin/live-01.jpg", width: 1600, height: 2134 },

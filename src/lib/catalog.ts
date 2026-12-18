@@ -8,6 +8,7 @@ export type CatalogItem = {
   description: string;
   text: string;
   image: string;
+  images?: { src: string; alt: string }[];
   alt?: string;
   seoTitle?: string;
   seoDescription?: string;
@@ -35,7 +36,31 @@ const catalogSource: CatalogItem[] = [
     description: "Комплект жаккардовых бирок для THE BURST! -500 шт",
     text: "Жаккардовая этикетка THE BURST!",
     image: "/images/catalog/jacquard/410383559312.jpg",
+    images: [
+      { src: "/images/catalog/jacquard/410383559312.jpg", alt: "Жаккардовые бирки THE BURST" },
+      { src: "/images/jacquard/the-burst-03.jpg", alt: "Жаккардовые бирки THE BURST, крупный план плетения" },
+    ],
     characteristics: [{ title: "Материал", value: "Жаккард" }, { title: "Форма", value: "этикетка" }, { title: "Состав", value: "100% полиэстер" }],
+  },
+  {
+    material: "jacquard",
+    uid: "napominanie",
+    path: "zhakkardovye-birki-napominanie",
+    title: "Жаккардовые бирки Napominanie",
+    description: "Тканые бирки Napominanie на белой ленте: короткие фразы и подпись бренда.",
+    text: "Жаккардовые бирки Napominanie",
+    image: "/images/jacquard/napominanie-01.jpg",
+    alt: "Жаккардовые бирки Napominanie — «Рождена для любви»",
+    seoTitle: "Жаккардовые бирки Napominanie на заказ от производителя в Москве | Бирка Маркет",
+    seoDescription:
+      "Жаккардовые бирки Napominanie от производителя Бирка Маркет: тканые этикетки с фразами на белой ленте. Печать оптом, доставка по России.",
+    images: [
+      { src: "/images/jacquard/napominanie-01.jpg", alt: "Жаккардовые бирки Napominanie — «Рождена для любви»" },
+      { src: "/images/jacquard/napominanie-02.jpg", alt: "Жаккардовые бирки Napominanie — «Дорогу осилит идущий»" },
+      { src: "/images/jacquard/napominanie-03.jpg", alt: "Жаккардовые бирки Napominanie с длинной фразой" },
+      { src: "/images/jacquard/napominanie-04.jpg", alt: "Жаккардовые бирки Napominanie и синяя тканая лента" },
+    ],
+    characteristics: [{ title: "Материал", value: "Жаккард" }, { title: "Форма", value: "этикетка" }],
   },
   {
     material: "jacquard",
