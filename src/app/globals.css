@@ -1536,6 +1536,7 @@ footer .logo svg { height: 56px; }
     margin: 0;
     font-size: 22px;
     line-height: .9;
+    transform: translateY(8px);
   }
   .site-header.is-home .slogan-tag { left: calc(100% + .4em); height: 86%; }
   .site-header.is-home .header-actions,
@@ -1544,6 +1545,7 @@ footer .logo svg { height: 56px; }
     grid-area: menu;
     width: 40px;
     height: 40px;
+    transform: translateY(8px);
   }
   .site-header.is-home .menu-toggle svg { width: 24px; height: 24px; }
   .site-header.is-home .phone-link {
@@ -5493,8 +5495,8 @@ body[data-admin="1"] .mobile-bottom { display: none; }
     letter-spacing: .02em;
     white-space: nowrap;
   }
-  .site-header.is-home .phone-link strong { font-size: 12px; letter-spacing: -.03em; }
-  .site-header.is-home .header-calc { align-self: flex-end; font-size: 13px; padding-bottom: 1px; }
+  .site-header.is-home .phone-link strong { font-size: 13px; font-weight: 800; letter-spacing: -.03em; }
+  .site-header.is-home .header-calc { align-self: flex-end; font-size: 13px; font-weight: 800; padding-bottom: 1px; }
 }
 @media (max-width: 700px) {
   .trust-facts, .opt-grid { grid-template-columns: 1fr; }
