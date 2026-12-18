@@ -144,7 +144,7 @@ export default function BrandLaunchPage() {
         </h2>
         <p>Не нужно отдельно искать бирку, составник и пакет. Комплект собирается вместе.</p>
       </div>
-      <div className="guide-kit">
+      <div className="guide-kit audience-steps">
         {steps.map((item, index) => (
           <article key={item.title}>
             <span>{String(index + 1).padStart(2, "0")}</span>

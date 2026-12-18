@@ -144,7 +144,7 @@ export default function SellersPage() {
         </h2>
         <p>Селлеру не нужно собирать маркировку по разным производствам. Артикул закрывается целиком.</p>
       </div>
-      <div className="guide-kit">
+      <div className="guide-kit audience-steps">
         {steps.map((item, index) => (
           <article key={item.title}>
             <span>{String(index + 1).padStart(2, "0")}</span>

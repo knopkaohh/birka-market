@@ -162,7 +162,7 @@ export default function WholesalePage() {
           </h2>
           <p>Крупный заказ ведём иначе, чем разовую партию. Условия фиксируем до запуска.</p>
         </div>
-        <div className="opt-grid">
+        <div className="opt-grid audience-steps">
           {points.map((item) => (
             <article key={item.title}>
               <h2>{item.title}</h2>

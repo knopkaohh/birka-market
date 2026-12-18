@@ -43,7 +43,7 @@ export function AudienceDetail({
         </h2>
         <p>{pointsLead}</p>
       </div>
-      <div className="about-cards">
+      <div className="about-cards audience-points">
         {points.map((item) => (
           <article key={item.title}>
             <span>{item.kicker}</span>

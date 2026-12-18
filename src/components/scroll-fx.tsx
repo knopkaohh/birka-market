@@ -9,10 +9,13 @@ export function ScrollFX() {
   useLayoutEffect(() => {
     const nodes = Array.from(document.querySelectorAll<HTMLElement>("main .section"));
     const orbs = Array.from(document.querySelectorAll<HTMLElement>(".audience-orbs .case-card"));
+    const rises = Array.from(document.querySelectorAll<HTMLElement>(".audience-points article, .audience-faq .faq-item"));
+    const liveNodes = Array.from(document.querySelectorAll<HTMLElement>(".audience-orbs, .audience-steps"));
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
       nodes.forEach((node) => node.classList.add("is-in"));
       orbs.forEach((node) => node.classList.add("is-in"));
+      rises.forEach((node) => node.classList.add("is-in"));
       return;
     }
     const seen = new IntersectionObserver(
@@ -30,7 +33,20 @@ export function ScrollFX() {
       seen.observe(node);
     });
     orbs.forEach((node) => seen.observe(node));
-    return () => seen.disconnect();
+    rises.forEach((node) => seen.observe(node));
+    const live = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle("is-live", entry.isIntersecting);
+        });
+      },
+      { threshold: 0.2 },
+    );
+    liveNodes.forEach((node) => live.observe(node));
+    return () => {
+      seen.disconnect();
+      live.disconnect();
+    };
   }, [pathname]);
 
   useEffect(() => {
