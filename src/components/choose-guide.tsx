@@ -46,13 +46,45 @@ export function ChooseGuide({ mode = "guide" }: { mode?: "guide" | "birki" }) {
             {birki ? (
               <>
                 <p>
-                  Печатаем и ткём бирки по вашему макету: для одежды, обуви и сумок. От 50 штук, своё производство в
-                  Москве. Ниже — как собрать комплект, а если удобнее, посчитаем его за {company.replyIn}.
+                  Печатаем и ткём бирки по вашему макету: для одежды, обуви и сумок. Своё производство в Москве, один
+                  менеджер на весь комплект.
                 </p>
-                <Link className="primary-cta" href="#calc">
-                  Рассчитать комплект
-                  <ArrowDownRight size={18} />
-                </Link>
+                <ul className="birki-facts">
+                  <li>
+                    <strong>от 50 шт</strong>
+                    <span>минимальный тираж</span>
+                  </li>
+                  <li>
+                    <strong>Москва</strong>
+                    <span>своё производство</span>
+                  </li>
+                  <li>
+                    <strong>10+ лет</strong>
+                    <span>шьём и печатаем маркировку</span>
+                  </li>
+                  <li>
+                    <strong>{company.replyIn}</strong>
+                    <span>на расчёт комплекта</span>
+                  </li>
+                </ul>
+                <div className="birki-actions">
+                  <Link className="primary-cta" href="#calc">
+                    Рассчитать комплект
+                    <ArrowDownRight size={18} />
+                  </Link>
+                  <Link className="ghost-cta" href="/jacquard">
+                    Жаккард
+                  </Link>
+                  <Link className="ghost-cta" href="/satin">
+                    Сатин
+                  </Link>
+                  <Link className="ghost-cta" href="/silikon">
+                    Силикон
+                  </Link>
+                  <Link className="ghost-cta" href="#raboty">
+                    Примеры работ
+                  </Link>
+                </div>
               </>
             ) : (
               <p>
@@ -61,19 +93,6 @@ export function ChooseGuide({ mode = "guide" }: { mode?: "guide" | "birki" }) {
               </p>
             )}
           </div>
-          {birki ? (
-            <div className="birki-hero-photos">
-              <Link href="/jacquard/tproduct/zhakkardovye-birki-chernye-i-belye">
-                <Image src="/images/jacquard/aeroflot-02.jpg" alt="Жаккардовые бирки чёрные и белые — бренд Аэрофлот" fill sizes="(max-width: 800px) 70vw, 28vw" />
-              </Link>
-              <Link href="/jacquard/tproduct/zhakkardovye-birki-s-risunkom">
-                <Image src="/images/jacquard/citydrive-01.jpg" alt="Жаккардовые бирки с рисунком — бренд Ситидрайв" fill sizes="(max-width: 800px) 40vw, 18vw" />
-              </Link>
-              <Link href="/jacquard/tproduct/tsvetnye-zhakkardovye-birki">
-                <Image src="/images/jacquard/megafon-01.jpg" alt="Цветные жаккардовые бирки — бренд Мегафон" fill sizes="(max-width: 800px) 40vw, 18vw" />
-              </Link>
-            </div>
-          ) : null}
         </div>
         {birki ? <BrandRun /> : null}
 
@@ -285,7 +304,9 @@ export function ChooseGuide({ mode = "guide" }: { mode?: "guide" | "birki" }) {
               <Link href="/o-kompanii">Подробнее о компании</Link>
             </p>
           </section>
-          <CasesSection eyebrow="РАБОТЫ" compact />
+          <div id="raboty">
+            <CasesSection eyebrow="РАБОТЫ" compact />
+          </div>
           <div className="cases-grid">
             <article className="case-card">
               <Link href="/jacquard/tproduct/zhakkardovye-birki-chernye-i-belye" className="case-photo">
