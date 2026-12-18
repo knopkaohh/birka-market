@@ -1572,7 +1572,7 @@ footer .logo svg { height: 56px; }
     width: 100%;
     min-width: 0;
     gap: 6px;
-    transform: translateY(76px);
+    transform: translateY(62px);
   }
   .site-header.is-home .header-calc {
     margin-left: 0;
