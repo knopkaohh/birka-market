@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDownRight } from "lucide-react";
+import { BrandRun } from "@/components/brand-run";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CalculatorBlock } from "@/components/calculator-block";
 import { CasesSection } from "@/components/cases-section";
@@ -294,6 +295,7 @@ export function ChooseGuide({ mode = "guide" }: { mode?: "guide" | "birki" }) {
               </div>
             </article>
           </div>
+          <BrandRun />
             <YandexReviews />
           </>
         ) : null}
