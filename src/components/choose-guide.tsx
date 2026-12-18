@@ -101,7 +101,7 @@ export function ChooseGuide({ mode = "guide" }: { mode?: "guide" | "birki" }) {
         </div>
         {birki ? <BrandRun /> : null}
 
-        <div className="guide-kit">
+        <div className={birki ? "guide-kit audience-steps" : "guide-kit"}>
           <article id="brend">
             <span>01</span>
             <h2>
@@ -158,7 +158,7 @@ export function ChooseGuide({ mode = "guide" }: { mode?: "guide" | "birki" }) {
               Коротко <em>перед заявкой</em>
             </h2>
           </div>
-          <Accordion className="faq-list">
+          <Accordion className={birki ? "faq-list audience-faq" : "faq-list"}>
             {guideFaq.map((item, index) => (
               <AccordionItem value={`guide-${index}`} key={item.q} className="faq-item">
                 <AccordionTrigger className="faq-trigger">

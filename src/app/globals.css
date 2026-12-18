@@ -1933,6 +1933,10 @@ footer .logo svg { height: 56px; }
   0%, 100% { translate: 0 0; rotate: -3deg; }
   50% { translate: 0 -18px; rotate: 3deg; }
 }
+@keyframes audience-chip-float {
+  0%, 100% { translate: 0 0; rotate: -3deg; }
+  50% { translate: 0 -10px; rotate: 3deg; }
+}
 @keyframes audience-step {
   0%, 20% {
     background: #f8f1dc;
@@ -1954,7 +1958,8 @@ footer .logo svg { height: 56px; }
   to { opacity: 1; translate: 0 0; }
 }
 .audience-steps { --step-n: 3; --step-beat: 1.5s; }
-.opt-grid.audience-steps { --step-n: 6; }
+.opt-grid.audience-steps,
+.about-cards.audience-steps { --step-n: 6; }
 .audience-steps article {
   border-radius: 22px;
   box-shadow: 0 0 0 1px rgba(237, 193, 71, .45), 0 10px 24px rgba(142, 114, 31, .08);
@@ -1965,6 +1970,11 @@ footer .logo svg { height: 56px; }
   }
   .audience-orbs.is-live .case-card:nth-child(2) .case-photo { animation-delay: -1.05s; }
   .audience-orbs.is-live .case-card:nth-child(3) .case-photo { animation-delay: -2.1s; }
+  .birki-materials.is-live .birki-material-photo {
+    animation: audience-chip-float 3.2s ease-in-out infinite;
+  }
+  .birki-materials.is-live .birki-material:nth-child(3n+2) .birki-material-photo { animation-delay: -1.05s; }
+  .birki-materials.is-live .birki-material:nth-child(3n) .birki-material-photo { animation-delay: -2.1s; }
   .audience-steps.is-live article {
     animation: audience-step calc(var(--step-n) * var(--step-beat)) ease-in-out infinite;
   }
@@ -2006,6 +2016,7 @@ footer .logo svg { height: 56px; }
   }
   .audience-orbs .case-photo,
   .audience-orbs .case-photo img,
+  .birki-materials .birki-material-photo,
   .audience-steps article,
   .audience-steps article span {
     translate: none;

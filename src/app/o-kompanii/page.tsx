@@ -136,7 +136,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <div className="about-cards">
+        <div className="about-cards audience-steps">
           {steps.map((item) => (
             <article key={item.n}>
               <span>{item.n}</span>
@@ -154,7 +154,7 @@ export default function AboutPage() {
             каждый <em>заказ</em>
           </h2>
         </section>
-        <div className="about-cards">
+        <div className="about-cards audience-points">
           <article>
             <h2>
               Качество до <em>запуска</em>

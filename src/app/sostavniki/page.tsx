@@ -57,7 +57,7 @@ export default function CompositionLabelsPage() {
       titleEm="для одежды"
       lead="Состав, уход и производителя ставят на тот материал, который выберете вы. Размер можно напечатать на этой же ленте."
     >
-      <div className="guide-kit">
+      <div className="guide-kit audience-steps">
         <article>
           <span>01</span>
           <h2>

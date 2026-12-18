@@ -10,7 +10,7 @@ export function ScrollFX() {
     const nodes = Array.from(document.querySelectorAll<HTMLElement>("main .section"));
     const orbs = Array.from(document.querySelectorAll<HTMLElement>(".audience-orbs .case-card"));
     const rises = Array.from(document.querySelectorAll<HTMLElement>(".audience-points article, .audience-faq .faq-item"));
-    const liveNodes = Array.from(document.querySelectorAll<HTMLElement>(".audience-orbs, .audience-steps"));
+    const liveNodes = Array.from(document.querySelectorAll<HTMLElement>(".audience-orbs, .audience-steps, .birki-materials"));
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
       nodes.forEach((node) => node.classList.add("is-in"));

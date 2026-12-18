@@ -44,7 +44,7 @@ export default function ProductCategoriesPage() {
       titleEm="товаров"
       lead="Состав, размер и бирка на ткани — отдельные задачи. Ниже они, а следом разделы каталога."
     >
-      <div className="guide-kit">
+      <div className="guide-kit audience-steps">
         {kinds.map((item, index) => (
           <article key={item.href}>
             <span>{String(index + 1).padStart(2, "0")}</span>
