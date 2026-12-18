@@ -1,5 +1,11 @@
 /** Полезные материалы, которые живут в разделе «Статьи», а не в ленте новостей. */
 export const articleSlugs = [
+  "chto-takoe-birka",
+  "zachem-nuzhny-birki",
+  "sostavnik-razmernik-brend",
+  "kuda-vshivat-birku",
+  "navesnaya-birka-i-birkoderzhatel",
+  "zhakkard-satin-hlopok-neylon",
   "zhiv-li-glyanets",
   "birki-v-2026-godu",
   "bumazhnye-pakety",

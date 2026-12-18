@@ -2783,6 +2783,13 @@ footer .logo svg { height: 56px; }
   font-weight: 700;
   border-bottom: 1px solid currentColor;
 }
+.news-body img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 8px 0 22px;
+  border-radius: 18px;
+}
 .news-body strong { font-weight: 750; }
 .news-pager {
   display: grid;
