@@ -2261,7 +2261,8 @@ footer .logo svg { height: 56px; }
   .jobs-field textarea { transition: none; }
 }
 .block-title { margin: 72px 0 24px; font-size: 34px; }
-.reviews-slot { margin-top: 72px; }
+.reviews-slot { width: min(100% - 80px, 1380px); margin: 72px auto 0; }
+.inner-page .reviews-slot { width: 100%; margin-right: 0; margin-left: 0; }
 .reviews-slot .block-title { margin-top: 0; }
 .reviews-slot .sw-app { width: 100%; }
 .reviews-slot .sw-review-box,
@@ -2936,6 +2937,8 @@ footer .logo svg { height: 56px; }
 
 @media (max-width: 760px) {
   .inner-page { width: calc(100% - 36px); padding-top: 28px; padding-bottom: 90px; }
+  .reviews-slot { width: calc(100% - 36px); }
+  .inner-page .reviews-slot { width: 100%; }
   .category-grid, .stat-row, .contact-board, .feature-list, .about-cards { grid-template-columns: 1fr; }
   .team-grid, .cases-grid, .cases-grid.is-pair { grid-template-columns: 1fr; }
   .inner-hero h1 { font-size: 42px; }
