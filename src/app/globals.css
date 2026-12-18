@@ -4772,7 +4772,7 @@ footer .logo svg { height: 56px; }
     min-width: 0;
     max-width: 100%;
     overflow: hidden;
-    color: var(--yellow);
+    color: #f4f1e9;
     font-size: 12px;
     font-weight: 800;
     letter-spacing: .06em;
@@ -4782,32 +4782,40 @@ footer .logo svg { height: 56px; }
   }
   .home-hero-copy { flex: none; gap: 8px; width: 100%; min-width: 0; }
   .home-hero-actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: stretch;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
     width: 100%;
-    gap: 8px;
+    gap: 6px;
     margin-top: 2px;
   }
-  .hero-btn { width: 100%; min-height: 46px; padding: 0 12px; font-size: 13px; line-height: 1.1; white-space: nowrap; justify-content: space-between; box-shadow: none; }
-  .home-hero-actions .hero-btn svg { width: 16px; height: 16px; flex: none; }
+  .home-hero-actions > .hero-btn:nth-child(1) { order: 1; }
+  .home-hero-actions > .hero-btn-more { order: 2; }
+  .home-hero-actions > .hero-btn.is-ghost:not(.hero-btn-more) { order: 3; }
+  .hero-btn { flex: 1 1 0; width: auto; min-width: 0; min-height: 44px; padding: 0 8px; font-size: 11px; gap: 3px; line-height: 1.1; white-space: nowrap; justify-content: center; box-shadow: none; }
+  .home-hero-actions .hero-btn svg { width: 14px; height: 14px; flex: none; }
   .hero-btn-call { display: none; }
   .home-hero-actions .hero-btn-more {
-    grid-column: 1 / -1;
-    min-height: 46px;
+    flex: 0 0 auto;
+    align-self: center;
+    min-height: 30px;
+    height: 30px;
+    padding: 0 8px;
     border: 1px solid rgba(242, 197, 85, .9);
     background: transparent;
     box-shadow: none;
     color: #fff;
+    font-size: 11px;
     font-weight: 800;
     text-decoration: none;
-    justify-content: space-between;
+    justify-content: center;
+    gap: 0;
   }
   .home-hero-actions .hero-btn-more span {
     text-decoration: underline;
-    text-underline-offset: 3px;
+    text-underline-offset: 2px;
   }
-  .home-hero-actions .hero-btn-more svg { display: block; }
+  .home-hero-actions .hero-btn-more svg { display: none; }
   .home-hero-points {
     grid-template-columns: 1fr 1fr;
     width: 100%;
