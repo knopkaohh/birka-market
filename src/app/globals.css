@@ -4789,15 +4789,10 @@ footer .logo svg { height: 56px; }
     grid-template-columns: 1fr 1fr;
     align-items: center;
     width: 100%;
-    gap: 10px 6px;
+    gap: 10px 10px;
     margin-top: 36px;
   }
-  .home-hero-actions .hero-btn.is-ghost:not(.hero-btn-more) {
-    background: #f2c555;
-    border-color: #e4c56a;
-    color: #1c1917;
-  }
-  .hero-btn { width: 100%; min-width: 0; min-height: 46px; padding: 0 12px; font-size: 13px; gap: 4px; line-height: 1.1; white-space: nowrap; justify-content: space-between; box-shadow: none; }
+  .hero-btn { width: 100%; min-width: 0; min-height: 48px; padding: 0 14px; font-size: 14px; gap: 6px; line-height: 1.1; white-space: nowrap; justify-content: space-between; box-shadow: none; }
   .home-hero-actions .hero-btn svg { width: 16px; height: 16px; flex: none; }
   .hero-btn-call { display: none; }
   .home-hero-actions .hero-btn-more {
@@ -4812,17 +4807,14 @@ footer .logo svg { height: 56px; }
     background: transparent;
     box-shadow: none;
     color: #fff;
-    font-size: 16px;
-    font-weight: 800;
+    font-size: 15px;
+    font-weight: 700;
     text-decoration: none;
     justify-content: center;
-    gap: 0;
+    gap: 6px;
   }
-  .home-hero-actions .hero-btn-more span {
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-  .home-hero-actions .hero-btn-more svg { display: none; }
+  .home-hero-actions .hero-btn-more span { text-decoration: none; }
+  .home-hero-actions .hero-btn-more svg { display: block; width: 16px; height: 16px; }
   .home-hero-points {
     grid-template-columns: 1fr 1fr;
     width: 100%;
