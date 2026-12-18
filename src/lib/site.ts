@@ -43,7 +43,7 @@ export const company = {
 
 export const navLinks = [
   { href: "/katalog", label: "Продукция" },
-  { href: "/kak-vybrat", label: "Как выбрать?" },
+  { href: "/birki", label: "Как выбрать?" },
   { href: "/o-kompanii", label: "О компании" },
   { href: "/stati", label: "Статьи" },
   { href: "/dostavka", label: "Доставка" },
@@ -731,7 +731,7 @@ export const faqItems: { q: string; a: string; link?: { phrase: string; href: st
   {
     q: "Не знаю, какой материал и сгиб выбрать",
     a: "Начните со страницы «Как выбрать»: три вопроса собирают брендовую бирку, составник и, если нужен, навес. Сомневаетесь — оставьте телефон, разберём за 10 минут.",
-    link: { phrase: "Как выбрать", href: "/kak-vybrat" },
+    link: { phrase: "Как выбрать", href: "/birki" },
   },
   {
     q: "Что обычно нужно бренду одежды?",

@@ -1,3 +1,5 @@
+import { catalogSeo } from "@/lib/catalog-seo";
+
 export type CatalogItem = {
   material: string;
   uid: string;
@@ -6,11 +8,15 @@ export type CatalogItem = {
   description: string;
   text: string;
   image: string;
+  alt?: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  previousPath?: string;
   characteristics: { title: string; value: string }[];
 };
 
 /** Примеры из каталога старого сайта. Только те материалы, где каталог был. */
-export const catalogItems: CatalogItem[] = [
+const catalogSource: CatalogItem[] = [
   {
     material: "jacquard",
     uid: "867318284592",
@@ -813,12 +819,29 @@ export const catalogItems: CatalogItem[] = [
   },
 ];
 
+export const catalogItems: CatalogItem[] = catalogSource.map((item) => {
+  const seo = catalogSeo[item.uid];
+  if (!seo) return item;
+  return {
+    ...item,
+    path: seo.slug,
+    previousPath: item.path,
+    title: seo.h1,
+    text: seo.h1,
+    alt: seo.alt,
+    seoTitle: seo.title,
+    seoDescription: seo.description,
+  };
+});
+
 export function catalogByMaterial(material: string) {
   return catalogItems.filter((item) => item.material === material);
 }
 
 export function getCatalogItem(material: string, path: string) {
-  return catalogItems.find((item) => item.material === material && (item.path === path || item.uid === path));
+  return catalogItems.find(
+    (item) => item.material === material && (item.path === path || item.uid === path || item.previousPath === path),
+  );
 }
 
 export function catalogHref(item: CatalogItem) {

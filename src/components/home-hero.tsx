@@ -81,7 +81,7 @@ export function HomeHero() {
             Позвонить
             <Phone size={18} aria-hidden="true" />
           </a>
-          <Link className="hero-btn is-ghost hero-btn-more" href="/kak-vybrat">
+          <Link className="hero-btn is-ghost hero-btn-more" href="/birki">
             Как выбрать
             <ArrowRight size={18} aria-hidden="true" />
           </Link>

@@ -35,7 +35,7 @@ export default function CatalogPage() {
       </div>
       <div className="guide-banner">
         <p>Не уверены в материале и сгибе? Три вопроса подскажут, что выбрать: жаккард или сатин, подгибку, число цветов и тираж.</p>
-        <Link href="/kak-vybrat">
+        <Link href="/birki">
           Как выбрать бирки
           <ArrowDownRight size={16} />
         </Link>

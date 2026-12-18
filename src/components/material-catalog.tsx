@@ -48,7 +48,7 @@ export function MaterialCatalog({
             <Link href={catalogHref(item)} className="catalog-photo">
               <PhotoFrame
                 src={item.image}
-                alt={item.title}
+                alt={item.alt || item.title}
                 width={900}
                 height={900}
                 sizes="(max-width: 700px) 90vw, (max-width: 1100px) 45vw, 30vw"
