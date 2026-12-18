@@ -9,7 +9,11 @@ import { LabelGuide } from "@/components/label-guide";
 import { YandexReviews } from "@/components/yandex-reviews";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { colorRules, folds, materials, qtyRules } from "@/lib/guide";
-import { company, faqItems } from "@/lib/site";
+import { company, faqItems, products } from "@/lib/site";
+
+const labelMaterials = products.filter(
+  (item) => item.category === "vshivnye-birki" || item.category === "navesnye-birki",
+);
 
 export function ChooseGuide({ mode = "guide" }: { mode?: "guide" | "birki" }) {
   const guideFaq = faqItems.slice(0, 6);
@@ -67,28 +71,25 @@ export function ChooseGuide({ mode = "guide" }: { mode?: "guide" | "birki" }) {
                     <span>на расчёт комплекта</span>
                   </li>
                 </ul>
-                <p className="birki-runs">
-                  Заказывают по-разному: около 50, около 1 000 или от 5 000 штук. Это примеры, а не правило. При большом
-                  тираже цена за штуку ниже.
-                </p>
                 <div className="birki-actions">
                   <Link className="primary-cta" href="#calc">
                     Рассчитать комплект
                     <ArrowDownRight size={18} />
                   </Link>
-                  <Link className="ghost-cta" href="/jacquard">
-                    Жаккард
-                  </Link>
-                  <Link className="ghost-cta" href="/satin">
-                    Сатин
-                  </Link>
-                  <Link className="ghost-cta" href="/silikon">
-                    Силикон
-                  </Link>
                   <Link className="ghost-cta" href="#raboty">
                     Примеры работ
                   </Link>
                 </div>
+                <nav className="birki-materials" aria-label="Материалы бирок">
+                  {labelMaterials.map((item) => (
+                    <Link key={item.slug} href={`/${item.slug}`} className="birki-material">
+                      <span className="birki-material-photo">
+                        <Image src={item.image} alt="" fill sizes="88px" />
+                      </span>
+                      {item.shortName}
+                    </Link>
+                  ))}
+                </nav>
               </>
             ) : (
               <p>
