@@ -141,7 +141,7 @@ export default function WholesalePage() {
             упаковка идут одним заказом. Чем больше тираж, тем выгоднее штука.
           </p>
         </div>
-        <div className="cases-grid">
+        <div className="cases-grid audience-orbs">
           {who.map((item) => (
             <article className="case-card" key={item.title}>
               <span className="case-photo">

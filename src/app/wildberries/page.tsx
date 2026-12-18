@@ -123,7 +123,7 @@ export default function SellersPage() {
       titleEm="Wildberries и Ozon"
       lead="Для тех, кто продаёт на маркетплейсе. Карточка продаёт фото, а вещь должна совпасть с ним в пункте выдачи. Собираем бирку, ярлык и упаковку одним комплектом."
     >
-      <div className="cases-grid">
+      <div className="cases-grid audience-orbs">
         {story.map((item) => (
           <article className="case-card" key={item.title}>
             <span className="case-photo">

@@ -123,7 +123,7 @@ export default function BrandLaunchPage() {
       titleEm="одежды"
       lead="Для тех, кто выпускает первую коллекцию. Собираем фирменную бирку, состав с размером, навесную бирку и упаковку одним комплектом. Один менеджер ведёт весь заказ."
     >
-      <div className="cases-grid">
+      <div className="cases-grid audience-orbs">
         {story.map((item) => (
           <article className="case-card" key={item.title}>
             <span className="case-photo">
