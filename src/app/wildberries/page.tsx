@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { InfoPage } from "@/components/info-page";
 import { MaterialChoices } from "@/components/offer-cards";
 import { pageTitle } from "@/lib/seo";
@@ -21,7 +20,7 @@ export default function SellersPage() {
       eyebrow="МАРКЕТПЛЕЙСЫ"
       title="Для селлеров"
       titleEm="Wildberries и Ozon"
-      lead="Состав, фирменная бирка, навес, упаковка и нанесение для карточки товара. Тираж и срок — с карточки материала."
+      lead="Для карточки на маркетплейсе: бирка на вещи, ярлык для фото и упаковка, которая доезжает до пункта выдачи."
     >
       <MaterialChoices
         groups={[
@@ -51,10 +50,6 @@ export default function SellersPage() {
           },
         ]}
       />
-      <p>
-        Макет бесплатный от 5 000 штук за тираж. Первая партия целиком — на странице{" "}
-        <Link href="/zapusk-brenda">запуска бренда</Link>.
-      </p>
     </InfoPage>
   );
 }

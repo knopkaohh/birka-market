@@ -6,7 +6,7 @@ import { getProduct } from "@/lib/site";
 export function OfferCards({
   items,
 }: {
-  items: { href: string; image: string; alt: string; kicker: string; title: string; text: string }[];
+  items: { href: string; image: string; alt: string; kicker?: string; title: string; text?: string }[];
 }) {
   return (
     <div className={`cases-grid${items.length === 2 ? " is-pair" : ""}`}>
@@ -16,11 +16,11 @@ export function OfferCards({
             <Image src={item.image} alt={item.alt} fill sizes="(max-width: 760px) 100vw, 33vw" />
           </Link>
           <div className="case-copy">
-            <span>{item.kicker}</span>
+            {item.kicker ? <span>{item.kicker}</span> : null}
             <h3>
               <Link href={item.href}>{item.title}</Link>
             </h3>
-            <p>{item.text}</p>
+            {item.text ? <p>{item.text}</p> : null}
             <Link href={item.href} className="case-cta">
               Смотреть материал
               <ArrowRight size={16} />
@@ -80,9 +80,7 @@ export function MaterialChoices({
               href: `/${product.slug}`,
               image: product.image,
               alt: product.name,
-              kicker: `от ${product.minQty} шт.`,
               title: product.shortName,
-              text: product.leadTime,
             },
           ];
         });
