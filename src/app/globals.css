@@ -1570,6 +1570,7 @@ footer .logo svg { height: 56px; }
     width: 100%;
     min-width: 0;
     gap: 6px;
+    transform: translateY(96px);
   }
   .site-header.is-home .header-calc {
     margin-left: 0;
@@ -4787,7 +4788,7 @@ footer .logo svg { height: 56px; }
     align-items: center;
     width: 100%;
     gap: 6px;
-    margin-top: 2px;
+    margin-top: 18px;
   }
   .home-hero-actions > .hero-btn:nth-child(1) { order: 1; }
   .home-hero-actions > .hero-btn-more { order: 2; }
@@ -4820,7 +4821,7 @@ footer .logo svg { height: 56px; }
     grid-template-columns: 1fr 1fr;
     width: 100%;
     gap: 12px 14px;
-    margin-top: 18px;
+    margin-top: 36px;
     padding: 0;
   }
   .home-hero-points li:last-child:nth-child(odd) { grid-column: auto; }
