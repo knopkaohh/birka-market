@@ -27,26 +27,55 @@ export function ChooseGuide({ mode = "guide" }: { mode?: "guide" | "birki" }) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="inner-page">
-        <div className="inner-hero">
-          <Breadcrumbs items={[{ label: birki ? "Бирки" : "Как выбрать" }]} />
-          <span className="section-number">{birki ? "БИРКИ" : "КАК ВЫБРАТЬ"}</span>
-          <h1>
+        <div className={birki ? "inner-hero birki-hero" : "inner-hero"}>
+          <div>
+            <Breadcrumbs items={[{ label: birki ? "Бирки" : "Как выбрать" }]} />
+            <span className="section-number">{birki ? "БИРКИ" : "КАК ВЫБРАТЬ"}</span>
+            <h1>
+              {birki ? (
+                <>
+                  Бирки для одежды <em>на заказ</em>
+                </>
+              ) : (
+                <>
+                  Как выбрать <br />
+                  <em>бирки для одежды</em>
+                </>
+              )}
+            </h1>
             {birki ? (
               <>
-                Бирки для одежды <em>на заказ</em>
+                <p>
+                  Печатаем и ткём бирки по вашему макету: для одежды, обуви и сумок. От 50 штук, своё производство в
+                  Москве. Ниже — как собрать комплект, а если удобнее, посчитаем его за {company.replyIn}.
+                </p>
+                <Link className="primary-cta" href="#calc">
+                  Рассчитать комплект
+                  <ArrowDownRight size={18} />
+                </Link>
               </>
             ) : (
-              <>
-                Как выбрать <br />
-                <em>бирки для одежды</em>
-              </>
+              <p>
+                Обычно нужен комплект: фирменная бирка и составник. Ниже три коротких вопроса, затем материалы, сгибы, цвета
+                и тиражи. Если сомневаетесь, оставьте телефон — разберём за {company.replyIn}.
+              </p>
             )}
-          </h1>
-          <p>
-            Обычно нужен комплект: фирменная бирка и составник. Ниже три коротких вопроса, затем материалы, сгибы, цвета
-            и тиражи. Если сомневаетесь, оставьте телефон — разберём за {company.replyIn}.
-          </p>
+          </div>
+          {birki ? (
+            <div className="birki-hero-photos">
+              <Link href="/jacquard/tproduct/zhakkardovye-birki-chernye-i-belye">
+                <Image src="/images/jacquard/aeroflot-02.jpg" alt="Жаккардовые бирки чёрные и белые — бренд Аэрофлот" fill sizes="(max-width: 800px) 70vw, 28vw" />
+              </Link>
+              <Link href="/jacquard/tproduct/zhakkardovye-birki-s-risunkom">
+                <Image src="/images/jacquard/citydrive-01.jpg" alt="Жаккардовые бирки с рисунком — бренд Ситидрайв" fill sizes="(max-width: 800px) 40vw, 18vw" />
+              </Link>
+              <Link href="/jacquard/tproduct/tsvetnye-zhakkardovye-birki">
+                <Image src="/images/jacquard/megafon-01.jpg" alt="Цветные жаккардовые бирки — бренд Мегафон" fill sizes="(max-width: 800px) 40vw, 18vw" />
+              </Link>
+            </div>
+          ) : null}
         </div>
+        {birki ? <BrandRun /> : null}
 
         <div className="guide-kit">
           <article id="brend">
@@ -295,7 +324,6 @@ export function ChooseGuide({ mode = "guide" }: { mode?: "guide" | "birki" }) {
               </div>
             </article>
           </div>
-          <BrandRun />
             <YandexReviews />
           </>
         ) : null}

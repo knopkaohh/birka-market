@@ -64,12 +64,9 @@ function BrandGroup({ hidden }: { hidden?: boolean }) {
 export function BrandRun() {
   return (
     <section className="brand-run" aria-labelledby="brand-run-title">
-      <div className="jq-heading">
-        <span className="section-number">БРЕНДЫ</span>
-        <h2 id="brand-run-title">
-          Крупные марки, <em>с которыми работаем</em>
-        </h2>
-      </div>
+      <p className="brand-run-kicker" id="brand-run-title">
+        Бренды, с которыми работаем
+      </p>
       <div className="brand-run-viewport">
         <div className="brand-run-track">
           <BrandGroup />
