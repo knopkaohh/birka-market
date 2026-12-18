@@ -613,10 +613,62 @@ export const catalogSeo: Record<string, CatalogSeo> = {
     description: "Ярлыки для одежды на заказ от производителя Бирка Маркет: навесные картонные бирки с логотипом, размером и ценой. Пример работы — бирки для бренда LOVEPRINT. Печать оптом, доставка по России.",
     alt: "Ярлыки для одежды на заказ — бренд LOVEPRINT",
   },
+  napominanie: {
+    material: "jacquard",
+    from: "zhakkardovye-birki-napominanie",
+    slug: "zhakkardovye-birki-s-nadpisyu",
+    h1: "Жаккардовые бирки с надписью",
+    title: "Жаккардовые бирки с надписью на заказ — изготовление и печать от производителя в Москве | Бирка Маркет",
+    description:
+      "Жаккардовые бирки с надписью от производителя Бирка Маркет: тканые бирки с логотипом, вшивные, плотное плетение без печати. Пример работы — бирки для бренда Napominanie. Печать оптом, доставка по России.",
+    alt: "Жаккардовые бирки с надписью — бренд Napominanie",
+  },
+  "teddys-treasures": {
+    material: "satin",
+    from: "satinovye-birki-v-dvukh-tsvetakh",
+    slug: "satinovye-birki-v-dvukh-tsvetakh",
+    h1: "Сатиновые бирки в двух цветах",
+    title: "Сатиновые бирки в двух цветах с логотипом на заказ — изготовление и печать от производителя в Москве | Бирка Маркет",
+    description:
+      "Сатиновые бирки в двух цветах от производителя Бирка Маркет: мягкие сатиновые бирки с печатью логотипа, состава и размера. Пример работы — бирки для бренда TEDDY'S treasures. Печать оптом, доставка по России.",
+    alt: "Сатиновые бирки в двух цветах — бренд TEDDY'S treasures",
+  },
+  "tebe-idet": {
+    material: "satin",
+    from: "satinovye-birki-s-sostavom",
+    slug: "satinovye-birki-s-sostavom",
+    h1: "Сатиновые бирки с составом",
+    title: "Сатиновые бирки с составом на заказ — изготовление и печать от производителя в Москве | Бирка Маркет",
+    description:
+      "Сатиновые бирки с составом от производителя Бирка Маркет: мягкие сатиновые бирки с печатью логотипа, состава и размера. Пример работы — бирки с фразой «Тебе идет быть собой». Печать оптом, доставка по России.",
+    alt: "Сатиновые бирки с составом — фраза «Тебе идет быть собой»",
+  },
+  "rada-mama": {
+    material: "satin",
+    from: "chernye-satinovye-birki",
+    slug: "chernye-satinovye-birki",
+    h1: "Чёрные сатиновые бирки",
+    title: "Чёрные сатиновые бирки с логотипом на заказ — изготовление и печать от производителя в Москве | Бирка Маркет",
+    description:
+      "Чёрные сатиновые бирки от производителя Бирка Маркет: мягкие сатиновые бирки с печатью логотипа, состава и размера. Пример работы — бирки для бренда РАДА МАМА ЧАДА. Печать оптом, доставка по России.",
+    alt: "Чёрные сатиновые бирки — бренд РАДА МАМА ЧАДА",
+  },
+  "satin-color": {
+    material: "satin",
+    from: "satinovye-birki-s-tsvetnoy-pechatyu",
+    slug: "satinovye-birki-s-tsvetnoy-pechatyu",
+    h1: "Сатиновые бирки с цветной печатью",
+    title: "Сатиновые бирки с цветной печатью на заказ — изготовление и печать от производителя в Москве | Бирка Маркет",
+    description:
+      "Сатиновые бирки с цветной печатью от производителя Бирка Маркет: мягкие сатиновые бирки с печатью логотипа, состава и размера. Пример работы — бирки брендов Katya Derogina, main form и других. Печать оптом, доставка по России.",
+    alt: "Сатиновые бирки с цветной печатью — бренды Katya Derogina, main form и другие",
+  },
 };
 
-export const catalogPathRedirects = Object.values(catalogSeo).map((item) => ({
-  source: `/${item.material}/tproduct/${item.from}`,
-  destination: `/${item.material}/tproduct/${item.slug}`,
-  permanent: true as const,
-}));
+export const catalogPathRedirects = Object.values(catalogSeo)
+  .filter((item) => item.from !== item.slug)
+  .map((item) => ({
+    source: `/${item.material}/tproduct/${item.from}`,
+    destination: `/${item.material}/tproduct/${item.slug}`,
+    permanent: true as const,
+  }));

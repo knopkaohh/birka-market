@@ -12,8 +12,8 @@ export const importedPhotos: Record<string, LivePhoto[]> = {
     { src: "/images/jacquard/live-08.jpg", width: 1600, height: 2134 },
     { src: "/images/jacquard/live-09.jpg", width: 1600, height: 2134 },
     { src: "/images/jacquard/live-10.jpg", width: 960, height: 1280 },
-    { src: "/images/jacquard/the-burst-01.jpg", width: 768, height: 1024, alt: "Жаккардовые бирки THE BURST" },
-    { src: "/images/jacquard/napominanie-02.jpg", width: 768, height: 1024, alt: "Жаккардовые бирки Napominanie" },
+    { src: "/images/jacquard/the-burst-01.jpg", width: 768, height: 1024, alt: "Изготовление жаккардовых бирок — бренд THE BURST" },
+    { src: "/images/jacquard/napominanie-02.jpg", width: 768, height: 1024, alt: "Жаккардовые бирки с надписью — бренд Napominanie" },
   ],
   "satin": [
     { src: "/images/satin/live-01.jpg", width: 1600, height: 2134 },
@@ -26,6 +26,11 @@ export const importedPhotos: Record<string, LivePhoto[]> = {
     { src: "/images/satin/live-08.jpg", width: 960, height: 1280 },
     { src: "/images/satin/live-09.jpg", width: 960, height: 1280 },
     { src: "/images/satin/live-10.jpg", width: 960, height: 1280 },
+    { src: "/images/satin/teddy-02.jpg", width: 960, height: 1280, alt: "Сатиновые бирки в двух цветах — бренд TEDDY'S treasures" },
+    { src: "/images/satin/sakrato-01.jpg", width: 768, height: 1024, alt: "Сатиновые бирки для одежды на заказ — бренд SAKRATO" },
+    { src: "/images/satin/tebe-idet-01.jpg", width: 960, height: 1280, alt: "Сатиновые бирки с составом — фраза «Тебе идет быть собой»" },
+    { src: "/images/satin/rada-mama-01.jpg", width: 842, height: 1024, alt: "Чёрные сатиновые бирки — бренд РАДА МАМА ЧАДА" },
+    { src: "/images/satin/satin-color-01.jpg", width: 768, height: 1024, alt: "Сатиновые бирки с цветной печатью — бренды Katya Derogina, main form и другие" },
   ],
   "silikon": [
     { src: "/images/silikon/live-01.jpg", width: 1260, height: 1680 },
