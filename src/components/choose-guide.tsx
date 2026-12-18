@@ -269,46 +269,34 @@ export function ChooseGuide({ mode = "guide" }: { mode?: "guide" | "birki" }) {
           </div>
         </section>
 
-        <p className="inner-note">
-          Уже поняли материал? Откройте{" "}
-          <Link href="/katalog/vshivnye-birki">вшивные бирки</Link> или сразу{" "}
-          <Link href="/raschet">оставьте заявку</Link>.
-          <span className="guide-note-link">
-            <Link href="/jacquard">
-              Жаккард
-              <ArrowDownRight size={14} />
-            </Link>
-            <Link href="/satin">
-              Сатин
-              <ArrowDownRight size={14} />
-            </Link>
-            <Link href="/silikon">
-              Силикон
-              <ArrowDownRight size={14} />
-            </Link>
-          </span>
-        </p>
-        <p className="guide-handoff">
-          Если после подбора всё ещё сомневаетесь — внизу форма: менеджер соберёт комплект за 10 минут.
-        </p>
+        {birki ? null : (
+          <>
+            <p className="inner-note">
+              Уже поняли материал? Откройте{" "}
+              <Link href="/katalog/vshivnye-birki">вшивные бирки</Link> или сразу{" "}
+              <Link href="/raschet">оставьте заявку</Link>.
+              <span className="guide-note-link">
+                <Link href="/jacquard">
+                  Жаккард
+                  <ArrowDownRight size={14} />
+                </Link>
+                <Link href="/satin">
+                  Сатин
+                  <ArrowDownRight size={14} />
+                </Link>
+                <Link href="/silikon">
+                  Силикон
+                  <ArrowDownRight size={14} />
+                </Link>
+              </span>
+            </p>
+            <p className="guide-handoff">
+              Если после подбора всё ещё сомневаетесь — внизу форма: менеджер соберёт комплект за 10 минут.
+            </p>
+          </>
+        )}
         {birki ? (
           <>
-            <section className="guide-section" aria-labelledby="birki-company-title">
-            <div className="jq-heading">
-              <span className="section-number">КОМПАНИЯ</span>
-              <h2 id="birki-company-title">
-                Своё производство <em>в Москве</em>
-              </h2>
-              <p>
-                Бирка Маркет больше 10 лет делает маркировку и упаковку на своём производстве в Москве. Один менеджер
-                ведёт заказ целиком: бирки, состав, ярлыки, пакеты, фурнитура и мерч. {company.brands} брендов,{" "}
-                {company.labels} бирок и этикеток, {company.kinds} видов продукции.
-              </p>
-            </div>
-            <p className="inner-note">
-              <Link href="/o-kompanii">Подробнее о компании</Link>
-            </p>
-          </section>
           <div id="raboty">
             <CasesSection eyebrow="РАБОТЫ" compact />
           </div>
