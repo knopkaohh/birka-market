@@ -2411,6 +2411,14 @@ footer .logo svg { height: 56px; }
 .map-section.is-compact { padding-bottom: 8px; }
 .inner-note { margin-top: 40px; color: var(--muted-ink); }
 .inner-note a { font-weight: 700; border-bottom: 1px solid currentColor; }
+.about-story.audience-story { margin-top: 48px; }
+.about-story.audience-story h2 { font-size: clamp(34px, 3.4vw, 48px); }
+.faq-list.audience-faq {
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: start;
+  margin-bottom: 8px;
+}
 
 .guide-kit {
   display: grid;
@@ -2952,6 +2960,7 @@ footer .logo svg { height: 56px; }
   .team-grid, .cases-grid, .cases-grid.is-pair { grid-template-columns: 1fr; }
   .inner-hero h1 { font-size: 42px; }
   .news-grid, .news-pager, .guide-kit, .guide-options, .guide-steps, .guide-materials, .guide-folds, .guide-two { grid-template-columns: 1fr; }
+  .faq-list.audience-faq { grid-template-columns: 1fr; }
   .guide-materials article { grid-template-columns: 1fr; }
   .guide-material-photo { min-height: 220px; aspect-ratio: 1.35; }
   .guide-banner { flex-direction: column; align-items: flex-start; }
