@@ -2774,6 +2774,13 @@ footer .logo svg { height: 56px; }
   letter-spacing: -.04em;
   line-height: 1.2;
 }
+.news-body h3 {
+  margin: 22px 0 8px;
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -.03em;
+  line-height: 1.25;
+}
 .news-body ul, .news-body ol {
   margin: 0 0 20px;
   padding-left: 22px;
