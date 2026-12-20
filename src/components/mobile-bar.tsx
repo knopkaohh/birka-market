@@ -12,25 +12,35 @@ export function MobileBar() {
   useEffect(() => {
     const bar = barRef.current;
     if (!bar) return;
+    let frame = 0;
     const pin = () => {
+      frame = 0;
       const view = window.visualViewport;
       if (!view) {
+        bar.style.top = "";
         bar.style.bottom = "0px";
         return;
       }
-      const gap = Math.max(0, window.innerHeight - view.height - view.offsetTop);
-      bar.style.bottom = `${gap}px`;
+      const top = view.offsetTop + view.height - bar.offsetHeight;
+      bar.style.top = `${Math.round(top)}px`;
+      bar.style.bottom = "auto";
+    };
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(pin);
     };
     pin();
-    window.visualViewport?.addEventListener("resize", pin);
-    window.visualViewport?.addEventListener("scroll", pin);
-    window.addEventListener("resize", pin);
-    window.addEventListener("scroll", pin, { passive: true });
+    window.visualViewport?.addEventListener("resize", schedule);
+    window.visualViewport?.addEventListener("scroll", schedule);
+    window.addEventListener("resize", schedule);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("orientationchange", schedule);
     return () => {
-      window.visualViewport?.removeEventListener("resize", pin);
-      window.visualViewport?.removeEventListener("scroll", pin);
-      window.removeEventListener("resize", pin);
-      window.removeEventListener("scroll", pin);
+      if (frame) window.cancelAnimationFrame(frame);
+      window.visualViewport?.removeEventListener("resize", schedule);
+      window.visualViewport?.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("orientationchange", schedule);
     };
   }, []);
 
