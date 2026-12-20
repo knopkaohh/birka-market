@@ -4197,6 +4197,9 @@ footer .logo svg { height: 56px; }
 .home-hero h1 span {
   color: var(--yellow);
 }
+.home-hero h1 .home-hero-line {
+  color: #f4f1e9;
+}
 .home-hero-copy > p {
   max-width: 34em;
   font-size: clamp(16px, 1.35vw, 20px);
@@ -5108,7 +5111,12 @@ footer .logo svg { height: 56px; }
   }
   .home-hero h1,
   .home-hero-copy > p { max-width: none; }
-  .home-hero h1 { font-size: clamp(26px, 7.3vw, 34px); line-height: 1.05; }
+  .home-hero h1 { font-size: clamp(26px, 7.3vw, 32px); line-height: 1.05; }
+  .home-hero-line { display: block; }
+  .home-hero-copy > p { font-size: 13px; line-height: 1.35; }
+  @media (max-width: 380px) {
+    .home-hero-copy > p:not(.home-hero-kicker) { font-size: 12px; }
+  }
   .home-hero-copy > .home-hero-kicker {
     width: 100%;
     min-width: 0;
@@ -5163,10 +5171,12 @@ footer .logo svg { height: 56px; }
   }
   .home-hero-points li {
     color: #f7f4ec;
-    font-size: clamp(13px, 3.6vw, 15px);
+    font-size: 13px;
     font-weight: 650;
     gap: 8px;
+    align-items: flex-start;
   }
+  .home-hero-points li span { max-width: 11.5em; }
   .home-hero-points svg { width: 20px; height: 20px; color: #f2c555; }
   .home-hero-points li:last-child:nth-child(odd) { grid-column: auto; }
   .home-hero-watch {
