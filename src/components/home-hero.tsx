@@ -65,15 +65,10 @@ export function HomeHero() {
       <div className="home-hero-copy">
         <p className="home-hero-kicker">Производство изделий с вашим дизайном</p>
         <h1>
-          <span>Производство</span>
-          <br />
-          <span className="home-hero-line">бирок, пакетов, упаковки,</span>
-          <span className="home-hero-line"> мерча и полиграфии</span>
+          <span>Производство</span> <br />
+          бирок, пакетов, упаковки, мерча и полиграфии
         </h1>
-        <p>
-          <span className="home-hero-line">Качественная продукция, современные технологии и</span>
-          <span className="home-hero-line"> полный цикл производства в Москве</span>
-        </p>
+        <p>Качественная продукция, современные технологии и полный цикл производства в Москве</p>
         <nav className="home-hero-actions" aria-label="Действия">
           <Link className="hero-btn" href="/raschet">
             Рассчитать заказ
