@@ -5102,20 +5102,23 @@ footer .logo svg { height: 56px; }
 @media (max-width: 760px) {
   .home-hero {
     min-height: 100svh;
-    height: auto;
+    height: 100dvh;
     margin-top: 0;
     align-items: stretch;
-    justify-content: flex-start;
-    overflow: visible;
-    padding: calc(var(--header-h, 64px) + env(safe-area-inset-top) + clamp(148px, 22dvh, 204px)) 18px calc(84px + env(safe-area-inset-bottom));
+    justify-content: flex-end;
+    overflow: hidden;
+    padding: calc(var(--header-h, 64px) + env(safe-area-inset-top) + 8px) 18px calc(78px + env(safe-area-inset-bottom));
   }
   .home-hero h1,
   .home-hero-copy > p { max-width: none; }
-  .home-hero h1 { font-size: clamp(26px, 7.3vw, 32px); line-height: 1.05; }
+  .home-hero h1 {
+    font-size: min(34px, calc((100vw - 42px) / 11.5));
+    line-height: 1.05;
+  }
   .home-hero-line { display: block; }
-  .home-hero-copy > p { font-size: 13px; line-height: 1.35; }
-  @media (max-width: 380px) {
-    .home-hero-copy > p:not(.home-hero-kicker) { font-size: 12px; }
+  .home-hero-copy > p {
+    font-size: min(16px, calc((100vw - 40px) / 25.3));
+    line-height: 1.35;
   }
   .home-hero-copy > .home-hero-kicker {
     width: 100%;
@@ -5130,14 +5133,21 @@ footer .logo svg { height: 56px; }
     text-transform: uppercase;
     white-space: nowrap;
   }
-  .home-hero-copy { flex: none; gap: 8px; width: 100%; min-width: 0; }
+  .home-hero-copy {
+    flex: none;
+    gap: clamp(6px, 1dvh, 10px);
+    width: 100%;
+    min-width: 0;
+    margin-top: auto;
+    padding-top: clamp(108px, 16.5dvh, 168px);
+  }
   .home-hero-actions {
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;
     width: 100%;
     gap: 10px 10px;
-    margin-top: clamp(16px, 3.4dvh, 32px);
+    margin-top: clamp(14px, 2.4dvh, 24px);
   }
   .hero-btn { width: 100%; min-width: 0; min-height: 48px; padding: 0 14px; font-size: 14px; gap: 6px; line-height: 1.1; white-space: nowrap; justify-content: space-between; box-shadow: none; }
   .home-hero-actions .hero-btn svg { width: 16px; height: 16px; flex: none; }
@@ -5165,19 +5175,22 @@ footer .logo svg { height: 56px; }
   .home-hero-points {
     grid-template-columns: 1fr 1fr;
     width: 100%;
-    gap: clamp(12px, 2.2dvh, 20px) 16px;
-    margin-top: clamp(12px, 2dvh, 18px);
+    gap: clamp(10px, 1.8dvh, 16px) 14px;
+    margin-top: clamp(10px, 1.6dvh, 16px);
     padding: 0;
   }
   .home-hero-points li {
     color: #f7f4ec;
-    font-size: 13px;
+    font-size: min(15px, 3.7vw);
     font-weight: 650;
     gap: 8px;
     align-items: flex-start;
   }
-  .home-hero-points li span { max-width: 11.5em; }
-  .home-hero-points svg { width: 20px; height: 20px; color: #f2c555; }
+  .home-hero-points svg {
+    width: min(22px, 5.4vw);
+    height: min(22px, 5.4vw);
+    color: #f2c555;
+  }
   .home-hero-points li:last-child:nth-child(odd) { grid-column: auto; }
   .home-hero-watch {
     position: relative;
@@ -5206,17 +5219,22 @@ footer .logo svg { height: 56px; }
 }
 @media (max-width: 760px) and (max-height: 740px) {
   .home-hero {
-    padding-top: calc(var(--header-h, 64px) + env(safe-area-inset-top) + 128px);
-    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+    padding-bottom: calc(72px + env(safe-area-inset-bottom));
   }
-  .home-hero h1 { font-size: 26px; line-height: 1.02; }
-  .home-hero-copy { gap: 4px; }
-  .home-hero-copy > p { font-size: 13px; line-height: 1.3; }
-  .home-hero-actions { margin-top: 10px; gap: 8px; }
-  .home-hero-actions .hero-btn { min-height: 42px; font-size: 13px; }
+  .home-hero-copy {
+    gap: 4px;
+    padding-top: 124px;
+  }
+  .home-hero h1 {
+    font-size: min(28px, calc((100vw - 42px) / 11.5));
+    line-height: 1.02;
+  }
+  .home-hero-copy > p { line-height: 1.3; }
+  .home-hero-actions { margin-top: 8px; gap: 8px; }
+  .home-hero-actions .hero-btn { min-height: 42px; }
   .home-hero-points { gap: 6px 10px; margin-top: 6px; }
-  .home-hero-points li { font-size: 12px; }
-  .home-hero-points svg { width: 16px; height: 16px; }
+  .home-hero-points li { font-size: 13px; }
+  .home-hero-points svg { width: 18px; height: 18px; }
 }
 
 .news-card,
