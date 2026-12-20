@@ -1628,7 +1628,7 @@ footer .logo svg { height: 56px; }
     width: 100%;
     min-width: 0;
     gap: 6px;
-    transform: translateY(62px);
+    transform: translateY(50px);
   }
   .site-header.is-home .header-calc {
     margin-left: 0;
@@ -5100,18 +5100,17 @@ footer .logo svg { height: 56px; }
 }
 @media (max-width: 760px) {
   .home-hero {
-    height: 100dvh;
-    min-height: 100dvh;
-    max-height: 100dvh;
+    min-height: 100svh;
+    height: auto;
     margin-top: 0;
     align-items: stretch;
     justify-content: flex-start;
-    overflow: hidden;
-    padding: calc(var(--header-h, 64px) + env(safe-area-inset-top) + 68px) 16px calc(78px + env(safe-area-inset-bottom));
+    overflow: visible;
+    padding: calc(var(--header-h, 64px) + env(safe-area-inset-top) + 168px) 18px calc(84px + env(safe-area-inset-bottom));
   }
   .home-hero h1,
   .home-hero-copy > p { max-width: none; }
-  .home-hero h1 { font-size: clamp(26px, 7.2vw, 34px); line-height: 1.02; }
+  .home-hero h1 { font-size: clamp(30px, 8vw, 40px); line-height: 1.02; }
   .home-hero-copy > .home-hero-kicker {
     width: 100%;
     min-width: 0;
@@ -5125,14 +5124,14 @@ footer .logo svg { height: 56px; }
     text-transform: uppercase;
     white-space: nowrap;
   }
-  .home-hero-copy { flex: none; gap: 6px; width: 100%; min-width: 0; }
+  .home-hero-copy { flex: none; gap: 8px; width: 100%; min-width: 0; }
   .home-hero-actions {
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;
     width: 100%;
-    gap: 8px 8px;
-    margin-top: 12px;
+    gap: 10px 10px;
+    margin-top: 36px;
   }
   .hero-btn { width: 100%; min-width: 0; min-height: 48px; padding: 0 14px; font-size: 14px; gap: 6px; line-height: 1.1; white-space: nowrap; justify-content: space-between; box-shadow: none; }
   .home-hero-actions .hero-btn svg { width: 16px; height: 16px; flex: none; }
@@ -5160,12 +5159,10 @@ footer .logo svg { height: 56px; }
   .home-hero-points {
     grid-template-columns: 1fr 1fr;
     width: 100%;
-    gap: 8px 10px;
-    margin-top: 10px;
+    gap: 12px 14px;
+    margin-top: 16px;
     padding: 0;
   }
-  .home-hero-points li { font-size: 12px; gap: 6px; }
-  .home-hero-points svg { width: 16px; height: 16px; }
   .home-hero-points li:last-child:nth-child(odd) { grid-column: auto; }
   .home-hero-watch {
     position: relative;
