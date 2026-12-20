@@ -1,6 +1,7 @@
 'use client';
 
 import { CSSProperties, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 
 export interface DriftWallItem {
   image: string;
@@ -104,8 +105,18 @@ const DriftWall = ({
 
   const [containerHeight, setContainerHeight] = useState(600);
   const [activeId, setActiveId] = useState<string | null>(null);
+  const [opened, setOpened] = useState<DriftWallItem | null>(null);
   const activeIdRef = useRef<string | null>(null);
   const [reduced, setReduced] = useState(false);
+
+  useEffect(() => {
+    if (!opened) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpened(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [opened]);
 
   useEffect(() => {
     setReduced(prefersReducedMotion());
@@ -379,7 +390,20 @@ const DriftWall = ({
       );
     }
     return (
-      <div key={id} tabIndex={0} role="button" aria-label={item.title ?? 'tile'} {...commonProps}>
+      <div
+        key={id}
+        tabIndex={0}
+        role="button"
+        aria-label={item.title ? `Открыть фото: ${item.title}` : 'Открыть фото'}
+        {...commonProps}
+        onClick={() => setOpened(item)}
+        onKeyDown={event => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            setOpened(item);
+          }
+        }}
+      >
         {inner}
       </div>
     );
@@ -424,6 +448,18 @@ const DriftWall = ({
           );
         })}
       </div>
+      {opened && typeof document !== 'undefined'
+        ? createPortal(
+            <div className="photo-lightbox" role="dialog" aria-modal="true" aria-label={opened.title ?? 'Фото'}>
+              <button type="button" className="photo-lightbox-close" aria-label="Закрыть фото" onClick={() => setOpened(null)}>
+                ×
+              </button>
+              <button type="button" className="photo-lightbox-backdrop" aria-label="Закрыть фото" onClick={() => setOpened(null)} />
+              <img src={opened.image} alt={opened.title ?? ''} />
+            </div>,
+            document.body
+          )
+        : null}
     </div>
   );
 };

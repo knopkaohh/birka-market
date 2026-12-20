@@ -30,14 +30,14 @@ export function YandexMap({ height = 600, compact = false }: YandexMapProps) {
         </div>
       )}
       <div className="map-frame" style={{ height }}>
-        <iframe
-          title={`${company.map.title}: ${company.map.description}`}
-          src={company.map.widget}
-          width="100%"
-          height={height}
-          loading="lazy"
-          allowFullScreen
-        />
+        <a href={company.map.route} target="_blank" rel="noreferrer">
+          <img
+            src={company.map.still}
+            alt={`${company.map.title}: ${company.map.description}`}
+            width={650}
+            height={450}
+          />
+        </a>
       </div>
       <div className="map-award">
         <iframe

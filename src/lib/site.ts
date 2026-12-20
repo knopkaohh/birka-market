@@ -30,6 +30,7 @@ export const company = {
     title: "Birka Market",
     description: "Производство бирок и упаковки для одежды",
     widget: "https://yandex.ru/map-widget/v1/?ll=37.436238%2C55.83802&z=16&pt=37.436238,55.83802,pm2rdm&l=map",
+    still: "https://static-maps.yandex.ru/1.x/?ll=37.436238,55.83802&z=16&size=650,450&l=map&pt=37.436238,55.83802,pm2rdm",
     route: "https://yandex.ru/maps/?pt=37.436238,55.83802&z=16&l=map",
     sprav: "https://yandex.ru/sprav/widget/rating-badge/242141870878?type=award",
     reviews: "https://yandex.ru/maps/org/242141870878/reviews/",
