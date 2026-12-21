@@ -100,6 +100,126 @@ export default function Home() {
             </div>
           </article>
           <article className="case-card">
+            <Link href="/jacquard/tproduct/izgotovlenie-zhakkardovykh-birok" className="case-photo">
+              <Image src="/images/jacquard/the-burst-02.jpg" alt="Изготовление жаккардовых бирок — бренд THE BURST" fill sizes="(max-width: 700px) 90vw, 33vw" />
+            </Link>
+            <div className="case-copy">
+              <span>Жаккард</span>
+              <h3>
+                <Link href="/jacquard/tproduct/izgotovlenie-zhakkardovykh-birok">THE BURST</Link>
+              </h3>
+              <p>Тканая бирка с цветочным раппортом и строкой made to stand out.</p>
+            </div>
+          </article>
+          <article className="case-card">
+            <Link href="/jacquard/tproduct/zhakkardovye-birki-s-nadpisyu" className="case-photo">
+              <Image src="/images/jacquard/napominanie-01.jpg" alt="Жаккардовые бирки с надписью — бренд Napominanie" fill sizes="(max-width: 700px) 90vw, 33vw" />
+            </Link>
+            <div className="case-copy">
+              <span>Жаккард</span>
+              <h3>
+                <Link href="/jacquard/tproduct/zhakkardovye-birki-s-nadpisyu">Napominanie</Link>
+              </h3>
+              <p>Белые тканые бирки с короткими фразами и подписью бренда.</p>
+            </div>
+          </article>
+          <article className="case-card">
+            <Link href="/jacquard/tproduct/zhakkardovye-birki-chernye-i-belye" className="case-photo">
+              <Image src="/images/jacquard/aeroflot-02.jpg" alt="Жаккардовые бирки чёрные и белые — бренд Аэрофлот" fill sizes="(max-width: 700px) 90vw, 33vw" />
+            </Link>
+            <div className="case-copy">
+              <span>Жаккард</span>
+              <h3>
+                <Link href="/jacquard/tproduct/zhakkardovye-birki-chernye-i-belye">Аэрофлот</Link>
+              </h3>
+              <p>Чёрные и белые тканые бирки с текстом и логотипом.</p>
+            </div>
+          </article>
+          <article className="case-card">
+            <Link href="/jacquard/tproduct/zhakkardovye-birki-s-risunkom" className="case-photo">
+              <Image src="/images/jacquard/citydrive-01.jpg" alt="Жаккардовые бирки с рисунком — бренд Ситидрайв" fill sizes="(max-width: 700px) 90vw, 33vw" />
+            </Link>
+            <div className="case-copy">
+              <span>Жаккард</span>
+              <h3>
+                <Link href="/jacquard/tproduct/zhakkardovye-birki-s-risunkom">Ситидрайв</Link>
+              </h3>
+              <p>Зелёные тканые бирки с рисунком и названием бренда.</p>
+            </div>
+          </article>
+          <article className="case-card">
+            <Link href="/jacquard/tproduct/tsvetnye-zhakkardovye-birki" className="case-photo">
+              <Image src="/images/jacquard/megafon-01.jpg" alt="Цветные жаккардовые бирки — бренд Мегафон" fill sizes="(max-width: 700px) 90vw, 33vw" />
+            </Link>
+            <div className="case-copy">
+              <span>Жаккард</span>
+              <h3>
+                <Link href="/jacquard/tproduct/tsvetnye-zhakkardovye-birki">Мегафон</Link>
+              </h3>
+              <p>Тканые бирки в зелёном, белом и сером цвете с логотипом.</p>
+            </div>
+          </article>
+          <article className="case-card">
+            <Link href="/satin/tproduct/satinovye-birki-v-dvukh-tsvetakh" className="case-photo">
+              <Image src="/images/satin/teddy-02.jpg" alt="Сатиновые бирки в двух цветах — бренд TEDDY'S treasures" fill sizes="(max-width: 700px) 90vw, 33vw" />
+            </Link>
+            <div className="case-copy">
+              <span>Сатин</span>
+              <h3>
+                <Link href="/satin/tproduct/satinovye-birki-v-dvukh-tsvetakh">TEDDY&apos;S treasures</Link>
+              </h3>
+              <p>Сатиновые бирки на чёрной и белой ленте с названием бренда.</p>
+            </div>
+          </article>
+          <article className="case-card">
+            <Link href="/satin/tproduct/satinovye-birki-dlya-odezhdy-na-zakaz" className="case-photo">
+              <Image src="/images/satin/sakrato-01.jpg" alt="Сатиновые бирки для одежды на заказ — бренд SAKRATO" fill sizes="(max-width: 700px) 90vw, 33vw" />
+            </Link>
+            <div className="case-copy">
+              <span>Сатин</span>
+              <h3>
+                <Link href="/satin/tproduct/satinovye-birki-dlya-odezhdy-na-zakaz">SAKRATO</Link>
+              </h3>
+              <p>Белые сатиновые составники с логотипом, размером и знаками ухода.</p>
+            </div>
+          </article>
+          <article className="case-card">
+            <Link href="/satin/tproduct/satinovye-birki-s-sostavom" className="case-photo">
+              <Image src="/images/satin/tebe-idet-01.jpg" alt="Сатиновые бирки с составом — фраза «Тебе идет быть собой»" fill sizes="(max-width: 700px) 90vw, 33vw" />
+            </Link>
+            <div className="case-copy">
+              <span>Сатин</span>
+              <h3>
+                <Link href="/satin/tproduct/satinovye-birki-s-sostavom">Тебе идет быть собой</Link>
+              </h3>
+              <p>Сатиновая лента с составом, уходом и короткой фразой.</p>
+            </div>
+          </article>
+          <article className="case-card">
+            <Link href="/satin/tproduct/chernye-satinovye-birki" className="case-photo">
+              <Image src="/images/satin/rada-mama-01.jpg" alt="Чёрные сатиновые бирки — бренд РАДА МАМА ЧАДА" fill sizes="(max-width: 700px) 90vw, 33vw" />
+            </Link>
+            <div className="case-copy">
+              <span>Сатин</span>
+              <h3>
+                <Link href="/satin/tproduct/chernye-satinovye-birki">РАДА МАМА ЧАДА</Link>
+              </h3>
+              <p>Чёрные сатиновые бирки со светлой печатью названия.</p>
+            </div>
+          </article>
+          <article className="case-card">
+            <Link href="/satin/tproduct/satinovye-birki-s-tsvetnoy-pechatyu" className="case-photo">
+              <Image src="/images/satin/satin-color-01.jpg" alt="Сатиновые бирки с цветной печатью — бренды Katya Derogina, main form и другие" fill sizes="(max-width: 700px) 90vw, 33vw" />
+            </Link>
+            <div className="case-copy">
+              <span>Сатин</span>
+              <h3>
+                <Link href="/satin/tproduct/satinovye-birki-s-tsvetnoy-pechatyu">Цветная печать</Link>
+              </h3>
+              <p>Белые сатиновые бирки с цветными названиями разных брендов.</p>
+            </div>
+          </article>
+          <article className="case-card">
             <Link href="/novosti/bee-together-2026" className="case-photo">
               <Image src="/images/news/bee-together-2026.jpg" alt="Стенд Бирка Маркет на выставке" fill sizes="(max-width: 700px) 90vw, 33vw" />
             </Link>

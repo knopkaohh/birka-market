@@ -379,8 +379,6 @@ $lead['telegram'] = 'pending';
 $logPath = $dir . '/leads.jsonl';
 saveLead($logPath, $lead);
 
-finishHttpResponse(json_encode(['ok' => true, 'id' => $lead['id'], 'goal' => 'LEAD'], JSON_UNESCAPED_UNICODE));
-
 $GLOBALS['telegramError'] = '';
 $lead['telegram'] = notifyTelegram($text, $filePath);
 if ($lead['telegram'] === 'failed' && $GLOBALS['telegramError'] !== '') {
@@ -389,6 +387,8 @@ if ($lead['telegram'] === 'failed' && $GLOBALS['telegramError'] !== '') {
     unset($lead['telegramError']);
 }
 saveLead($logPath, $lead);
+
+finishHttpResponse(json_encode(['ok' => true, 'id' => $lead['id'], 'goal' => 'LEAD'], JSON_UNESCAPED_UNICODE));
 
 $mailLines = [];
 foreach ($lead as $key => $value) {

@@ -8,7 +8,9 @@ import { CalculatorBlock } from "@/components/calculator-block";
 import { MaterialCatalog, catalogBlurb } from "@/components/material-catalog";
 import { catalogItems, catalogOrderHref, getCatalogItem } from "@/lib/catalog";
 import { getLanding } from "@/lib/landings";
+import { GoldEnd } from "@/components/gold-end";
 import { canonical, offerDescription, pageTitle, siteUrl } from "@/lib/seo";
+import { isBirkiCategory } from "@/lib/birki-pages";
 import { getCategory, getProduct } from "@/lib/site";
 
 type Params = { slug: string; item: string };
@@ -38,8 +40,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const item = getCatalogItem(slug, path);
   const product = getProduct(slug);
   if (!item || !product) return {};
-  const description = offerDescription(`${item.title}, ${product.name}`, catalogBlurb(item));
-  const title = pageTitle(`${item.title} для одежды с логотипом на заказ в Москве — этикетки, производство оптом`);
+  const description = item.seoDescription ?? offerDescription(`${item.title}, ${product.name}`, catalogBlurb(item));
+  const title = item.seoTitle ? { absolute: item.seoTitle } : pageTitle(`${item.title} для одежды с логотипом на заказ в Москве — этикетки, производство оптом`);
   return {
     title,
     description,
@@ -49,7 +51,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       title: title.absolute,
       description,
       url: `${siteUrl}/${slug}/tproduct/${item.path}`,
-      images: [{ url: item.image, alt: item.title }],
+      images: [{ url: item.image, alt: item.alt || item.title }],
     },
   };
 }
@@ -83,21 +85,26 @@ export default async function CatalogExamplePage({ params }: { params: Promise<P
       <section className="jq-hero">
         <div className="jq-hero-copy">
           <Breadcrumbs
-            items={[
-              { href: "/katalog", label: "Продукция" },
-              { href: `/katalog/${product.category}`, label: category?.name ?? "Категория" },
-              { href: `/${product.slug}`, label: product.shortName },
-              { label: item.title },
-            ]}
+            items={
+              isBirkiCategory(product.category)
+                ? [
+                    { href: "/birki", label: "Бирки" },
+                    { href: `/${product.slug}`, label: product.shortName },
+                    { label: item.title },
+                  ]
+                : [
+                    { href: "/katalog", label: "Продукция" },
+                    { href: `/katalog/${product.category}`, label: category?.name ?? "Категория" },
+                    { href: `/${product.slug}`, label: product.shortName },
+                    { label: item.title },
+                  ]
+            }
           />
           <span className="eyebrow">
             <span />
             Пример из каталога · {product.shortName}
           </span>
-          <h1>
-            {head} <br />
-            {tail ? <em>{tail}</em> : null}
-          </h1>
+          <h1>{item.seoTitle ? <GoldEnd text={item.title} /> : <>{head}{tail ? <><br /><em>{tail}</em></> : null}</>}</h1>
           <p>{catalogBlurb(item)}</p>
           {item.characteristics.length ? (
             <ul className="catalog-facts">
@@ -118,13 +125,31 @@ export default async function CatalogExamplePage({ params }: { params: Promise<P
           <Image
             className="catalog-hero-photo"
             src={item.image}
-            alt={item.title}
+            alt={item.alt || item.title}
             fill
             sizes="(max-width: 900px) 100vw, 50vw"
             priority
           />
         </div>
       </section>
+
+      {item.images && item.images.length > 1 ? (
+        <section className="jq-section" id="photos">
+          <div className="jq-heading">
+            <span className="section-number">ФОТО</span>
+            <h2>
+              <GoldEnd text="Фото этого тиража" />
+            </h2>
+          </div>
+          <div className="catalog-photo-grid">
+            {item.images.map((photo) => (
+              <figure key={photo.src}>
+                <Image src={photo.src} alt={photo.alt} width={768} height={1024} sizes="(max-width: 760px) 100vw, 50vw" />
+              </figure>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <section className="jq-section" id="orientir">
         <div className="jq-heading">

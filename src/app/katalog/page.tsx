@@ -4,6 +4,7 @@ import { ArrowDownRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CalculatorBlock } from "@/components/calculator-block";
 import { CatalogBrowser } from "@/components/catalog-browser";
+import { YandexReviews } from "@/components/yandex-reviews";
 
 export const metadata: Metadata = {
   title: "Каталог бирок и упаковки на заказ в Москве, от 50 шт.",
@@ -35,12 +36,13 @@ export default function CatalogPage() {
       </div>
       <div className="guide-banner">
         <p>Не уверены в материале и сгибе? Три вопроса подскажут, что выбрать: жаккард или сатин, подгибку, число цветов и тираж.</p>
-        <Link href="/kak-vybrat">
+        <Link href="/birki">
           Как выбрать бирки
           <ArrowDownRight size={16} />
         </Link>
       </div>
       <CatalogBrowser />
+      <YandexReviews />
     </div>
     <CalculatorBlock title={"Расчёт\nзаказа"} />
     </>

@@ -98,16 +98,18 @@ export function QuickCalc() {
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!isCompleteRuPhone(phone)) {
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const typedPhone = formatRuPhone(String(data.get("phone") || phone));
+    if (!isCompleteRuPhone(typedPhone)) {
       setPhoneError("Введите номер в формате +7 (999) 000-00-00");
       return;
     }
+    setPhone(typedPhone);
     setPhoneError("");
     setStatus("sending");
-    const form = event.currentTarget;
-    const data = new FormData(form);
     data.set("quick", "1");
-    data.set("phone", phone);
+    data.set("phone", typedPhone);
     data.set("product", product?.slug ?? "unknown");
     data.set("page", window.location.pathname);
     try {

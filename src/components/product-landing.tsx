@@ -5,6 +5,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CalculatorBlock } from "@/components/calculator-block";
 import { MaterialDetails } from "@/components/material-details";
 import { MaterialIntro, MaterialNotes, MaterialProcess, MaterialReference } from "@/components/material-story";
+import { YandexReviews } from "@/components/yandex-reviews";
 import DriftWall from "@/components/fx/DriftWall";
 import { MaterialPhotos } from "@/components/material-photos";
 import { PhotoFrame } from "@/components/photo-frame";
@@ -18,9 +19,11 @@ import { WebsiteBand } from "@/components/website-band";
 import { SeasonNote } from "@/components/season-note";
 import { VolumePrices } from "@/components/volume-prices";
 import { landingJsonLd } from "@/lib/seo";
+import { isBirkiCategory } from "@/lib/birki-pages";
 import { getCategory, getProduct, isSalesHit } from "@/lib/site";
 
-function heroProof(item: { value: string; label: string }) {
+function heroProof(item: { value: string; label: string }, showRunProof = false) {
+  if (showRunProof) return item;
   const aboutRun = /^от\s/i.test(item.value) && /шт|тираж|макет|запуск|набор|издел/i.test(item.label);
   return aboutRun ? { value: "Скидки", label: "при больших тиражах" } : item;
 }
@@ -75,7 +78,7 @@ export function ProductLanding({
   const galleryPhotos = live.length
     ? live.map((item, index) => ({
         src: item.src,
-        alt: `${product.name}, пример с производства ${index + 1}`,
+        alt: item.alt ?? `${product.name}, пример с производства ${index + 1}`,
         title: product.shortName,
       }))
     : content.gallery
@@ -110,21 +113,42 @@ export function ProductLanding({
       <section className="jq-hero">
         <div className="jq-hero-copy">
           <Breadcrumbs
-            items={[
-              { href: "/katalog", label: "Продукция" },
-              { href: `/katalog/${product.category}`, label: category?.name ?? "Категория" },
-              { label: product.shortName },
-            ]}
+            items={
+              isBirkiCategory(product.category)
+                ? [{ href: "/birki", label: "Бирки" }, { label: product.shortName }]
+                : [
+                    { href: "/katalog", label: "Продукция" },
+                    { href: `/katalog/${product.category}`, label: category?.name ?? "Категория" },
+                    { label: product.shortName },
+                  ]
+            }
           />
           <span className="eyebrow">
             <span />
-            {heroEyebrow(content.eyebrow)}
+            {content.showRunProof ? content.eyebrow : heroEyebrow(content.eyebrow)}
           </span>
           <h1>
-            {content.title} <br />
-            <em>{content.titleEm}</em>
+            <GoldEnd text={content.title} />
           </h1>
-          <p className="jq-material-line">{product.summary}</p>
+          {content.showRunProof ? (
+            <div className="hero-proof hero-proof-lead">
+              {content.proof.map((item) => (
+                <div key={item.label}>
+                  <strong>{item.value}</strong>
+                  <span>{item.label}</span>
+                </div>
+              ))}
+            </div>
+          ) : null}
+          {content.heroText?.length ? (
+            content.heroText.map((paragraph) => (
+              <p className="jq-material-line" key={paragraph.slice(0, 32)}>
+                {paragraph}
+              </p>
+            ))
+          ) : (
+            <p className="jq-material-line">{product.summary}</p>
+          )}
           <div className="hero-actions">
             <a className="primary-cta" href="#calc">
               Рассчитать заказ
@@ -134,17 +158,19 @@ export function ProductLanding({
               Подобрать вариант
             </a>
           </div>
-          <div className="hero-proof">
-            {content.proof.map((item) => {
-              const proof = heroProof(item);
-              return (
-                <div key={item.label}>
-                  <strong>{proof.value}</strong>
-                  <span>{proof.label}</span>
-                </div>
-              );
-            })}
-          </div>
+          {content.showRunProof ? null : (
+            <div className="hero-proof">
+              {content.proof.map((item) => {
+                const proof = heroProof(item);
+                return (
+                  <div key={item.label}>
+                    <strong>{proof.value}</strong>
+                    <span>{proof.label}</span>
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </div>
         <div className="jq-hero-visual">
           {isSalesHit(product.slug) ? <span className="jq-hit">Хит продаж</span> : null}
@@ -193,6 +219,22 @@ export function ProductLanding({
       </section>
 
       <MaterialIntro content={content} />
+
+      {content.technology?.length ? (
+        <section className="jq-section" id="technology">
+          <div className="jq-heading">
+            <span className="section-number">ТЕХНОЛОГИЯ</span>
+            <h2>
+              <GoldEnd text={content.technologyTitle ?? "Особенности производства"} />
+            </h2>
+          </div>
+          <div className="material-about">
+            {content.technology.map((paragraph) => (
+              <p key={paragraph.slice(0, 28)}>{paragraph}</p>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <section className="jq-section" id="variants">
         <div className="jq-heading">
@@ -252,13 +294,17 @@ export function ProductLanding({
             </article>
           ))}
         </div>
+        {content.minOrder ? <p className="jq-price-note">{content.minOrder}</p> : null}
         <VolumePrices quotes={content.quotes} />
         <SeasonNote />
-        <div className="jq-quotes">
-          {content.quotes.map((item) => (
-            <article className="jq-quote" key={`${item.qty}-${item.size}-${item.spec}`}>
+        {(content.quoteGroups ?? [{ title: "", unit: content.quoteUnit, quotes: content.quotes }]).map((group) => (
+          <div key={group.title || "quotes"}>
+            {group.title ? <h3 className="jq-quote-group">{group.title}</h3> : null}
+            <div className="jq-quotes">
+          {group.quotes.map((item) => (
+            <article className="jq-quote" key={`${group.title}-${item.qty}-${item.size}-${item.spec}`}>
               <strong>{item.price}</strong>
-              <span className="jq-quote-unit">{content.quoteUnit ?? "за штуку"}</span>
+              <span className="jq-quote-unit">{item.unit ?? group.unit ?? content.quoteUnit ?? "за штуку"}</span>
               <dl>
                 <div>
                   <dt>Тираж</dt>
@@ -279,14 +325,16 @@ export function ProductLanding({
               </dl>
             </article>
           ))}
-        </div>
+            </div>
+          </div>
+        ))}
         <p className="jq-price-note">
           Цифры — ориентир, точный расчёт готовит менеджер. Если файла нет, макет делает наш дизайнер: цена зависит от
           сложности. При заказе от 5 000 шт. за тираж макет бесплатный.
         </p>
       </section>
 
-      <MaterialCatalog slug={content.slug} />
+      <MaterialCatalog slug={content.slug} title={content.catalogTitle} />
 
       <MaterialProcess content={content} />
 
@@ -297,8 +345,10 @@ export function ProductLanding({
         defaultQuantity={quote?.qty ? quoteQuantity(quote.qty) : undefined}
         defaultVariant={selectedVariant}
         variants={content.variants.map((item) => ({ id: item.id, name: item.name }))}
-        title={"Расчёт\nзаказа"}
+        title={content.calcHeading ?? "Расчёт\nзаказа"}
       />
+
+      <YandexReviews />
 
       <MaterialNotes content={content} />
 

@@ -140,7 +140,7 @@ export const materials = [
     minQty: "от 500 шт.",
     time: "4–6 раб. дней",
     colors: "1–2 цвета",
-    folds: "Навес, люверс",
+    folds: "Навесная бирка, люверс",
     image: "/images/products/tracing.jpg",
   },
 ] as const;
@@ -221,7 +221,7 @@ function foldFor(place: PlaceId, priority: PriorityId, garment: GarmentId) {
   if (place === "hang") {
     return {
       foldId: "hang",
-      foldName: "Навес с люверсом",
+      foldName: "Навесная бирка с люверсом",
       foldWhy: "Вшив не нужен: ярлык вешают на биркодержатель. Форму и плотность подберём под изделие.",
     };
   }
@@ -391,5 +391,5 @@ export function recommendGuide(answers: GuideAnswers): GuideResult {
 export function guideComment(result: GuideResult, answers: GuideAnswers) {
   const garment = garmentOptions.find((item) => item.id === answers.garment)?.label;
   const place = placeOptions.find((item) => item.id === answers.place)?.label;
-  return `Подбор с /kak-vybrat: ${result.title}. Изделие: ${garment}. Место: ${place}. Сгиб: ${result.foldName}. Тираж ориентир: ${result.qty}.`;
+  return `Подбор с /birki: ${result.title}. Изделие: ${garment}. Место: ${place}. Сгиб: ${result.foldName}. Тираж ориентир: ${result.qty}.`;
 }

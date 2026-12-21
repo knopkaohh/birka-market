@@ -1,4 +1,5 @@
 import { company } from "@/lib/site";
+import { YandexMapCanvas } from "@/components/yandex-map-canvas";
 
 type YandexMapProps = {
   height?: number;
@@ -30,13 +31,11 @@ export function YandexMap({ height = 600, compact = false }: YandexMapProps) {
         </div>
       )}
       <div className="map-frame" style={{ height }}>
-        <iframe
-          title={`${company.map.title}: ${company.map.description}`}
-          src={company.map.widget}
-          width="100%"
+        <YandexMapCanvas
+          lat={company.map.lat}
+          lng={company.map.lng}
+          zoom={company.map.zoom}
           height={height}
-          loading="lazy"
-          allowFullScreen
         />
       </div>
       <div className="map-award">

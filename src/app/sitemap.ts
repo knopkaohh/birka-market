@@ -12,7 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages = [
     "",
     "/katalog",
-    "/kak-vybrat",
+    "/birki",
     "/o-kompanii",
     "/dlya-opta",
     "/rabota",

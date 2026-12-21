@@ -48,7 +48,7 @@ const steps = [
         Пакет и <em>коробка</em>
       </>
     ),
-    text: "Пакет, вкладыш, коробка. Крафт, бумагу, ZIP или ПВД выбираем под изделие, чтобы комплект выглядел одной маркой и дома.",
+    text: "Пакет, вкладыш, коробка. Крафт, бумагу, ZIP или ПВД выбираем под изделие, чтобы бирка и упаковка и дома были из одного комплекта.",
   },
   {
     n: "05",
@@ -136,7 +136,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <div className="about-cards">
+        <div className="about-cards audience-steps">
           {steps.map((item) => (
             <article key={item.n}>
               <span>{item.n}</span>
@@ -154,7 +154,7 @@ export default function AboutPage() {
             каждый <em>заказ</em>
           </h2>
         </section>
-        <div className="about-cards">
+        <div className="about-cards audience-points">
           <article>
             <h2>
               Качество до <em>запуска</em>

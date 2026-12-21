@@ -55,8 +55,10 @@ export function commercialDescription(name: string, minQty: number, leadTime: st
 }
 
 export function landingMetadata(landing: LandingContent, product: Product): Metadata {
-  const description = commercialDescription(product.name, product.minQty, product.leadTime);
-  const title = commercialTitle(product.name, product.minQty);
+  const description = landing.customSeo
+    ? landing.seoDescription
+    : commercialDescription(product.name, product.minQty, product.leadTime);
+  const title = landing.customSeo ? pageTitle(landing.seoTitle) : commercialTitle(product.name, product.minQty);
   return {
     title,
     description,

@@ -16,6 +16,7 @@ export type LandingQuote = {
   spec: string;
   time: string;
   price: string;
+  unit?: string;
   hrefSlug?: string;
 };
 
@@ -41,6 +42,17 @@ export type LandingContent = {
   quotesIntro: string;
   quoteUnit?: string;
   quotes: LandingQuote[];
+  quoteGroups?: { title: string; unit?: string; quotes: LandingQuote[] }[];
+  minOrder?: string;
+  showRunProof?: boolean;
+  heroText?: string[];
+  storyTitle?: string;
+  story?: string[];
+  catalogTitle?: string;
+  processTitle?: string;
+  complementTitle?: string;
+  calcHeading?: string;
+  customSeo?: boolean;
   calcTitle: string;
   calcIntro: string;
   calcBullets: string[];
@@ -73,7 +85,8 @@ export type LandingContent = {
   finalText: string;
   detailsTitle?: string;
   detailsIntro?: string;
-  processTitle?: string;
+  technologyTitle?: string;
+  technology?: string[];
 };
 
 export function g(slug: string, n: number) {

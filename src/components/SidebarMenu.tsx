@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { FormEvent, useEffect, useMemo, useState, type ReactNode } from "react";
-import { ChevronDown, Search } from "lucide-react";
+import { ChevronDown, Search, X } from "lucide-react";
 import BranchedMenu from "@/components/fx/BranchedMenu";
 import FluxLines from "@/components/fx/FluxLines";
 import { Logo } from "@/components/logo";
@@ -182,6 +182,9 @@ export function SidebarMenu({ open, onClose }: SidebarMenuProps) {
         <div className="side-menu-inner">
           <div className="side-menu-logo">
             <Logo onNavigate={onClose} />
+            <button type="button" className="side-menu-close" aria-label="Закрыть меню" onClick={onClose}>
+              <X size={22} />
+            </button>
           </div>
 
           <form className="side-search-panel" onSubmit={submitSearch}>
@@ -251,13 +254,13 @@ export function SidebarMenu({ open, onClose }: SidebarMenuProps) {
             ) : null}
 
             <Link
-              href="/kak-vybrat"
-              className={`side-main-link ${pathname.startsWith("/kak-vybrat") ? "is-open" : ""}`}
+              href="/birki"
+              className={`side-main-link ${pathname.startsWith("/birki") || pathname.startsWith("/kak-vybrat") ? "is-open" : ""}`}
               prefetch={false}
               onClick={onClose}
             >
               <MenuIcon slug="kak-vybrat" />
-              <span>Как выбрать?</span>
+              <span>Бирки для одежды</span>
             </Link>
           </div>
         </div>

@@ -1,3 +1,5 @@
+import { catalogSeo } from "@/lib/catalog-seo";
+
 export type CatalogItem = {
   material: string;
   uid: string;
@@ -6,11 +8,16 @@ export type CatalogItem = {
   description: string;
   text: string;
   image: string;
+  images?: { src: string; alt: string }[];
+  alt?: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  previousPath?: string;
   characteristics: { title: string; value: string }[];
 };
 
 /** Примеры из каталога старого сайта. Только те материалы, где каталог был. */
-export const catalogItems: CatalogItem[] = [
+const catalogSource: CatalogItem[] = [
   {
     material: "jacquard",
     uid: "867318284592",
@@ -29,6 +36,10 @@ export const catalogItems: CatalogItem[] = [
     description: "Комплект жаккардовых бирок для THE BURST! -500 шт",
     text: "Жаккардовая этикетка THE BURST!",
     image: "/images/catalog/jacquard/410383559312.jpg",
+    images: [
+      { src: "/images/catalog/jacquard/410383559312.jpg", alt: "Изготовление жаккардовых бирок — бренд THE BURST" },
+      { src: "/images/jacquard/the-burst-03.jpg", alt: "Изготовление жаккардовых бирок — бренд THE BURST, крупный план плетения" },
+    ],
     characteristics: [{ title: "Материал", value: "Жаккард" }, { title: "Форма", value: "этикетка" }, { title: "Состав", value: "100% полиэстер" }],
   },
   {
@@ -162,6 +173,64 @@ export const catalogItems: CatalogItem[] = [
     characteristics: [{ title: "Форма", value: "лейбл" }, { title: "Состав", value: "100% полиэстер" }],
   },
   {
+    material: "jacquard",
+    uid: "napominanie",
+    path: "zhakkardovye-birki-napominanie",
+    title: "Жаккардовые бирки с надписью",
+    description: "Тканые бирки на белой ленте: короткие фразы и подпись бренда.",
+    text: "Жаккардовые бирки с надписью",
+    image: "/images/jacquard/napominanie-01.jpg",
+    images: [
+      { src: "/images/jacquard/napominanie-01.jpg", alt: "Жаккардовые бирки с надписью — бренд Napominanie, «Рождена для любви»" },
+      { src: "/images/jacquard/napominanie-02.jpg", alt: "Жаккардовые бирки с надписью — бренд Napominanie, «Дорогу осилит идущий»" },
+      { src: "/images/jacquard/napominanie-03.jpg", alt: "Жаккардовые бирки с надписью — бренд Napominanie, длинная фраза" },
+      { src: "/images/jacquard/napominanie-04.jpg", alt: "Жаккардовые бирки с надписью — бренд Napominanie, синяя тканая лента" },
+    ],
+    characteristics: [{ title: "Материал", value: "Жаккард" }, { title: "Форма", value: "этикетка" }],
+  },
+  {
+    material: "jacquard",
+    uid: "aeroflot",
+    path: "zhakkardovye-birki-chernye-i-belye",
+    title: "Жаккардовые бирки чёрные и белые",
+    description: "Чёрные и белые тканые бирки с текстом и логотипом.",
+    text: "Жаккардовые бирки чёрные и белые",
+    image: "/images/jacquard/aeroflot-02.jpg",
+    images: [
+      { src: "/images/jacquard/aeroflot-02.jpg", alt: "Жаккардовые бирки чёрные и белые — бренд Аэрофлот, крупный план" },
+      { src: "/images/jacquard/aeroflot-01.jpg", alt: "Жаккардовые бирки чёрные и белые — бренд Аэрофлот" },
+    ],
+    characteristics: [{ title: "Материал", value: "Жаккард" }, { title: "Форма", value: "этикетка" }],
+  },
+  {
+    material: "jacquard",
+    uid: "citydrive",
+    path: "zhakkardovye-birki-s-risunkom",
+    title: "Жаккардовые бирки с рисунком",
+    description: "Зелёные тканые бирки с рисунком и названием бренда.",
+    text: "Жаккардовые бирки с рисунком",
+    image: "/images/jacquard/citydrive-01.jpg",
+    images: [
+      { src: "/images/jacquard/citydrive-01.jpg", alt: "Жаккардовые бирки с рисунком — бренд Ситидрайв" },
+      { src: "/images/jacquard/citydrive-02.jpg", alt: "Жаккардовые бирки с рисунком — бренд Ситидрайв, общий вид тиража" },
+    ],
+    characteristics: [{ title: "Материал", value: "Жаккард" }, { title: "Форма", value: "этикетка" }],
+  },
+  {
+    material: "jacquard",
+    uid: "megafon",
+    path: "tsvetnye-zhakkardovye-birki",
+    title: "Цветные жаккардовые бирки",
+    description: "Тканые бирки в зелёном, белом и сером цвете с логотипом.",
+    text: "Цветные жаккардовые бирки",
+    image: "/images/jacquard/megafon-01.jpg",
+    images: [
+      { src: "/images/jacquard/megafon-01.jpg", alt: "Цветные жаккардовые бирки — бренд Мегафон, зелёные и белые" },
+      { src: "/images/jacquard/megafon-02.jpg", alt: "Цветные жаккардовые бирки — бренд Мегафон, серые" },
+    ],
+    characteristics: [{ title: "Материал", value: "Жаккард" }, { title: "Форма", value: "этикетка" }],
+  },
+  {
     material: "satin",
     uid: "266720358442",
     path: "266720358442-satinovaya-etiketka-sakrato",
@@ -169,6 +238,10 @@ export const catalogItems: CatalogItem[] = [
     description: "Комплект сатиновых бирок SAKRATO - 1000 шт",
     text: "Сатиновая этикетка SAKRATO",
     image: "/images/catalog/satin/266720358442.jpg",
+    images: [
+      { src: "/images/catalog/satin/266720358442.jpg", alt: "Сатиновые бирки для одежды на заказ — бренд SAKRATO" },
+      { src: "/images/satin/sakrato-01.jpg", alt: "Сатиновые бирки для одежды на заказ — бренд SAKRATO, состав и уход" },
+    ],
     characteristics: [{ title: "Материал", value: "Сатин" }, { title: "Форма", value: "составник" }, { title: "Состав", value: "100% синтетический шелк" }],
   },
   {
@@ -270,6 +343,59 @@ export const catalogItems: CatalogItem[] = [
     text: "Сатиновая этикетка Shibuna Clam",
     image: "/images/catalog/satin/535917295972.jpg",
     characteristics: [{ title: "Материал", value: "Сатин" }, { title: "Форма", value: "составник" }, { title: "Состав", value: "100% синтетический шелк" }],
+  },
+  {
+    material: "satin",
+    uid: "teddys-treasures",
+    path: "satinovye-birki-v-dvukh-tsvetakh",
+    title: "Сатиновые бирки в двух цветах",
+    description: "Сатиновые бирки в чёрном и белом цвете с названием бренда.",
+    text: "Сатиновые бирки в двух цветах",
+    image: "/images/satin/teddy-02.jpg",
+    images: [
+      { src: "/images/satin/teddy-02.jpg", alt: "Сатиновые бирки в двух цветах — бренд TEDDY'S treasures, чёрная и белая лента" },
+      { src: "/images/satin/teddy-01.jpg", alt: "Сатиновые бирки в двух цветах — бренд TEDDY'S treasures, чёрная лента" },
+    ],
+    characteristics: [{ title: "Материал", value: "Сатин" }, { title: "Форма", value: "этикетка" }],
+  },
+  {
+    material: "satin",
+    uid: "tebe-idet",
+    path: "satinovye-birki-s-sostavom",
+    title: "Сатиновые бирки с составом",
+    description: "Сатиновая лента с составом, уходом и фразой на бирке.",
+    text: "Сатиновые бирки с составом",
+    image: "/images/satin/tebe-idet-01.jpg",
+    images: [
+      { src: "/images/satin/tebe-idet-01.jpg", alt: "Сатиновые бирки с составом — фраза «Тебе идет быть собой»" },
+    ],
+    characteristics: [{ title: "Материал", value: "Сатин" }, { title: "Форма", value: "этикетка" }],
+  },
+  {
+    material: "satin",
+    uid: "rada-mama",
+    path: "chernye-satinovye-birki",
+    title: "Чёрные сатиновые бирки",
+    description: "Чёрные сатиновые бирки со светлой печатью названия.",
+    text: "Чёрные сатиновые бирки",
+    image: "/images/satin/rada-mama-01.jpg",
+    images: [
+      { src: "/images/satin/rada-mama-01.jpg", alt: "Чёрные сатиновые бирки — бренд РАДА МАМА ЧАДА" },
+    ],
+    characteristics: [{ title: "Материал", value: "Сатин" }, { title: "Форма", value: "этикетка" }],
+  },
+  {
+    material: "satin",
+    uid: "satin-color",
+    path: "satinovye-birki-s-tsvetnoy-pechatyu",
+    title: "Сатиновые бирки с цветной печатью",
+    description: "Белые сатиновые бирки с цветной печатью названий разных брендов.",
+    text: "Сатиновые бирки с цветной печатью",
+    image: "/images/satin/satin-color-01.jpg",
+    images: [
+      { src: "/images/satin/satin-color-01.jpg", alt: "Сатиновые бирки с цветной печатью — бренды Katya Derogina, main form и другие" },
+    ],
+    characteristics: [{ title: "Материал", value: "Сатин" }, { title: "Форма", value: "этикетка" }],
   },
   {
     material: "silikon",
@@ -813,12 +939,29 @@ export const catalogItems: CatalogItem[] = [
   },
 ];
 
+export const catalogItems: CatalogItem[] = catalogSource.map((item) => {
+  const seo = catalogSeo[item.uid];
+  if (!seo) return item;
+  return {
+    ...item,
+    path: seo.slug,
+    previousPath: item.path,
+    title: seo.h1,
+    text: seo.h1,
+    alt: seo.alt,
+    seoTitle: seo.title,
+    seoDescription: seo.description,
+  };
+});
+
 export function catalogByMaterial(material: string) {
   return catalogItems.filter((item) => item.material === material);
 }
 
 export function getCatalogItem(material: string, path: string) {
-  return catalogItems.find((item) => item.material === material && (item.path === path || item.uid === path));
+  return catalogItems.find(
+    (item) => item.material === material && (item.path === path || item.uid === path || item.previousPath === path),
+  );
 }
 
 export function catalogHref(item: CatalogItem) {

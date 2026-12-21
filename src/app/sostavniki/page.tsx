@@ -5,7 +5,7 @@ import { pageTitle } from "@/lib/seo";
 
 const title = pageTitle("Составники на заказ в Москве, тираж от 50 шт.");
 const description =
-  "Составники для одежды на любом материале бирки: сатин, нейлон, жаккард, хлопок или навес. Тираж от 50 шт., срок от 2 дней. Производство в Москве, доставка по России.";
+  "Составники для одежды на любом материале бирки: сатин, нейлон, жаккард, хлопок или навесная бирка. Тираж от 50 шт., срок от 2 дней. Производство в Москве, доставка по России.";
 
 export const metadata: Metadata = {
   title,
@@ -52,12 +52,13 @@ export default function CompositionLabelsPage() {
   return (
     <InfoPage
       crumb="Составники"
+      parent={{ href: "/birki", label: "Бирки" }}
       eyebrow="СОСТАВ"
       title="Составники"
       titleEm="для одежды"
       lead="Состав, уход и производителя ставят на тот материал, который выберете вы. Размер можно напечатать на этой же ленте."
     >
-      <div className="guide-kit">
+      <div className="guide-kit audience-steps">
         <article>
           <span>01</span>
           <h2>

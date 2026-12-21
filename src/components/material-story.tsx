@@ -11,13 +11,13 @@ function fact(slug: string) {
 
 /** Короткий рассказ о материале: сразу после главного экрана, до фото работ. */
 export function MaterialIntro({ content }: { content: LandingContent }) {
-  const paragraphs = materialPortraits[content.slug] ?? [content.lead];
+  const paragraphs = content.story ?? materialPortraits[content.slug] ?? [content.lead];
   return (
     <section className="jq-section" id="about-material">
       <div className="jq-heading">
         <span className="section-number">{content.reasonsLabel}</span>
         <h2>
-          <GoldEnd text={content.reasonsTitle} />
+          <GoldEnd text={content.storyTitle ?? content.reasonsTitle} />
         </h2>
       </div>
       <div className="material-about">
@@ -66,7 +66,7 @@ export function MaterialProcess({ content }: { content: LandingContent }) {
       <div className="jq-heading">
         <span className="section-number">ЗАКАЗ</span>
         <h2>
-          <GoldEnd text="Как проходит заказ" />
+          <GoldEnd text={content.processTitle ?? "Как проходит заказ"} />
         </h2>
       </div>
       <div className="jq-steps">
@@ -99,7 +99,7 @@ export function MaterialReference({ content }: { content: LandingContent }) {
         <div className="jq-heading">
           <span className="section-number">РЯДОМ</span>
           <h2>
-            <GoldEnd text="Что заказывают вместе" />
+            <GoldEnd text={content.complementTitle ?? "Что заказывают вместе"} />
           </h2>
           <p>{content.complementIntro}</p>
         </div>

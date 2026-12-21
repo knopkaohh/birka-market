@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     url: "https://birka-market.ru/novosti",
     locale: "ru_RU",
     type: "website",
-    images: [{ url: newsPosts[0].cover, alt: newsPosts[0].title }],
+    images: [{ url: newsPosts.find((post) => !isArticle(post.slug))?.cover ?? newsPosts[0].cover, alt: "Новости производства" }],
   },
 };
 
