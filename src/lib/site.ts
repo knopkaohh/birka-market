@@ -44,7 +44,7 @@ export const company = {
 
 export const navLinks = [
   { href: "/katalog", label: "Продукция" },
-  { href: "/birki", label: "Как выбрать?" },
+  { href: "/birki", label: "Бирки для одежды" },
   { href: "/o-kompanii", label: "О компании" },
   { href: "/stati", label: "Статьи" },
   { href: "/dostavka", label: "Доставка" },

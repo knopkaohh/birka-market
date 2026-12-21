@@ -2815,6 +2815,26 @@ footer .logo svg { height: 56px; }
 .guide-result:hover .guide-result-photo img { transform: scale(1.06); filter: saturate(1.12) brightness(1.08); }
 
 .guide-section { margin: 0 0 90px; }
+.birki-price-note {
+  margin: 0 0 14px;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.birki-price-scroll { overflow-x: auto; margin: 0 0 28px; -webkit-overflow-scrolling: touch; }
+.birki-price-table { min-width: 760px; margin-bottom: 0; }
+.birki-price-table th { width: auto; }
+.birki-price-table thead th {
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.birki-price-table tbody th { width: 16%; }
+.birki-price-table td:last-child { color: var(--ink); font-weight: 700; white-space: nowrap; }
 .guide-materials { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
 .guide-materials article {
   display: grid;
@@ -3760,6 +3780,21 @@ footer .logo svg { height: 56px; }
   .jq-tech-table td { display: block; width: 100%; padding: 8px 16px; }
   .jq-tech-table th { padding-bottom: 0; }
   .jq-tech-table td { padding-top: 4px; padding-bottom: 14px; }
+  .birki-price-table,
+  .birki-price-table thead,
+  .birki-price-table tbody,
+  .birki-price-table tr { display: table; width: 100%; }
+  .birki-price-table thead { display: table-header-group; }
+  .birki-price-table tbody { display: table-row-group; }
+  .birki-price-table tr { display: table-row; }
+  .birki-price-table th,
+  .birki-price-table td {
+    display: table-cell;
+    width: auto;
+    padding: 12px 14px;
+  }
+  .birki-price-table th { padding-bottom: 12px; }
+  .birki-price-table td { padding-top: 12px; padding-bottom: 12px; }
   .jq-variant { min-height: 248px; }
   .jq-hero-copy .primary-cta, .jq-hero-copy .ghost-cta { width: 100%; justify-content: space-between; }
   .fault-actions { gap: 18px; }

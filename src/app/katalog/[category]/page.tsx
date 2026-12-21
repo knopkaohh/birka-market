@@ -7,6 +7,7 @@ import { CalculatorBlock } from "@/components/calculator-block";
 import { ProductCard } from "@/components/product-card";
 import { YandexReviews } from "@/components/yandex-reviews";
 import { canonical, commercialDescription, commercialTitle, offerDescription, pageTitle } from "@/lib/seo";
+import { isBirkiCategory } from "@/lib/birki-pages";
 import { categories, getCategory, productsByCategory } from "@/lib/site";
 
 type Params = { category: string };
@@ -49,7 +50,13 @@ export default async function CategoryPage({ params }: { params: Promise<Params>
       <div className="inner-page">
         <div className="catalog-section-head catalog-page-head">
           <div>
-            <Breadcrumbs items={[{ href: "/katalog", label: "Каталог" }, { label: item.name }]} />
+            <Breadcrumbs
+              items={
+                isBirkiCategory(item.slug)
+                  ? [{ href: "/birki", label: "Бирки" }, { label: item.name }]
+                  : [{ href: "/katalog", label: "Каталог" }, { label: item.name }]
+              }
+            />
             <span className="section-number">КАТЕГОРИЯ</span>
             <h1>
               <GoldEnd text={item.name} />

@@ -20,7 +20,7 @@ const steps = [
   { key: "place", title: "Куда ставите бирку?", options: placeOptions },
 ] as const;
 
-export function LabelGuide() {
+export function LabelGuide({ birki = false }: { birki?: boolean }) {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Partial<GuideAnswers>>({});
 
@@ -50,7 +50,15 @@ export function LabelGuide() {
       <div className="guide-wizard-head">
         <span className="section-number">ПОДБОР</span>
         <h2 id="guide-wizard-title">
-          Три вопроса — и понятный <em>комплект</em>
+          {birki ? (
+            <>
+              Подбор бирок для вашего <em>бренда одежды</em>
+            </>
+          ) : (
+            <>
+              Три вопроса — и понятный <em>комплект</em>
+            </>
+          )}
         </h2>
         <p>Можно не знать терминов. Ответьте, что шьёте и где будет бирка. Мы назовём материал, сгиб, цвета и тираж.</p>
       </div>

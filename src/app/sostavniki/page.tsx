@@ -52,6 +52,7 @@ export default function CompositionLabelsPage() {
   return (
     <InfoPage
       crumb="Составники"
+      parent={{ href: "/birki", label: "Бирки" }}
       eyebrow="СОСТАВ"
       title="Составники"
       titleEm="для одежды"

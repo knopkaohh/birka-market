@@ -4,20 +4,23 @@ import { ArrowDownRight } from "lucide-react";
 import { BrandRun } from "@/components/brand-run";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CalculatorBlock } from "@/components/calculator-block";
-import { CasesSection } from "@/components/cases-section";
 import { LabelGuide } from "@/components/label-guide";
 import { YandexReviews } from "@/components/yandex-reviews";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { birkiFaq, birkiOrderExamples, birkiPriceRows } from "@/lib/birki-pages";
+import { catalogHref } from "@/lib/catalog";
 import { colorRules, folds, materials, qtyRules } from "@/lib/guide";
-import { company, faqItems, products } from "@/lib/site";
+import { company, faqItems, getProduct, products } from "@/lib/site";
 
 const labelMaterials = products.filter(
   (item) => item.category === "vshivnye-birki" || item.category === "navesnye-birki",
 );
 
 export function ChooseGuide({ mode = "guide" }: { mode?: "guide" | "birki" }) {
-  const guideFaq = faqItems.slice(0, 6);
   const birki = mode === "birki";
+  const guideFaq = birki ? birkiFaq : faqItems.slice(0, 6);
+  const priceRows = birki ? birkiPriceRows() : [];
+  const orderExamples = birki ? birkiOrderExamples() : [];
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -105,37 +108,107 @@ export function ChooseGuide({ mode = "guide" }: { mode?: "guide" | "birki" }) {
           <article id="brend">
             <span>01</span>
             <h2>
-              Брендовая <em>бирка</em>
+              {birki ? (
+                <>
+                  Брендовые бирки <em>с логотипом</em>
+                </>
+              ) : (
+                <>
+                  Брендовая <em>бирка</em>
+                </>
+              )}
             </h2>
             <p>Это лицо бренда. Обычно её ставят на горловину или на флаг изделия. Чаще выбирают жаккард, иногда сатин или силикон.</p>
           </article>
           <article id="sostav">
             <span>02</span>
             <h2>
-              Состав и <em>уход</em>
+              {birki ? (
+                <>
+                  Вшивные этикетки с составом <em>и правилами ухода</em>
+                </>
+              ) : (
+                <>
+                  Состав и <em>уход</em>
+                </>
+              )}
             </h2>
             <p>Здесь состав ткани и правила ухода. Почти всегда сатин или нейлон, один цвет и боковой шов.</p>
           </article>
           <article id="naves">
             <span>03</span>
             <h2>
-              Навесная бирка, если <em>нужна</em>
+              {birki ? (
+                <>
+                  Навесные бирки <em>для одежды</em>
+                </>
+              ) : (
+                <>
+                  Навесная бирка, если <em>нужна</em>
+                </>
+              )}
             </h2>
             <p>Картон или калька снаружи изделия. Навесная бирка не заменяет вшивную: это первое впечатление в зале.</p>
           </article>
         </div>
 
-        <LabelGuide />
+        <LabelGuide birki={birki} />
 
         <section className="guide-section" aria-labelledby="guide-table-title">
           <div className="jq-heading">
             <span className="section-number">СВОДКА</span>
             <h2 id="guide-table-title">
-              Материалы, тираж <em>и срок</em>
+              {birki ? (
+                <>
+                  Цены и сроки <em>изготовления бирок</em>
+                </>
+              ) : (
+                <>
+                  Материалы, тираж <em>и срок</em>
+                </>
+              )}
             </h2>
           </div>
+          {birki ? (
+            <>
+            <p className="birki-price-note">
+              Ориентиры с карточек материалов. У вшивных бирок указана стоимость тиража, у навесных — цена за единицу.
+              Точный расчёт зависит от размера и цветов. Чем больше тираж, тем выгоднее цена за штуку.
+            </p>
+            <div className="birki-price-scroll">
+              <table className="jq-tech-table birki-price-table">
+                <thead>
+                  <tr>
+                    <th>Материал</th>
+                    <th>Тираж</th>
+                    <th>Размер</th>
+                    <th>Исполнение</th>
+                    <th>Срок</th>
+                    <th>Цена</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {priceRows.map((row) => (
+                    <tr key={`${row.slug}-${row.qty}-${row.size}-${row.spec}`}>
+                      <th>
+                        <Link href={`/${row.slug}`}>{row.name}</Link>
+                      </th>
+                      <td>{row.qty}</td>
+                      <td>{row.size}</td>
+                      <td>{row.spec}</td>
+                      <td>{row.time}</td>
+                      <td>
+                        {row.price} {row.unit}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            </>
+          ) : null}
           <table className="jq-tech-table">
-            <caption>Ориентир с карточек материалов. Цена за штуку зависит от размера и цветов.</caption>
+            <caption>Ориентир с карточек материалов. Срок и назначение зависят от материала.</caption>
             <tbody>
               {materials.map((item) => (
                 <tr key={item.slug}>
@@ -155,7 +228,15 @@ export function ChooseGuide({ mode = "guide" }: { mode?: "guide" | "birki" }) {
           <div className="jq-heading">
             <span className="section-number">ВОПРОСЫ</span>
             <h2 id="guide-faq-title">
-              Коротко <em>перед заявкой</em>
+              {birki ? (
+                <>
+                  Частые вопросы <em>об изготовлении бирок</em>
+                </>
+              ) : (
+                <>
+                  Коротко <em>перед заявкой</em>
+                </>
+              )}
             </h2>
           </div>
           <Accordion className={birki ? "faq-list audience-faq" : "faq-list"}>
@@ -175,7 +256,15 @@ export function ChooseGuide({ mode = "guide" }: { mode?: "guide" | "birki" }) {
           <div className="jq-heading">
             <span className="section-number">МАТЕРИАЛЫ</span>
             <h2 id="guide-materials-title">
-              Какой материал выбрать <em>и зачем</em>
+              {birki ? (
+                <>
+                  Виды и материалы <em>бирок для одежды</em>
+                </>
+              ) : (
+                <>
+                  Какой материал выбрать <em>и зачем</em>
+                </>
+              )}
             </h2>
             <p>
               Преимущество каждого материала — не «красивое слово», а задача. Если задача не совпадает, бирка будет
@@ -215,7 +304,15 @@ export function ChooseGuide({ mode = "guide" }: { mode?: "guide" | "birki" }) {
           <div className="jq-heading">
             <span className="section-number">ВИД И ПОДГИБКА</span>
             <h2 id="guide-folds-title">
-              Какой сгиб поставить <em>в изделие</em>
+              {birki ? (
+                <>
+                  Варианты сгиба <em>вшивных бирок</em>
+                </>
+              ) : (
+                <>
+                  Какой сгиб поставить <em>в изделие</em>
+                </>
+              )}
             </h2>
             <p>
               Подгибка задаёт, как бирку возьмут на производстве. Верный сгиб сидит ровно: не торчит, не натирает и не
@@ -241,7 +338,15 @@ export function ChooseGuide({ mode = "guide" }: { mode?: "guide" | "birki" }) {
           <div>
             <span className="section-number">ЦВЕТА</span>
             <h2 id="guide-colors-title">
-              Сколько цветов <em>закладывать</em>
+              {birki ? (
+                <>
+                  Цвета и способы <em>нанесения логотипа</em>
+                </>
+              ) : (
+                <>
+                  Сколько цветов <em>закладывать</em>
+                </>
+              )}
             </h2>
             <div className="guide-notes">
               {colorRules.map((item) => (
@@ -255,7 +360,15 @@ export function ChooseGuide({ mode = "guide" }: { mode?: "guide" | "birki" }) {
           <div>
             <span className="section-number">ТИРАЖ</span>
             <h2 id="guide-qty-title">
-              Сколько штук <em>заказывать</em>
+              {birki ? (
+                <>
+                  Минимальные тиражи <em>и оптовые заказы</em>
+                </>
+              ) : (
+                <>
+                  Сколько штук <em>заказывать</em>
+                </>
+              )}
             </h2>
             <div className="guide-notes">
               {qtyRules.map((item) => (
@@ -297,53 +410,49 @@ export function ChooseGuide({ mode = "guide" }: { mode?: "guide" | "birki" }) {
         )}
         {birki ? (
           <>
-          <div id="raboty">
-            <CasesSection eyebrow="РАБОТЫ" compact />
-          </div>
-          <div className="cases-grid">
-            <article className="case-card">
-              <Link href="/jacquard/tproduct/zhakkardovye-birki-chernye-i-belye" className="case-photo">
-                <Image src="/images/jacquard/aeroflot-02.jpg" alt="Жаккардовые бирки чёрные и белые — бренд Аэрофлот" fill sizes="(max-width: 700px) 90vw, 33vw" />
-              </Link>
-              <div className="case-copy">
-                <span>Жаккард</span>
-                <h3>
-                  <Link href="/jacquard/tproduct/zhakkardovye-birki-chernye-i-belye">Аэрофлот</Link>
-                </h3>
-                <p>Чёрные и белые тканые бирки с текстом и логотипом.</p>
-              </div>
-            </article>
-            <article className="case-card">
-              <Link href="/jacquard/tproduct/zhakkardovye-birki-s-risunkom" className="case-photo">
-                <Image src="/images/jacquard/citydrive-01.jpg" alt="Жаккардовые бирки с рисунком — бренд Ситидрайв" fill sizes="(max-width: 700px) 90vw, 33vw" />
-              </Link>
-              <div className="case-copy">
-                <span>Жаккард</span>
-                <h3>
-                  <Link href="/jacquard/tproduct/zhakkardovye-birki-s-risunkom">Ситидрайв</Link>
-                </h3>
-                <p>Зелёные тканые бирки с рисунком и названием бренда.</p>
-              </div>
-            </article>
-            <article className="case-card">
-              <Link href="/jacquard/tproduct/tsvetnye-zhakkardovye-birki" className="case-photo">
-                <Image src="/images/jacquard/megafon-01.jpg" alt="Цветные жаккардовые бирки — бренд Мегафон" fill sizes="(max-width: 700px) 90vw, 33vw" />
-              </Link>
-              <div className="case-copy">
-                <span>Жаккард</span>
-                <h3>
-                  <Link href="/jacquard/tproduct/tsvetnye-zhakkardovye-birki">Мегафон</Link>
-                </h3>
-                <p>Тканые бирки в зелёном, белом и сером цвете с логотипом.</p>
-              </div>
-            </article>
-          </div>
+          <section className="guide-section" id="raboty" aria-labelledby="birki-orders-title">
+            <div className="jq-heading">
+              <span className="section-number">РАБОТЫ</span>
+              <h2 id="birki-orders-title">
+                Примеры изготовленных бирок <em>с логотипом</em>
+              </h2>
+              <p>Заказы из каталога: тираж и характеристики каждой бирки указаны в карточке примера.</p>
+            </div>
+            <div className="cases-grid">
+              {orderExamples.map(({ item, run }) => {
+                const href = catalogHref(item);
+                const material = getProduct(item.material);
+                const facts = item.characteristics.map((fact) => `${fact.title}: ${fact.value}`).join(". ");
+                return (
+                  <article key={item.uid} className="case-card">
+                    <Link href={href} className="case-photo">
+                      <Image
+                        src={item.image}
+                        alt={item.alt ?? item.title}
+                        fill
+                        sizes="(max-width: 700px) 90vw, 33vw"
+                      />
+                    </Link>
+                    <div className="case-copy">
+                      <span>{material?.shortName ?? item.material}</span>
+                      <h3>
+                        <Link href={href}>{item.description.replace(/\s*[-–]\s*\d[\d\s]*шт\.?\s*$/i, "")}</Link>
+                      </h3>
+                      <p>
+                        Тираж {run.replace(/\.$/, "")}. {facts}
+                      </p>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
           </>
         ) : null}
         <YandexReviews />
       </div>
       <CalculatorBlock
-        title={"Расчёт\nкомплекта"}
+        title={birki ? "Рассчитать стоимость\nизготовления бирок" : "Расчёт\nкомплекта"}
         lead="Оставьте телефон. Менеджер соберёт комплект: материал, сгиб, цвета и тираж."
       />
     </>

@@ -10,6 +10,7 @@ import { catalogItems, catalogOrderHref, getCatalogItem } from "@/lib/catalog";
 import { getLanding } from "@/lib/landings";
 import { GoldEnd } from "@/components/gold-end";
 import { canonical, offerDescription, pageTitle, siteUrl } from "@/lib/seo";
+import { isBirkiCategory } from "@/lib/birki-pages";
 import { getCategory, getProduct } from "@/lib/site";
 
 type Params = { slug: string; item: string };
@@ -84,12 +85,20 @@ export default async function CatalogExamplePage({ params }: { params: Promise<P
       <section className="jq-hero">
         <div className="jq-hero-copy">
           <Breadcrumbs
-            items={[
-              { href: "/katalog", label: "Продукция" },
-              { href: `/katalog/${product.category}`, label: category?.name ?? "Категория" },
-              { href: `/${product.slug}`, label: product.shortName },
-              { label: item.title },
-            ]}
+            items={
+              isBirkiCategory(product.category)
+                ? [
+                    { href: "/birki", label: "Бирки" },
+                    { href: `/${product.slug}`, label: product.shortName },
+                    { label: item.title },
+                  ]
+                : [
+                    { href: "/katalog", label: "Продукция" },
+                    { href: `/katalog/${product.category}`, label: category?.name ?? "Категория" },
+                    { href: `/${product.slug}`, label: product.shortName },
+                    { label: item.title },
+                  ]
+            }
           />
           <span className="eyebrow">
             <span />

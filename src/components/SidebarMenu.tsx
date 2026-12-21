@@ -260,7 +260,7 @@ export function SidebarMenu({ open, onClose }: SidebarMenuProps) {
               onClick={onClose}
             >
               <MenuIcon slug="kak-vybrat" />
-              <span>Как выбрать?</span>
+              <span>Бирки для одежды</span>
             </Link>
           </div>
         </div>

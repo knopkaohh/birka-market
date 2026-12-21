@@ -19,6 +19,7 @@ import { WebsiteBand } from "@/components/website-band";
 import { SeasonNote } from "@/components/season-note";
 import { VolumePrices } from "@/components/volume-prices";
 import { landingJsonLd } from "@/lib/seo";
+import { isBirkiCategory } from "@/lib/birki-pages";
 import { getCategory, getProduct, isSalesHit } from "@/lib/site";
 
 function heroProof(item: { value: string; label: string }) {
@@ -111,11 +112,15 @@ export function ProductLanding({
       <section className="jq-hero">
         <div className="jq-hero-copy">
           <Breadcrumbs
-            items={[
-              { href: "/katalog", label: "Продукция" },
-              { href: `/katalog/${product.category}`, label: category?.name ?? "Категория" },
-              { label: product.shortName },
-            ]}
+            items={
+              isBirkiCategory(product.category)
+                ? [{ href: "/birki", label: "Бирки" }, { label: product.shortName }]
+                : [
+                    { href: "/katalog", label: "Продукция" },
+                    { href: `/katalog/${product.category}`, label: category?.name ?? "Категория" },
+                    { label: product.shortName },
+                  ]
+            }
           />
           <span className="eyebrow">
             <span />

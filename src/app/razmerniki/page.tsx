@@ -59,6 +59,7 @@ export default function SizeLabelsPage() {
   return (
     <InfoPage
       crumb="Размерники"
+      parent={{ href: "/birki", label: "Бирки" }}
       eyebrow="РАЗМЕР"
       title="Размерники"
       titleEm="для одежды"

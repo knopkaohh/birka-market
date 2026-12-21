@@ -6,6 +6,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CalculatorBlock } from "@/components/calculator-block";
 import { GoldEnd } from "@/components/gold-end";
 import { articleSlugs, isArticle } from "@/lib/articles";
+import { linkBirkiMentions } from "@/lib/link-birki";
 import { formatNewsDate, getNewsPost, newsPosts } from "@/lib/news";
 import { pageTitle } from "@/lib/seo";
 import { company } from "@/lib/site";
@@ -77,7 +78,7 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
         <figure className="news-cover">
           <Image src={post.cover} alt={post.title} fill sizes="(max-width: 900px) 100vw, 860px" priority />
         </figure>
-        <div className="news-body" dangerouslySetInnerHTML={{ __html: post.html }} />
+        <div className="news-body" dangerouslySetInnerHTML={{ __html: linkBirkiMentions(post.html) }} />
         <nav className="news-pager" aria-label="Другие статьи">
           {prev ? (
             <Link href={`/stati/${prev.slug}`}>

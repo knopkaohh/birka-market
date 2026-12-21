@@ -5,6 +5,7 @@ import { YandexReviews } from "@/components/yandex-reviews";
 
 export function InfoPage({
   crumb,
+  parent,
   eyebrow,
   title,
   titleEm,
@@ -12,6 +13,7 @@ export function InfoPage({
   children,
 }: {
   crumb: string;
+  parent?: { href: string; label: string };
   eyebrow: string;
   title: string;
   titleEm: string;
@@ -22,7 +24,7 @@ export function InfoPage({
     <>
       <div className="inner-page">
         <div className="inner-hero">
-          <Breadcrumbs items={[{ label: crumb }]} />
+          <Breadcrumbs items={parent ? [parent, { label: crumb }] : [{ label: crumb }]} />
           <span className="section-number">{eyebrow}</span>
           <h1>
             {title} <br />
