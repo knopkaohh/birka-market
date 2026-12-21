@@ -2815,26 +2815,95 @@ footer .logo svg { height: 56px; }
 .guide-result:hover .guide-result-photo img { transform: scale(1.06); filter: saturate(1.12) brightness(1.08); }
 
 .guide-section { margin: 0 0 90px; }
+.birki-price-frame {
+  margin: 0 0 28px;
+  padding: 28px 28px 22px;
+  background: rgba(255, 252, 246, .86);
+  border-radius: 28px;
+  box-shadow:
+    0 0 0 1px rgba(237, 193, 71, .9),
+    0 0 0 7px rgba(237, 193, 71, .16);
+}
 .birki-price-note {
-  margin: 0 0 14px;
+  margin: 0 0 22px;
+  color: var(--muted-ink);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.55;
+}
+.birki-price-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.birki-price-groups article {
+  padding: 18px 16px 8px;
+  border-radius: 20px;
+  background: #fffdf8;
+  box-shadow: 0 0 0 1px rgba(237, 193, 71, .45);
+}
+.birki-price-groups h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  letter-spacing: -.03em;
+}
+.birki-price-groups h3 a { color: inherit; text-decoration: none; }
+.birki-price-groups ul { margin: 0; padding: 0; list-style: none; }
+.birki-price-groups li {
+  padding: 12px 0;
+  border-top: 1px solid rgba(237, 193, 71, .35);
+}
+.birki-price-sum {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 4px;
+}
+.birki-price-sum strong {
   color: var(--ink);
+  font-size: 26px;
+  letter-spacing: -.04em;
+  line-height: 1;
+}
+.birki-price-sum span {
+  color: #8d6410;
   font-size: 12px;
   font-weight: 800;
-  letter-spacing: .08em;
-  text-transform: uppercase;
 }
-.birki-price-scroll { overflow-x: auto; margin: 0 0 28px; -webkit-overflow-scrolling: touch; }
-.birki-price-table { min-width: 760px; margin-bottom: 0; }
-.birki-price-table th { width: auto; }
-.birki-price-table thead th {
+.birki-price-groups li p { margin: 0; color: var(--muted-ink); font-size: 13px; line-height: 1.45; }
+.birki-price-groups li em {
+  display: block;
+  margin-top: 2px;
   color: var(--ink);
   font-size: 12px;
-  font-weight: 800;
-  letter-spacing: .04em;
-  text-transform: uppercase;
+  font-style: normal;
+  font-weight: 700;
 }
-.birki-price-table tbody th { width: 16%; }
-.birki-price-table td:last-child { color: var(--ink); font-weight: 700; white-space: nowrap; }
+.birki-price-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(237, 193, 71, .45);
+}
+.birki-price-foot p {
+  margin: 0;
+  max-width: 46ch;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.5;
+}
+@media (max-width: 1100px) {
+  .birki-price-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .birki-price-frame { padding: 20px 16px 14px; border-radius: 22px; }
+  .birki-price-groups { grid-template-columns: 1fr; }
+  .birki-price-foot { flex-direction: column; align-items: stretch; }
+  .birki-price-foot .primary-cta { justify-content: space-between; }
+}
 .guide-materials { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
 .guide-materials article {
   display: grid;
@@ -3780,21 +3849,6 @@ footer .logo svg { height: 56px; }
   .jq-tech-table td { display: block; width: 100%; padding: 8px 16px; }
   .jq-tech-table th { padding-bottom: 0; }
   .jq-tech-table td { padding-top: 4px; padding-bottom: 14px; }
-  .birki-price-table,
-  .birki-price-table thead,
-  .birki-price-table tbody,
-  .birki-price-table tr { display: table; width: 100%; }
-  .birki-price-table thead { display: table-header-group; }
-  .birki-price-table tbody { display: table-row-group; }
-  .birki-price-table tr { display: table-row; }
-  .birki-price-table th,
-  .birki-price-table td {
-    display: table-cell;
-    width: auto;
-    padding: 12px 14px;
-  }
-  .birki-price-table th { padding-bottom: 12px; }
-  .birki-price-table td { padding-top: 12px; padding-bottom: 12px; }
   .jq-variant { min-height: 248px; }
   .jq-hero-copy .primary-cta, .jq-hero-copy .ghost-cta { width: 100%; justify-content: space-between; }
   .fault-actions { gap: 18px; }

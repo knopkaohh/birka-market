@@ -20,6 +20,12 @@ export function ChooseGuide({ mode = "guide" }: { mode?: "guide" | "birki" }) {
   const birki = mode === "birki";
   const guideFaq = birki ? birkiFaq : faqItems.slice(0, 6);
   const priceRows = birki ? birkiPriceRows() : [];
+  const priceGroups = priceRows.reduce<{ slug: string; name: string; rows: typeof priceRows }[]>((groups, row) => {
+    const current = groups[groups.length - 1];
+    if (current?.slug === row.slug) current.rows.push(row);
+    else groups.push({ slug: row.slug, name: row.name, rows: [row] });
+    return groups;
+  }, []);
   const orderExamples = birki ? birkiOrderExamples() : [];
   const jsonLd = {
     "@context": "https://schema.org",
@@ -170,58 +176,61 @@ export function ChooseGuide({ mode = "guide" }: { mode?: "guide" | "birki" }) {
             </h2>
           </div>
           {birki ? (
-            <>
-            <p className="birki-price-note">
-              Ориентиры с карточек материалов. У вшивных бирок указана стоимость тиража, у навесных — цена за единицу.
-              Точный расчёт зависит от размера и цветов. Чем больше тираж, тем выгоднее цена за штуку.
-            </p>
-            <div className="birki-price-scroll">
-              <table className="jq-tech-table birki-price-table">
-                <thead>
-                  <tr>
-                    <th>Материал</th>
-                    <th>Тираж</th>
-                    <th>Размер</th>
-                    <th>Исполнение</th>
-                    <th>Срок</th>
-                    <th>Цена</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {priceRows.map((row) => (
-                    <tr key={`${row.slug}-${row.qty}-${row.size}-${row.spec}`}>
-                      <th>
-                        <Link href={`/${row.slug}`}>{row.name}</Link>
-                      </th>
-                      <td>{row.qty}</td>
-                      <td>{row.size}</td>
-                      <td>{row.spec}</td>
-                      <td>{row.time}</td>
-                      <td>
-                        {row.price} {row.unit}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            <div className="birki-price-frame">
+              <p className="birki-price-note">
+                Все суммы ниже примерные. Актуальную цену уточняйте у менеджера: она зависит от размера, цветов и сгиба.
+                У вшивных бирок указана стоимость тиража, у навесных — цена за единицу. Чем больше тираж, тем выгоднее цена
+                за штуку. Оставьте заявку, и с вами сразу свяжутся.
+              </p>
+              <div className="birki-price-groups">
+                {priceGroups.map((group) => (
+                  <article key={group.slug}>
+                    <h3>
+                      <Link href={`/${group.slug}`}>{group.name}</Link>
+                    </h3>
+                    <ul>
+                      {group.rows.map((row) => (
+                        <li key={`${row.qty}-${row.size}-${row.spec}`}>
+                          <p className="birki-price-sum">
+                            <strong>{row.price}</strong>
+                            <span>{row.unit}</span>
+                          </p>
+                          <p>
+                            {row.qty}, {row.size}
+                          </p>
+                          <p>{row.spec}</p>
+                          <em>{row.time}</em>
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                ))}
+              </div>
+              <div className="birki-price-foot">
+                <p>Оставьте заявку — менеджер назовёт актуальную стоимость и сразу свяжется с вами.</p>
+                <Link className="primary-cta" href="#calc">
+                  Оставить заявку
+                  <ArrowDownRight size={18} />
+                </Link>
+              </div>
             </div>
-            </>
-          ) : null}
-          <table className="jq-tech-table">
-            <caption>Ориентир с карточек материалов. Срок и назначение зависят от материала.</caption>
-            <tbody>
-              {materials.map((item) => (
-                <tr key={item.slug}>
-                  <th>
-                    <Link href={`/${item.slug}`}>{item.name}</Link>
-                  </th>
-                  <td>
-                    {item.minQty}, {item.time}. {item.bestFor}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          ) : (
+            <table className="jq-tech-table">
+              <caption>Ориентир с карточек материалов. Срок и назначение зависят от материала.</caption>
+              <tbody>
+                {materials.map((item) => (
+                  <tr key={item.slug}>
+                    <th>
+                      <Link href={`/${item.slug}`}>{item.name}</Link>
+                    </th>
+                    <td>
+                      {item.minQty}, {item.time}. {item.bestFor}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
         </section>
 
         <section className="guide-section" aria-labelledby="guide-faq-title">
