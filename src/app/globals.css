@@ -5391,6 +5391,7 @@ footer .logo svg { height: 56px; }
 .guide-result:hover .guide-result-photo::after { opacity: 1; }
 
 .material-photos { width: 100%; height: 460px; position: relative; }
+.material-photos-phone { display: none; }
 .catalog-photo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
 .catalog-photo-grid figure { margin: 0; overflow: hidden; border-radius: 18px; background: #eae5db; }
 .catalog-photo-grid img { width: 100%; height: auto; display: block; }
@@ -5435,7 +5436,65 @@ footer .logo svg { height: 56px; }
   .guide-materials article,
   .faq-item,
   .product-card { max-width: 100%; }
-  .material-photos { height: 400px; }
+  .material-photos { display: none; }
+  .material-photos-phone {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 2px 2px 8px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .material-photos-phone::-webkit-scrollbar { display: none; }
+  .material-photos-phone figure {
+    flex: 0 0 86%;
+    margin: 0;
+    overflow: hidden;
+    scroll-snap-align: start;
+    border-radius: 18px;
+    background: #eae5db;
+    box-shadow: 0 0 0 1px rgba(237, 193, 71, .55);
+  }
+  .material-photos-phone img {
+    display: block;
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+  }
+  .birki-price-square b,
+  .birki-price-square i { white-space: nowrap; }
+  .jq-more-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-top: 0;
+  }
+  .jq-more-item {
+    overflow: hidden;
+    border-bottom: 0;
+    border-radius: 18px;
+    background: #fffdf8;
+    box-shadow: 0 0 0 1px rgba(237, 193, 71, .55);
+  }
+  .jq-more-trigger {
+    min-height: 58px;
+    padding: 14px 14px 14px 6px !important;
+    font-size: 16px !important;
+    line-height: 1.3;
+  }
+  .jq-more-trigger > span { width: 36px; flex-basis: 36px; color: #8e721f; }
+  .jq-more-panel { padding: 0 16px 16px 42px; }
+  .jq-more-panel p { margin: 0; color: var(--muted-ink); font-size: 15px; line-height: 1.5; }
+  .volume-grid { gap: 8px; }
+  .volume-grid button {
+    min-height: 112px;
+    padding: 14px 24px 14px 12px;
+    border-radius: 16px;
+  }
+  .volume-grid strong { margin-top: 6px; font-size: 22px; }
+  .volume-grid em { white-space: nowrap; }
+  .volume-bar { right: 10px; bottom: 14px; height: 64px; }
   .idle-overlay { padding: 16px 16px calc(84px + env(safe-area-inset-bottom)); }
   .idle-hanger { width: min(420px, 100%); }
   .idle-card { width: 100%; padding: 52px 20px 26px; }
