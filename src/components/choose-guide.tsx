@@ -59,8 +59,12 @@ export function ChooseGuide({ mode = "guide" }: { mode?: "guide" | "birki" }) {
             {birki ? (
               <>
                 <p>
-                  Печатаем и ткём бирки по вашему макету для любых изделий. Своё производство в Москве, один
-                  менеджер на весь комплект.
+                  Изготавливаем вшивные и навесные бирки для одежды, обуви и аксессуаров по вашему макету. Собственное
+                  производство в Москве. Работаем с брендами одежды, дизайнерами, ателье и швейными предприятиями.
+                </p>
+                <p>
+                  Производим жаккардовые, сатиновые, хлопковые, нейлоновые, силиконовые и картонные бирки. Поможем
+                  подобрать материал, размер и способ нанесения логотипа.
                 </p>
                 <ul className="birki-facts">
                   <li>
@@ -210,7 +214,11 @@ export function ChooseGuide({ mode = "guide" }: { mode?: "guide" | "birki" }) {
                 {priceGroups.map((group) => (
                   <Link key={group.slug} href={`/${group.slug}`} className="birki-price-square">
                     <strong>{group.name}</strong>
-                    <em>{group.rows[0]?.unit}</em>
+                    <em>
+                      {group.rows.every((row) => row.unit === group.rows[0]?.unit)
+                        ? group.rows[0]?.unit
+                        : "тираж и шт."}
+                    </em>
                     {group.rows.map((row) => (
                       <span key={`${row.qty}-${row.size}-${row.spec}`}>
                         <b>{row.price}</b>

@@ -63,7 +63,7 @@ export function birkiPriceRows() {
       spec: quote.spec,
       time: quote.time,
       price: quote.price,
-      unit,
+      unit: quote.unit ?? unit,
     }));
   });
 }

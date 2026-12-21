@@ -24,11 +24,12 @@ export type VolumePrice = { qty: string; unit: string; value: number };
 
 export function volumePrices(quotes: LandingQuote[]): VolumePrice[] {
   const points = quotes
+    .filter((quote) => quote.unit !== "за штуку")
     .map((quote) => {
       const qty = digits(quote.qty);
       const amount = digits(quote.price);
       if (!qty || !amount) return null;
-      const unit = amount > qty ? amount / qty : amount;
+      const unit = quote.unit === "за штуку" || amount <= qty ? amount : amount / qty;
       return { qty, unit };
     })
     .filter((item): item is { qty: number; unit: number } => Boolean(item));

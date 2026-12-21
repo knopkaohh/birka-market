@@ -61,24 +61,17 @@ export function MaterialDetails({ content }: { content: LandingContent }) {
           </AccordionContent>
         </AccordionItem>
 
-        {questions.length > 0 ? (
-          <AccordionItem value="faq" className="jq-more-item">
+        {questions.map((item, index) => (
+          <AccordionItem value={`faq-${index}`} key={item.q} className="jq-more-item">
             <AccordionTrigger className="jq-more-trigger">
-              <span>02</span>
-              Вопросы и ответы
+              <span>{String(index + 2).padStart(2, "0")}</span>
+              {item.q}
             </AccordionTrigger>
             <AccordionContent className="jq-more-panel">
-              <div className="jq-more-faq">
-                {questions.map((item) => (
-                  <article key={item.q}>
-                    <h3>{item.q}</h3>
-                    <p>{item.a}</p>
-                  </article>
-                ))}
-              </div>
+              <p>{item.a}</p>
             </AccordionContent>
           </AccordionItem>
-        ) : null}
+        ))}
       </Accordion>
     </section>
   );
