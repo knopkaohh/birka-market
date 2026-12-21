@@ -2879,6 +2879,7 @@ footer .logo svg { height: 56px; }
   font-style: normal;
   font-weight: 700;
 }
+.birki-price-squares { display: none; }
 .birki-price-foot {
   display: flex;
   align-items: center;
@@ -2900,7 +2901,56 @@ footer .logo svg { height: 56px; }
 }
 @media (max-width: 760px) {
   .birki-price-frame { padding: 20px 16px 14px; border-radius: 22px; }
-  .birki-price-groups { grid-template-columns: 1fr; }
+  .birki-price-groups { display: none; }
+  .birki-price-squares {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .birki-price-square {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 4px;
+    aspect-ratio: 1;
+    min-width: 0;
+    padding: 8px 6px;
+    border-radius: 16px;
+    background: #fffdf8;
+    box-shadow: 0 0 0 1px rgba(237, 193, 71, .5);
+    color: inherit;
+    text-decoration: none;
+  }
+  .birki-price-square strong {
+    font-size: 10px;
+    line-height: 1.15;
+    letter-spacing: -.04em;
+  }
+  .birki-price-square em {
+    color: #8d6410;
+    font-size: 9px;
+    font-style: normal;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .birki-price-square span {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px;
+    color: var(--muted-ink);
+    font-size: 9px;
+    line-height: 1.15;
+  }
+  .birki-price-square b {
+    color: var(--ink);
+    font-size: 11px;
+    letter-spacing: -.04em;
+  }
+  .birki-price-square i {
+    font-style: normal;
+    white-space: nowrap;
+  }
   .birki-price-foot { flex-direction: column; align-items: stretch; }
   .birki-price-foot .primary-cta { justify-content: space-between; }
 }

@@ -206,6 +206,20 @@ export function ChooseGuide({ mode = "guide" }: { mode?: "guide" | "birki" }) {
                   </article>
                 ))}
               </div>
+              <div className="birki-price-squares">
+                {priceGroups.map((group) => (
+                  <Link key={group.slug} href={`/${group.slug}`} className="birki-price-square">
+                    <strong>{group.name}</strong>
+                    <em>{group.rows[0]?.unit}</em>
+                    {group.rows.map((row) => (
+                      <span key={`${row.qty}-${row.size}-${row.spec}`}>
+                        <b>{row.price}</b>
+                        <i>{row.qty}</i>
+                      </span>
+                    ))}
+                  </Link>
+                ))}
+              </div>
               <div className="birki-price-foot">
                 <p>Оставьте заявку — менеджер назовёт актуальную стоимость и сразу свяжется с вами.</p>
                 <Link className="primary-cta" href="#calc">
