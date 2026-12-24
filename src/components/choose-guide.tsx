@@ -128,7 +128,11 @@ export function ChooseGuide({ mode = "guide" }: { mode?: "guide" | "birki" }) {
                 </>
               )}
             </h2>
-            <p>Это лицо бренда. Обычно её ставят на горловину или на флаг изделия. Чаще выбирают жаккард, иногда сатин или силикон.</p>
+            <p>
+              Это лицо бренда. Обычно её ставят на горловину или на флаг изделия. Чаще выбирают жаккард, иногда сатин или
+              силикон. Такие знаки относятся к{" "}
+              <Link href="/katalog/vshivnye-birki">вшивным биркам</Link>.
+            </p>
           </article>
           <article id="sostav">
             <span>02</span>
@@ -143,7 +147,10 @@ export function ChooseGuide({ mode = "guide" }: { mode?: "guide" | "birki" }) {
                 </>
               )}
             </h2>
-            <p>Здесь состав ткани и правила ухода. Почти всегда сатин или нейлон, один цвет и боковой шов.</p>
+            <p>
+              Здесь состав ткани и правила ухода. Почти всегда сатин или нейлон, один цвет и боковой шов. Это{" "}
+              <Link href="/katalog/vshivnye-birki">вшивные бирки</Link> для одежды.
+            </p>
           </article>
           <article id="naves">
             <span>03</span>
@@ -158,11 +165,116 @@ export function ChooseGuide({ mode = "guide" }: { mode?: "guide" | "birki" }) {
                 </>
               )}
             </h2>
-            <p>Картон или калька снаружи изделия. Навесная бирка не заменяет вшивную: это первое впечатление в зале.</p>
+            <p>
+              Картон или калька снаружи изделия.{" "}
+              <Link href="/katalog/navesnye-birki">Навесная бирка</Link> не заменяет{" "}
+              <Link href="/katalog/vshivnye-birki">вшивную</Link>: это первое впечатление в зале.
+            </p>
           </article>
         </div>
 
         <LabelGuide birki={birki} />
+
+        {birki ? (
+          <>
+            <section className="guide-section" aria-labelledby="birki-ship-title">
+              <div className="jq-heading">
+                <span className="section-number">ПОЛУЧЕНИЕ</span>
+                <h2 id="birki-ship-title">
+                  Доставка, оплата <em>и документы</em>
+                </h2>
+                <p>
+                  Готовый тираж можно забрать самим или отправить по России. Для юрлиц готовим счёт и договор, реквизиты
+                  открыты на странице документов.
+                </p>
+              </div>
+              <div className="birki-ship">
+                <article>
+                  <h3>Самовывоз</h3>
+                  <p>
+                    {company.address}. {company.hours}. После готовности придёт SMS.
+                  </p>
+                </article>
+                <article>
+                  <h3>Доставка по России</h3>
+                  <p>
+                    СДЭК, Почта России и Яндекс Доставка, в том числе в пункты выдачи. После отгрузки присылаем
+                    трек-номер. Подробнее — на странице <Link href="/dostavka">доставки</Link>.
+                  </p>
+                </article>
+                <article>
+                  <h3>Оплата</h3>
+                  <p>
+                    Работаем с юридическими и физическими лицами. Для юрлиц — расчётный счёт без НДС, для оперативной
+                    оплаты — электронный платёж. Условия — на странице <Link href="/oplata">оплаты</Link>.
+                  </p>
+                </article>
+                <article>
+                  <h3>Документы для юрлиц</h3>
+                  <p>
+                    Счёт и договор сверяют по реквизитам: {company.legal}, ИНН {company.inn}, ОГРНИП {company.ogrnip}.
+                    Реквизиты — на странице <Link href="/dokumenty">документов</Link>.
+                  </p>
+                </article>
+              </div>
+            </section>
+
+            <section className="guide-section" aria-labelledby="birki-order-title">
+              <div className="jq-heading">
+                <span className="section-number">ЗАКАЗ</span>
+                <h2 id="birki-order-title">
+                  Как проходит <em>заказ</em>
+                </h2>
+              </div>
+              <ol className="birki-order">
+                <li>
+                  <span>01</span>
+                  <h3>Заявка</h3>
+                  <p>Оставляете телефон и задачу. Менеджер собирает комплект: материал, сгиб, цвета и тираж.</p>
+                </li>
+                <li>
+                  <span>02</span>
+                  <h3>Макет</h3>
+                  <p>Присылаете файл. Если готового макета нет, его делает дизайнер. Файл сверяем до станка.</p>
+                </li>
+                <li>
+                  <span>03</span>
+                  <h3>Образец</h3>
+                  <p>По желанию печатаем образец до основного тиража, чтобы проверить посадку на изделии.</p>
+                </li>
+                <li>
+                  <span>04</span>
+                  <h3>Производство</h3>
+                  <p>Тираж запускаем после вашего подтверждения макета, материала и срока.</p>
+                </li>
+                <li>
+                  <span>05</span>
+                  <h3>Получение</h3>
+                  <p>Готовый заказ забираете самовывозом в Москве или получаете доставкой по России.</p>
+                </li>
+              </ol>
+            </section>
+
+            <section className="guide-section" aria-labelledby="birki-mark-title">
+              <div className="jq-heading">
+                <span className="section-number">МАРКИРОВКА</span>
+                <h2 id="birki-mark-title">
+                  Что указать <em>на бирке</em>
+                </h2>
+                <p>
+                  На вшивной бирке обычно стоят бренд, состав ткани, размер, символы ухода и производитель. Для карточки
+                  на маркетплейсе эти строки должны совпадать с описанием товара.
+                </p>
+                <p>
+                  Комплект для карточки — на странице{" "}
+                  <Link href="/wildberries">для селлеров Wildberries и Ozon</Link>. Что ставить на вещь и на фото,
+                  разобрано в статье{" "}
+                  <Link href="/stati/birki-dlya-wildberries-i-ozon">Бирки для Wildberries и Ozon</Link>.
+                </p>
+              </div>
+            </section>
+          </>
+        ) : null}
 
         <section className="guide-section" aria-labelledby="guide-table-title">
           <div className="jq-heading">
@@ -270,14 +382,16 @@ export function ChooseGuide({ mode = "guide" }: { mode?: "guide" | "birki" }) {
               )}
             </h2>
           </div>
-          <Accordion className={birki ? "faq-list audience-faq" : "faq-list"}>
+          <Accordion className={birki ? "faq-list audience-faq birki-faq" : "faq-list"} keepMounted={birki}>
             {guideFaq.map((item, index) => (
               <AccordionItem value={`guide-${index}`} key={item.q} className="faq-item">
                 <AccordionTrigger className="faq-trigger">
                   <span className="faq-index">{String(index + 1).padStart(2, "0")}</span>
                   <span className="faq-q">{item.q}</span>
                 </AccordionTrigger>
-                <AccordionContent className="faq-content">{item.a}</AccordionContent>
+                <AccordionContent className="faq-content">
+                  <p>{item.a}</p>
+                </AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>
@@ -300,6 +414,13 @@ export function ChooseGuide({ mode = "guide" }: { mode?: "guide" | "birki" }) {
             <p>
               Преимущество каждого материала — не «красивое слово», а задача. Если задача не совпадает, бирка будет
               либо колоться, либо выглядеть дешевле изделия.
+              {birki ? (
+                <>
+                  {" "}
+                  Чем отличаются ленты, разобрано в статье{" "}
+                  <Link href="/stati/zhakkard-satin-hlopok-neylon">Жаккард, сатин, хлопок и нейлон</Link>.
+                </>
+              ) : null}
             </p>
           </div>
           <div className="guide-materials">

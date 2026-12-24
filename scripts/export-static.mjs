@@ -62,8 +62,9 @@ function htaccess() {
     ["/korporativnyy-sayt", "/katalog"],
     ["/landing-page", "/katalog"],
     ["/landing", "/katalog"],
-    ["/guide", "/kak-vybrat"],
-    ["/podbor", "/kak-vybrat"],
+    ["/guide", "/birki"],
+    ["/podbor", "/birki"],
+    ["/kak-vybrat", "/birki"],
     ["/printing", "/katalog/poligrafiya"],
     ["/blog", "/novosti"],
   ];

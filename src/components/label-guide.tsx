@@ -60,7 +60,16 @@ export function LabelGuide({ birki = false }: { birki?: boolean }) {
             </>
           )}
         </h2>
-        <p>Можно не знать терминов. Ответьте, что шьёте и где будет бирка. Мы назовём материал, сгиб, цвета и тираж.</p>
+        <p>
+          Можно не знать терминов. Ответьте, что шьёте и где будет бирка. Мы назовём материал, сгиб, цвета и тираж.
+          {birki ? (
+            <>
+              {" "}
+              В каталоге отдельно собраны <Link href="/katalog/vshivnye-birki">вшивные бирки</Link> и{" "}
+              <Link href="/katalog/navesnye-birki">навесные бирки</Link>.
+            </>
+          ) : null}
+        </p>
       </div>
       <ol className="guide-steps" aria-label="Шаги подбора">
         {steps.map((item, index) => (
