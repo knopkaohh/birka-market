@@ -1456,6 +1456,19 @@ body.quick-calc-open.quick-calc-in > *:not(.quick-calc-overlay):not(.thanks-over
   list-style: none;
 }
 .birki-order span { color: var(--ink); font-size: 11px; font-weight: 800; letter-spacing: .1em; }
+.birki-care {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.birki-care article {
+  padding: 24px 22px;
+  background: #eae5db;
+  border-radius: 22px;
+  box-shadow: 0 0 0 1px rgba(237, 193, 71, .45), 0 10px 24px rgba(142, 114, 31, .08);
+}
+.birki-care h3 { margin: 0 0 8px; font-size: 22px; letter-spacing: -.03em; }
+.birki-care p { margin: 0; color: var(--muted-ink); font-size: 15px; line-height: 1.55; }
 .birki-order h3 { margin-top: 10px; }
 
 footer { padding: 56px var(--page-gutter) 24px; color: var(--paper); background: #1f201f; }
@@ -3423,6 +3436,7 @@ footer .logo svg { height: 56px; }
   .about-story { grid-template-columns: 1fr; gap: 18px; }
   .guide-folds { grid-template-columns: repeat(2, 1fr); }
   .birki-order { grid-template-columns: repeat(2, 1fr); }
+  .birki-care { grid-template-columns: 1fr; }
   .guide-result { grid-template-columns: 1fr; }
   .product-layout, .content-grid, .map-heading { grid-template-columns: 1fr; }
   .product-hero-image { min-height: 420px; }
@@ -3440,7 +3454,7 @@ footer .logo svg { height: 56px; }
   .category-grid, .stat-row, .contact-board, .feature-list, .about-cards { grid-template-columns: 1fr; }
   .team-grid, .cases-grid, .cases-grid.is-pair { grid-template-columns: 1fr; }
   .inner-hero h1 { font-size: 42px; }
-  .news-grid, .news-pager, .guide-kit, .guide-options, .guide-steps, .guide-materials, .guide-folds, .guide-two, .birki-ship, .birki-order { grid-template-columns: 1fr; }
+  .news-grid, .news-pager, .guide-kit, .guide-options, .guide-steps, .guide-materials, .guide-folds, .guide-two, .birki-ship, .birki-order, .birki-care { grid-template-columns: 1fr; }
   .faq-list.audience-faq { grid-template-columns: 1fr; }
   .about-story.audience-story { padding: 22px 18px; border-radius: 22px; }
   .guide-materials article { grid-template-columns: 1fr; }
