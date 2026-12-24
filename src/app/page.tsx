@@ -11,7 +11,7 @@ import { YandexMap } from "@/components/yandex-map";
 import { canonical } from "@/lib/seo";
 import { company } from "@/lib/site";
 
-const homeTitle = "Бирки для одежды на заказ в Москве, печать оптом | Бирка Маркет";
+const homeTitle = "Производство бирок, пакетов, упаковки, мерча и полиграфии в Москве - Бирка Маркет";
 const homeDescription =
   "Бирки и этикетки на заказ от производителя в Москве. Тираж от 50 шт., срок от 2 рабочих дней. Цена по размеру и тиражу. Печать оптом, доставка по России.";
 
